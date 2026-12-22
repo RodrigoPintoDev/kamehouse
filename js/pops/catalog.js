@@ -29,7 +29,10 @@ async function fetchList([url, ...backups]) {
   try {
     const res = await fetch(url, { cache: 'no-cache', signal: backups.length ? AbortSignal.timeout(LIST_TIMEOUT_MS) : undefined });
     if (!res.ok) throw new Error(res.status);
-    return await res.json();
+    const list = await res.json();
+    // GitHub can serve an older list for a few minutes, from before the site changed how it reads them.
+    if (!list.items?.[0]?.franchise) throw new Error('Unusable list');
+    return list;
   } catch (err) {
     if (!backups.length) throw err;
     return fetchList(backups);
