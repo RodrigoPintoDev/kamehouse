@@ -10,6 +10,17 @@ Plain HTML, CSS and JavaScript. There is no build step.
 
 Entries are never deleted and ids never change, so saved marks keep working.
 
+## Where things are
+
+| Folder | What it does |
+| --- | --- |
+| `js/lib` | Helpers both views share: page elements, messages, browser storage |
+| `js/pops` | The Pops view, one file per job: catalogue, marks, filters, card, detail, progress, transfer |
+| `js/lists` | The anime and manga views, and the AniList request |
+| `css` | One file per part of the page. Shared pieces are in `components.css` |
+| `scripts/sources` | One reader per kind of source. Add a Shopify shop with one line in `index.mjs` |
+| `scripts/catalog` | Cleans titles, recognises versions and merges records into the list |
+
 ## Run it
 
 ```bash

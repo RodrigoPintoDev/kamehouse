@@ -1,0 +1,15 @@
+/* Header */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 18px var(--side); max-width: 1560px; margin: 0 auto; }
+.brand { font-family: var(--display); font-size: 1.25rem; text-decoration: none; }
+.tabs { display: flex; gap: 4px; }
+.tabs a { display: flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 8px; text-decoration: none; font-weight: 700; }
+.tabs a:hover { background: color-mix(in srgb, var(--card) 60%, transparent); }
+.tabs a[aria-current] { background: var(--ink); color: var(--page); }
+.tabs svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+
+@media (max-width: 720px) {
+  .top { padding-block: 14px 4px; }
+  .tabs { position: fixed; inset: auto 0 0; z-index: 8; gap: 0; padding-bottom: env(safe-area-inset-bottom); background: var(--card); border-top: 2px solid var(--line); }
+  .tabs a { flex: 1; flex-direction: column; gap: 2px; padding: 8px 0 7px; border-radius: 0; font-size: .8rem; }
+  .tabs a[aria-current] { box-shadow: inset 0 4px 0 var(--gi); background: none; color: var(--ink); }
+}

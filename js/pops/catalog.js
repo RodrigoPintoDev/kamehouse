@@ -1,0 +1,37 @@
+// Loads the Pop list and knows how to describe a Pop in words.
+import { joined } from '../lib/dom.js';
+
+const SERIES = { 'Dragon Ball': 'Dragon Ball', Z: 'Dragon Ball Z', GT: 'Dragon Ball GT', Super: 'Dragon Ball Super', Daima: 'Dragon Ball Daima' };
+const NEW_FOR_MS = 45 * 864e5;
+let pops = [];
+let byId = new Map();
+
+export const allPops = () => pops;
+export const getPop = (id) => byId.get(id);
+
+export const versionOf = (p) => joined([p.line !== 'Pop' && p.line, p.finish]);
+export const labelOf = (p) => joined([p.name, p.finish]);
+export const seriesAndYear = (p) => joined([SERIES[p.series], p.year]);
+export const exclusiveText = (p) => (!p.exclusive || p.exclusive === 'Exclusive' ? p.exclusive ?? '' : `${p.exclusive} exclusive`);
+export const flagOf = (p) => (p.preorder ? 'Pre-order' : p.added && Date.now() - Date.parse(p.added) < NEW_FOR_MS ? 'New' : '');
+
+/** Lower case without accents, so searches match however they are typed. */
+export const fold = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const searchText = (p) => fold(`${p.name} #${p.number ?? ''} ${p.finish ?? ''} ${p.exclusive ?? ''} ${SERIES[p.series] ?? ''} ${p.line} ${p.year ?? ''}`)
+  .replace(/super saiyan/g, 'super saiyan ssj ss');
+
+/** Fills the catalogue and returns the date it was last checked. */
+export async function loadCatalog() {
+  const res = await fetch('data/pops.json', { cache: 'no-cache' });
+  if (!res.ok) throw new Error(res.status);
+  const { items, checked } = await res.json();
+  const photosByNumber = new Map();
+  for (const p of items) if (p.images.length && !photosByNumber.has(p.number)) photosByNumber.set(p.number, p.images);
+  pops = items.map((p) => {
+    // A version without its own photo borrows one from another version with the same box number.
+    const borrowed = !p.images.length && p.number ? photosByNumber.get(p.number) : null;
+    return { ...p, photos: borrowed ?? p.images, borrowedPhoto: Boolean(borrowed), text: searchText(p) };
+  });
+  byId = new Map(pops.map((p) => [p.id, p]));
+  return checked;
+}

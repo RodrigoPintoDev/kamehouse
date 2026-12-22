@@ -1,0 +1,25 @@
+// Pop photos: the right size, backups when one is taken down, and a placeholder when there is none.
+import { esc } from '../lib/dom.js';
+import { getPop } from './catalog.js';
+
+function sized(src, width) {
+  const url = new URL(src, location.href);
+  if (url.host === 'cdn.shopify.com') url.searchParams.set('width', width);
+  return url.href;
+}
+const placeholder = (p) => `<span class="none"><b>${p.number ?? 'Pop'}</b>No photo yet</span>`;
+
+export const photo = (p, width, { lazy = false } = {}) => (p.photos.length
+  ? `<img src="${esc(sized(p.photos[0], width))}" data-pop="${esc(p.id)}" data-try="0" data-width="${width}" alt="" referrerpolicy="no-referrer" decoding="async"${lazy ? ' loading="lazy"' : ''}>`
+  : placeholder(p));
+
+/** Shops take photos down. Work through the backups before giving up. */
+export function replaceBrokenPhotos() {
+  document.addEventListener('error', ({ target }) => {
+    if (!target.dataset?.pop) return;
+    const p = getPop(target.dataset.pop);
+    const next = Number(target.dataset.try) + 1;
+    if (p.photos[next]) { target.dataset.try = next; target.src = sized(p.photos[next], target.dataset.width); }
+    else target.outerHTML = placeholder(p);
+  }, true);
+}

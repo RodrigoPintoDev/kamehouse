@@ -1,0 +1,30 @@
+/* Pieces used by more than one view. */
+.field { width: 100%; height: 46px; border: 2px solid var(--line); border-radius: 8px; background: var(--card); padding: 0 14px; }
+.field::placeholder { color: var(--soft); opacity: 1; }
+
+.segments { display: flex; background: var(--card); border: 2px solid var(--line); border-radius: 8px; overflow: hidden; }
+.segments label { flex: 1; position: relative; }
+.segments input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: inherit; }
+.segments span { display: grid; place-items: center; height: 42px; padding: 0 16px; font-weight: 500; white-space: nowrap; }
+.segments input:checked + span { background: var(--ink); color: var(--page); font-weight: 700; }
+.segments input:focus-visible + span { outline: 3px solid var(--blue); outline-offset: -3px; }
+
+.empty { padding: 48px 0; max-width: 46ch; }
+.empty p { margin-bottom: 14px; }
+.solid { min-height: 46px; padding: 0 20px; border: 0; border-radius: 8px; background: var(--ink); color: var(--page); font-weight: 700; }
+.plain { min-height: 44px; padding: 0 16px; border: 2px solid var(--ink); border-radius: 8px; background: none; font-weight: 700; }
+
+/* Have and Want */
+.marks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 12px 12px; }
+.marks button { min-height: 44px; border: 2px solid var(--line); border-radius: 8px; background: transparent; font-weight: 700; }
+.marks button:hover { border-color: var(--ink); }
+.marks [data-set=have][aria-pressed=true] { background: var(--gi); border-color: var(--gi); color: var(--navy); }
+.marks [data-set=want][aria-pressed=true] { background: var(--blue); border-color: var(--blue); color: var(--on-blue); }
+
+.toast { position: fixed; left: 50%; bottom: 32px; transform: translate(-50%, 24px); max-width: calc(100vw - 32px); padding: 12px 18px; border-radius: 8px; background: var(--ink); color: var(--page); font-weight: 500; opacity: 0; pointer-events: none; transition: .2s; z-index: 10; }
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+@media (max-width: 720px) {
+  .segments span { padding: 0 10px; }
+  .toast { bottom: calc(80px + env(safe-area-inset-bottom)); }
+}

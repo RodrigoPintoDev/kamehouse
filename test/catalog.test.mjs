@@ -1,7 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { cleanName, finishOf, fromShopify, fromWiki, isNoise, seriesOf } from '../scripts/parse.mjs';
-import { merge } from '../scripts/merge.mjs';
+import { cleanName, isNoise } from '../scripts/catalog/title.mjs';
+import { finishOf, seriesOf } from '../scripts/catalog/traits.mjs';
+import { parseProduct } from '../scripts/sources/shopify.mjs';
+import { parseWiki } from '../scripts/sources/wiki.mjs';
+import { merge } from '../scripts/catalog/merge.mjs';
 
 const wiki = `
 |-
@@ -61,10 +64,10 @@ const wiki = `
 |''Dragon Ball Z''
 `;
 const shop = { host: 'x.test', seriesInTitle: true };
-const listing = (title, extra = {}) => fromShopify({ title, handle: 'h', vendor: 'Funko', tags: [], images: [{ src: 'https://i/x.jpg?v=1' }], ...extra }, shop);
+const listing = (title, extra = {}) => parseProduct({ title, handle: 'h', vendor: 'Funko', tags: [], images: [{ src: 'https://i/x.jpg?v=1' }], ...extra }, shop);
 
 test('wiki: one entry per version, other franchises left out, number typo repaired', () => {
-  const found = fromWiki(wiki);
+  const found = parseWiki(wiki);
   assert.deepEqual(found.map((p) => [p.number, p.name, p.finish]), [
     [9, 'Goku', null], [10, 'Vegeta', null], [10, 'Vegeta', 'Metallic'], [10, 'Vegeta', 'Silver chrome'],
     [1631, 'Gohan', null], [1632, 'Goten', null], [1633, 'Goku', null], [null, 'Goten and Trunks', null],
@@ -73,18 +76,18 @@ test('wiki: one entry per version, other franchises left out, number typo repair
 });
 
 test('merge keeps every version of a box number', () => {
-  const { items } = merge([], fromWiki(wiki), '2026-01-01');
+  const { items } = merge([], parseWiki(wiki), '2026-01-01');
   assert.equal(items.filter((i) => i.number === 10).length, 3);
 });
 
 test('merge is stable, never drops entries and keeps ids', () => {
-  const first = merge([], fromWiki(wiki), '2026-01-01').items;
-  assert.deepEqual(merge(first, fromWiki(wiki), '2026-01-02').items, first);
+  const first = merge([], parseWiki(wiki), '2026-01-01').items;
+  assert.deepEqual(merge(first, parseWiki(wiki), '2026-01-02').items, first);
   assert.deepEqual(merge(first, [], '2026-01-02').items, first);
 });
 
 test('a new release from a shop is added once and dated, then adopted by the wiki', () => {
-  const base = merge([], fromWiki(wiki), '2026-01-01').items;
+  const base = merge([], parseWiki(wiki), '2026-01-01').items;
   const fresh = [listing('Dragon Ball Z Pop! Vinyl Figure Gohan [3000]'), listing('Dragon Ball Z Pop! Vinyl Figure Gohan (GITD) (Chase) [3000]')];
   const { items } = merge(base, fresh, '2026-02-01');
   const added = items.filter((i) => i.number === 3000);

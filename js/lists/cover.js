@@ -1,0 +1,36 @@
+// One anime or manga in the list, and the words that differ between the two.
+import { esc, externalLink, plural } from '../lib/dom.js';
+
+const STATUS = { PLANNING: 'Planning', PAUSED: 'Paused', COMPLETED: 'Completed', DROPPED: 'Dropped' };
+export const MEDIA = {
+  anime: { title: 'Anime', unit: 'Episode', total: (m) => m.episodes, statuses: { CURRENT: 'Watching', REPEATING: 'Rewatching', ...STATUS } },
+  manga: { title: 'Manga', unit: 'Chapter', total: (m) => m.chapters, statuses: { CURRENT: 'Reading', REPEATING: 'Rereading', ...STATUS } },
+};
+
+function timeUntil(airingAt) {
+  const hours = (airingAt * 1000 - Date.now()) / 36e5;
+  if (hours < 0) return 'out now';
+  if (hours < 1) return 'in under an hour';
+  return `in ${hours < 24 ? plural(Math.round(hours), 'hour') : plural(Math.round(hours / 24), 'day')}`;
+}
+
+function progressText({ progress }, total, unit) {
+  if (progress) return `${unit} ${progress}${total ? ` of ${total}` : ''}`;
+  return total ? plural(total, unit.toLowerCase()) : '';
+}
+
+export function cover(entry, type) {
+  const { media, status, progress, score } = entry;
+  const { unit, total: totalOf } = MEDIA[type];
+  const total = totalOf(media);
+  const done = status === 'COMPLETED';
+  const text = done ? '' : progressText(entry, total, unit);
+  const percent = total ? Math.min(100, (progress / total) * 100) : 0;
+  const next = ['CURRENT', 'REPEATING'].includes(status) && media.nextAiringEpisode;
+  return `<li>${externalLink(media.siteUrl, `
+    <img src="${esc(media.coverImage.large)}" alt="" loading="lazy" decoding="async">
+    <div class="bar"${total && progress && !done ? '' : ' style="visibility:hidden"'}><i style="width:${percent}%"></i></div>
+    <h2>${esc(media.title.userPreferred)}</h2>
+    ${text ? `<p>${text}</p>` : ''}${score ? `<p>Scored ${score} out of 10</p>` : ''}
+    ${next ? `<p class="next">Episode ${next.episode} ${timeUntil(next.airingAt)}</p>` : ''}`)}</li>`;
+}
