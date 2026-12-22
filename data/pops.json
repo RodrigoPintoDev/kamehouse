@@ -1845,9 +1845,12 @@
    "finish": "Chase",
    "exclusive": "Chalice Collectibles",
    "year": 2020,
-   "images": [],
-   "url": null,
-   "added": null
+   "images": [
+    "https://cdn.shopify.com/s/files/1/2783/6586/files/g3.jpg?v=1684011200"
+   ],
+   "url": "https://chalicecollectibles.com/products/funko-pop-chalice-exclusive-dragon-ball-super-galick-gun-712-chase",
+   "added": null,
+   "preorder": false
   },
   {
    "id": "pop-712-standard",
@@ -1859,9 +1862,12 @@
    "finish": null,
    "exclusive": "Chalice Collectibles",
    "year": 2020,
-   "images": [],
-   "url": null,
-   "added": null
+   "images": [
+    "https://cdn.shopify.com/s/files/1/2783/6586/files/G1.jpg?v=1684011396"
+   ],
+   "url": "https://chalicecollectibles.com/products/funko-pop-chalice-exclusive-dragon-ball-super-galick-gun-712-non-chase",
+   "added": null,
+   "preorder": false
   },
   {
    "id": "pop-713-chase",
@@ -1892,7 +1898,8 @@
    "exclusive": "Chalice Collectibles",
    "year": 2020,
    "images": [
-    "https://cdn.shopify.com/s/files/1/0549/3194/7542/products/vegeta-chalice-still-917281.jpg?v=1667953745"
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/products/vegeta-chalice-still-917281.jpg?v=1667953745",
+    "https://cdn.shopify.com/s/files/1/2783/6586/files/PU_common_B.jpg?v=1684005611"
    ],
    "url": "https://www.popcollectibles.ca/products/vegeta-powering-up-chalice-collectibles-exclusive",
    "added": null,
@@ -2120,7 +2127,8 @@
    "exclusive": "Chalice Collectibles",
    "year": 2020,
    "images": [
-    "https://cdn.shopify.com/s/files/1/1113/5514/products/sskaleglow.jpg?v=1602197109"
+    "https://cdn.shopify.com/s/files/1/1113/5514/products/sskaleglow.jpg?v=1602197109",
+    "https://cdn.shopify.com/s/files/1/2783/6586/files/K1.jpg?v=1684012475"
    ],
    "url": "https://www.fugitivetoys.com/products/dragon-ball-super-pop-vinyl-figure-super-saiyan-kale-w-energy-base-gitd-chase-exclusive-819",
    "added": null,
@@ -2137,7 +2145,8 @@
    "exclusive": "Chalice Collectibles",
    "year": 2020,
    "images": [
-    "https://cdn.shopify.com/s/files/1/1113/5514/products/supersaiyankale.jpg?v=1652731209"
+    "https://cdn.shopify.com/s/files/1/1113/5514/products/supersaiyankale.jpg?v=1652731209",
+    "https://cdn.shopify.com/s/files/1/2783/6586/files/K2.jpg?v=1684012562"
    ],
    "url": "https://www.fugitivetoys.com/products/dragon-ball-super-pop-vinyl-figure-super-saiyan-kale-with-energy-base-819",
    "added": null,
@@ -4465,7 +4474,8 @@
    "year": 2025,
    "images": [
     "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/Goku_Yardrat_ToyTempleExclusive-PRSticker_Chase_still.jpg?v=1757002275",
-    "https://cdn.shopify.com/s/files/1/0035/0253/8870/files/TT---WebProduct-2048x2048-3951.jpg?v=1762285531"
+    "https://cdn.shopify.com/s/files/1/0035/0253/8870/files/TT---WebProduct-2048x2048-3951.jpg?v=1762285531",
+    "https://cdn.shopify.com/s/files/1/2783/6586/files/goku_c5c461be-76e8-4237-84ca-01293f1e18a3.jpg?v=1762811973"
    ],
    "url": "https://www.popcollectibles.ca/products/super-saiyan-goku-yardrat-toy-temple-exclusive-pr-sticker-chase-bundle",
    "added": null,
@@ -4536,7 +4546,10 @@
    "exclusive": "Chalice Collectibles",
    "year": 2026,
    "images": [
-    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/supersaiyanvegitochalicechasestill.jpg?v=1764226505"
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/supersaiyanvegitochalicechasestill.jpg?v=1764226505",
+    "https://cdn.shopify.com/s/files/1/2783/6586/files/veg50.jpg?v=1786034718",
+    "https://cdn.shopify.com/s/files/1/2783/6586/files/v2.jpg?v=1785956065",
+    "https://cdn.shopify.com/s/files/1/2783/6586/files/V1.jpg?v=1785955954"
    ],
    "url": "https://www.popcollectibles.ca/products/super-saiyan-vegito-chalice-collectibles-exclusive-pr-sticker-chase-bundle",
    "added": null,
@@ -4553,7 +4566,9 @@
    "exclusive": "Chalice Collectibles",
    "year": 2026,
    "images": [
-    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/vegitochalicecommonstill.jpg?v=1764226505"
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/vegitochalicecommonstill.jpg?v=1764226505",
+    "https://cdn.shopify.com/s/files/1/2783/6586/files/veg_15.jpg?v=1786034680",
+    "https://cdn.shopify.com/s/files/1/2783/6586/files/v_non.jpg?v=1764135818"
    ],
    "url": "https://www.popcollectibles.ca/products/vegito-chalice-collectibles-exclusive-pr-sticker-common",
    "added": null,
@@ -4848,7 +4863,10 @@
    "exclusive": "Chalice Collectibles",
    "year": 2026,
    "images": [
-    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/ssg-goku-kamehameha-chase-1.jpg?v=1785457324"
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/ssg-goku-kamehameha-chase-1.jpg?v=1785457324",
+    "https://cdn.shopify.com/s/files/1/2783/6586/files/g2_35db1c68-07c8-4285-8b92-fee414e7f9c1.jpg?v=1795730331",
+    "https://cdn.shopify.com/s/files/1/2783/6586/files/C_6952a30c-3c68-475a-bea1-5eb5a9c90222.jpg?v=1785267503",
+    "https://cdn.shopify.com/s/files/1/2783/6586/files/D_1e6b4a52-3fc4-4c43-95ef-a8b852eb1c94.jpg?v=1785267292"
    ],
    "url": "https://www.popcollectibles.ca/products/super-saiyan-god-goku-kamehameha-chalice-collectibles-exclusive-chase-bundle-pr-sticker",
    "added": null,
@@ -4866,7 +4884,9 @@
    "year": 2026,
    "images": [
     "https://funko.com/dw/image/v2/BGTS_PRD/on/demandware.static/-/Sites-funko-master-catalog/default/dw8a9df354/images/funko/upload/1/94745a_POPAnim_DBS_GokuSSGRed_Render_rev040126_frontview_glam-WEB.png?sw=346&sh=346",
-    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/ssg-goku-kamehameha-common-1.jpg?v=1785457323"
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/ssg-goku-kamehameha-common-1.jpg?v=1785457323",
+    "https://cdn.shopify.com/s/files/1/2783/6586/files/g1_a0485b21-f065-4efa-b1e3-357cae90aaae.jpg?v=1795730206",
+    "https://cdn.shopify.com/s/files/1/2783/6586/files/B_f4776d41-aa23-4a21-bc2a-bd208f85510c.jpg?v=1785269448"
    ],
    "url": "https://funko.com/pop-super-saiyan-god-goku-kamehameha/94745.html",
    "added": null,
@@ -4884,7 +4904,8 @@
    "year": 2026,
    "images": [
     "https://funko.com/dw/image/v2/BGTS_PRD/on/demandware.static/-/Sites-funko-master-catalog/default/dwe6d21b3a/images/funko/upload/1/94746a_POPAnim_DBS_GokuRed_Render_frontview_glam-WEB.png?sw=346&sh=346",
-    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/ssg-goku-punching-1.jpg?v=1785455408"
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/ssg-goku-punching-1.jpg?v=1785455408",
+    "https://cdn.shopify.com/s/files/1/2783/6586/files/E_47178a0a-c192-4ce9-a319-533a5f5d496b.jpg?v=1785269673"
    ],
    "url": "https://funko.com/pop-super-saiyan-god-goku-punching/94746.html",
    "added": null,
@@ -4967,7 +4988,10 @@
    "exclusive": "Chalice Collectibles",
    "year": 2026,
    "images": [
-    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/vegeta-chase-still.jpg?v=1794017066"
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/vegeta-chase-still.jpg?v=1794017066",
+    "https://cdn.shopify.com/s/files/1/2783/6586/files/CCI_Vegeta_6pop.jpg?v=1791920966",
+    "https://cdn.shopify.com/s/files/1/2783/6586/files/CCI_Vegeta_Chaseset.jpg?v=1791920462",
+    "https://cdn.shopify.com/s/files/1/2783/6586/files/CCI_Vegeta_16.jpg?v=1791919278"
    ],
    "url": "https://www.popcollectibles.ca/products/ssgss-vegeta-final-flash-chalice-collectibles-exclusive-chase-bundle",
    "added": null,
@@ -4984,7 +5008,8 @@
    "exclusive": "Chalice Collectibles",
    "year": 2026,
    "images": [
-    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/vegeta-still.jpg?v=1794017062"
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/vegeta-still.jpg?v=1794017062",
+    "https://cdn.shopify.com/s/files/1/2783/6586/files/CCI_Vegeta_nonchase.jpg?v=1791921394"
    ],
    "url": "https://www.popcollectibles.ca/products/ssgss-vegeta-final-flash-chalice-collectibles-exclusive-common",
    "added": null,

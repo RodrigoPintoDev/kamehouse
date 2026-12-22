@@ -101,3 +101,7 @@ test('titles', () => {
   assert.ok(isNoise('Dragon Ball GT (Wave 2) Bundle'));
   assert.ok(!isNoise('Funko Pop! Kale Dragon Ball Super 1282 Vinyl Figure in PopShield Protector'));
 });
+
+test('a listing without a description is still read', () => {
+  assert.equal(listing('Funko Pop! Dragon Ball Super - Galick Gun #712 (CHASE)', { body_html: null }).number, 712);
+});

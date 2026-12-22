@@ -1,9 +1,9 @@
 // Turns messy shop titles into comparable records. No network access in here.
 
 const ENTITIES = { amp: '&', quot: '"', apos: "'", nbsp: ' ', ndash: '-', mdash: '-', rsquo: "'" };
-export const decode = (s = '') =>
-  s.replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&([a-z]+);/gi, (m, n) => ENTITIES[n.toLowerCase()] ?? m);
-export const plain = (html = '') => decode(html.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+export const decode = (s) =>
+  (s ?? '').replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&([a-z]+);/gi, (m, n) => ENTITIES[n.toLowerCase()] ?? m);
+export const plain = (html) => decode((html ?? '').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
 
 export function seriesOf(text) {
   if (/daima/i.test(text)) return 'Daima';
