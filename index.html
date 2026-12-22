@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Rodrigo's shelf</title>
-  <meta name="description" content="Dragon Ball, One Piece and Naruto Funko Pops, anime and manga, all in one place.">
+  <meta name="description" content="Dragon Ball, One Piece and Naruto Funko Pops, anime, manga and games, all in one place.">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#d5ebdf" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0f2229" media="(prefers-color-scheme: dark)">
@@ -18,6 +18,8 @@
   <link rel="stylesheet" href="css/header.css">
   <link rel="stylesheet" href="css/pops.css">
   <link rel="stylesheet" href="css/lists.css">
+  <link rel="stylesheet" href="css/games.css">
+  <link rel="stylesheet" href="css/timer.css">
   <link rel="stylesheet" href="css/more.css">
   <link rel="stylesheet" href="css/detail.css">
 </head>
@@ -30,6 +32,7 @@
     <nav class="tabs" aria-label="Sections">
       <a href="#pops" data-tab="pops"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 15h16M8 8h8v7H8z"/></svg>Pops</a>
       <a href="#anime" data-tab="anime"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v12H3zM8 21h8M10.500 8.500v5l4-2.500z"/></svg>Anime</a>
+      <a href="#games" data-tab="games"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10a5 5 0 0 1 0 10l-3-2h-4l-3 2A5 5 0 0 1 7 7zM8 10v4M6 12h4M16 11v2"/></svg>Games</a>
       <a href="#more" data-tab="more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>More</a>
     </nav>
   </header>
@@ -94,6 +97,29 @@
       <div class="empty" id="list-empty" hidden></div>
     </section>
 
+    <section id="view-games" hidden>
+      <div class="list-head">
+        <h1>Games</h1>
+        <p id="games-total"></p>
+      </div>
+      <form id="finder" role="search">
+        <label class="sr" for="game-q">Find a game to add</label>
+        <input class="field" type="search" id="game-q" placeholder="Find a game to add" autocomplete="off" maxlength="80" enterkeyhint="search">
+      </form>
+      <ul class="results" id="results" hidden></ul>
+      <div id="results-note" role="status" hidden></div>
+      <div id="games-tools" hidden>
+        <button type="button" class="solid" id="games-recommend">Get recommendations</button>
+        <div class="segments wide" id="games-status" role="radiogroup" aria-label="Show"></div>
+        <label><span class="sr">Sort by</span><select class="field" id="games-sort">
+          <option value="recent">Changed last</option><option value="hours">Most hours</option><option value="rating">Best rated</option><option value="released">Release date</option><option value="name">Name</option>
+        </select></label>
+      </div>
+      <ul class="covers" id="games-list"></ul>
+      <div class="empty" id="games-empty" hidden></div>
+      <footer class="foot"><p>Game details from <a href="https://en.wikipedia.org/">Wikipedia</a> (CC BY-SA), Wikidata and Steam.</p></footer>
+    </section>
+
     <section id="view-more" class="more" hidden>
       <h1>More</h1>
       <h2>App</h2>
@@ -107,8 +133,30 @@
         <button type="button" class="plain" id="transfer">Copy to another device</button>
       </div>
       <input type="file" id="backup-file" accept=".json,application/json" hidden>
+      <h2>Voice timer</h2>
+      <p><a href="#timer">Open the voice timer</a></p>
       <h2>Manga</h2>
       <p><a href="#manga">Open the manga list</a></p>
+    </section>
+
+    <section id="view-timer" class="timer" hidden>
+      <h1>Voice timer</h1>
+      <p id="timer-clock" role="timer"></p>
+      <form id="timer-form">
+        <div class="actions">
+          <button class="solid" id="timer-start">Start</button>
+          <button type="button" class="plain" id="timer-reset" hidden>Reset</button>
+        </div>
+        <div class="pair">
+          <label>Minutes<input class="field" type="number" id="timer-min" min="0" max="60" inputmode="numeric"></label>
+          <label>Seconds<input class="field" type="number" id="timer-sec" min="0" max="59" inputmode="numeric"></label>
+        </div>
+        <label>Say the time left every<select class="field" id="timer-every">
+          <option value="5">5 seconds</option><option value="10">10 seconds</option><option value="15">15 seconds</option><option value="20">20 seconds</option><option value="30">30 seconds</option><option value="60">Minute</option>
+        </select></label>
+        <label class="check"><input type="checkbox" id="timer-last">Count the last 10 seconds one by one</label>
+      </form>
+      <p class="note">You can lock the phone and it keeps talking. Pause and continue from the lock screen. Other music stops while it runs.</p>
     </section>
   </main>
 
@@ -130,13 +178,34 @@
       <div id="added-collections" hidden></div>
     </div>
   </dialog>
+  <dialog id="game" aria-labelledby="game-title">
+    <form method="dialog"><button class="close" aria-label="Close">&times;</button></form>
+    <div class="text">
+      <h2 id="game-title"></h2>
+      <div id="game-facts"></div>
+      <form id="game-form">
+        <div class="segments" id="game-status" role="radiogroup" aria-label="Where it goes"></div>
+        <div class="pair">
+          <label>Hours played<input class="field" type="number" id="game-hours" min="0" max="99999" step="any" inputmode="decimal"></label>
+          <label>My rating<select class="field" id="game-rating"></select></label>
+        </div>
+        <label>Played on<input class="field" id="game-platform" list="game-platforms" maxlength="60" autocomplete="off" placeholder="Switch, PC, PS5"></label>
+        <datalist id="game-platforms"></datalist>
+        <label>Notes<textarea class="field" id="game-notes" rows="3" maxlength="2000"></textarea></label>
+        <div class="actions">
+          <button class="solid" id="game-save"></button>
+          <button type="button" class="quiet" id="game-remove" hidden>Remove</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
   <dialog id="recommend" aria-labelledby="recommend-title">
     <form method="dialog"><button class="close" aria-label="Close">&times;</button></form>
     <div class="text">
       <h2 id="recommend-title">Get recommendations</h2>
-      <p>Ask an AI chat. It gets a link to your list and your top genres, so it knows what you have seen.</p>
-      <label for="wish">What do you feel like watching?</label>
-      <input class="field" id="wish" maxlength="200" placeholder="Short, funny, no romance" autocomplete="off">
+      <p>Ask an AI chat. The question already describes your list and the genres you like.</p>
+      <label for="wish" id="wish-label"></label>
+      <input class="field" id="wish" maxlength="200" autocomplete="off">
       <div class="actions">
         <button type="button" class="solid" data-chat="chatgpt">Ask ChatGPT</button>
         <button type="button" class="solid" data-chat="claude">Ask Claude</button>

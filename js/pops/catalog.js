@@ -1,5 +1,5 @@
 // Loads the Pop list and knows how to describe a Pop in words.
-import { joined } from '../lib/dom.js';
+import { fold, joined } from '../lib/dom.js';
 import { customCollections } from './collections.js';
 import { currentFranchise, seriesName } from './franchises.js';
 
@@ -22,8 +22,6 @@ export const seriesAndYear = (p) => joined([seriesName(p), p.year]);
 export const exclusiveText = (p) => (!p.exclusive || p.exclusive === 'Exclusive' ? p.exclusive ?? '' : `${p.exclusive} exclusive`);
 export const flagOf = (p) => (p.preorder ? 'Pre-order' : p.added && Date.now() - Date.parse(p.added) < NEW_FOR_MS ? 'New' : '');
 
-/** Lower case without accents, so searches match however they are typed. */
-export const fold = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 const searchText = (p) => fold(`${p.name} #${p.number ?? ''} ${p.finish ?? ''} ${p.chaseFinish ?? ''} ${p.exclusive ?? ''} ${seriesName(p)} ${p.line} ${p.year ?? ''}`)
   .replace(/super saiyan/g, 'super saiyan ssj ss').replace(/\bglow\b/g, 'glow in the dark gitd');
 

@@ -1,15 +1,19 @@
 // Starts every view and switches between the tabs.
+import { initGames, showGames } from './games/index.js';
 import { $ } from './lib/dom.js';
+import { initRecommend, receiveSuggestions } from './lib/recommend.js';
 import { initList, showList } from './lists/index.js';
-import { receiveSuggestions } from './lists/recommend.js';
 import { initMore, showMore } from './more/index.js';
 import { receiveShelf } from './more/transfer.js';
 import { initPops, showPops } from './pops/index.js';
+import { initTimer, showTimer } from './timer/index.js';
 
 const VIEWS = {
   pops: { view: 'view-pops', tab: 'pops', show: showPops },
   anime: { view: 'view-list', tab: 'anime', show: () => showList('anime') },
   manga: { view: 'view-list', tab: 'anime', show: () => showList('manga') },
+  games: { view: 'view-games', tab: 'games', show: showGames },
+  timer: { view: 'view-timer', tab: 'more', show: showTimer },
   more: { view: 'view-more', tab: 'more', show: showMore },
 };
 let current;
@@ -34,8 +38,11 @@ function route(event) {
   if (event) { scrollTo(0, 0); $('main').focus({ preventScroll: true }); }
 }
 
+initRecommend();
 initList();
+initGames();
 initMore();
+initTimer();
 const ready = initPops();
 addEventListener('hashchange', route);
 route();

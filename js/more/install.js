@@ -29,6 +29,6 @@ export function initInstall() {
   navigator.serviceWorker?.register('sw.js').then(async () => {
     // The first visit loads before the worker exists, so hand it what the page already used.
     const { active } = await navigator.serviceWorker.ready;
-    active.postMessage([location.pathname, ...performance.getEntriesByType('resource').map((r) => r.name)]);
+    active.postMessage([location.pathname, 'voice/en.wav', 'voice/en.json', ...performance.getEntriesByType('resource').map((r) => r.name)]);
   }).catch(() => {});
 }

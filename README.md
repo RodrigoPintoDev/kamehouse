@@ -16,14 +16,17 @@ Entries are never deleted and ids never change, so saved marks keep working.
 
 | Folder | What it does |
 | --- | --- |
-| `js/lib` | Helpers every view shares: page elements, messages, browser storage |
+| `js/lib` | Helpers every view shares: page elements, messages, browser storage, asking for recommendations |
 | `js/pops` | The Pops view, one file per job, including collections added on the site |
-| `js/lists` | Anime and manga, the AniList requests, and recommendations |
+| `js/lists` | Anime and manga, the AniList requests and suggested anime |
+| `js/games` | The games list: finding games, editing them and describing them to an AI chat |
+| `js/timer` | The voice timer. `cues.js` decides what is said, `track.js` turns it into one recording |
+| `voice` | The recorded English numbers |
 | `js/more` | Installing, backups and copying to another device |
 | `css` | One file per part of the page. Shared pieces are in `components.css` |
 | `catalog` | Cleans titles, recognises versions and merges records. Used by the daily update, the site and the API |
 | `sources` | One reader per kind of source. Add a Shopify shop with one line in `index.mjs` |
-| `api` | `anime.js` is the readable list at `/anime-list`, `collection.js` finds a collection by name |
+| `api` | `anime.js` is the readable list at `/anime-list`, `collection.js` finds a collection by name, `games.js` searches Steam |
 | `sw.js` | Lets the installed app open without a connection |
 
 ## Run it

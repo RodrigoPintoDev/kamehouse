@@ -1,9 +1,10 @@
 // The anime and manga views.
 import { $, esc, externalLink, segments, setMessage } from '../lib/dom.js';
+import { openRecommend } from '../lib/recommend.js';
 import { KEYS, load, save } from '../lib/storage.js';
 import { fetchLists, OWNER, ProfileNotFound, usernameFrom } from './anilist.js';
 import { cover, MEDIA } from './cover.js';
-import { initRecommend, openRecommend } from './recommend.js';
+import { offerAnime } from './recommend.js';
 import { getSuggestions, onSuggestionsChange, removeSuggestion, suggestionCard } from './suggestions.js';
 
 const SUGGESTED = 'SUGGESTED'; // a tab next to the AniList ones
@@ -77,7 +78,7 @@ export function showSuggestions() {
 }
 
 export function initList() {
-  initRecommend({ user: currentUser, lists: () => latest, onAdded: showSuggestions });
+  offerAnime({ user: currentUser, lists: () => latest, onAdded: showSuggestions });
   onSuggestionsChange(() => { if (latest && type === 'anime') draw(latest); });
   $('connect').addEventListener('submit', (e) => {
     e.preventDefault();
@@ -91,7 +92,7 @@ export function initList() {
   $('view-list').addEventListener('click', (e) => {
     if (e.target.id === 'change-user') { askUser(); $('user').select(); }
     if (e.target.id === 'retry') showList();
-    if (e.target.id === 'recommend-open') openRecommend();
+    if (e.target.id === 'recommend-open') openRecommend('anime');
     if (e.target.dataset.forget) removeSuggestion(Number(e.target.dataset.forget));
   });
 }

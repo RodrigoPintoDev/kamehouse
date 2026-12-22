@@ -2,6 +2,8 @@
 export const $ = (id) => document.getElementById(id);
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 export const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+/** Lower case without accents, so searches match however they are typed. */
+export const fold = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 export const joined = (parts) => parts.filter(Boolean).join(', ');
 
 /** A link to another site. `html` must already be escaped. */

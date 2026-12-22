@@ -1,11 +1,12 @@
 // Everything worth keeping, as one object. The backup file and the copy link both use it.
-import { toast } from '../lib/dom.js';
+import { addGames, allGames, cleanGames } from '../games/games.js';
+import { plural, toast } from '../lib/dom.js';
 import { KEYS, load, save } from '../lib/storage.js';
 import { addCollection, customCollections } from '../pops/collections.js';
 import { collectionsChanged } from '../pops/index.js';
 import { addMarks, cleanMarks, idsMarked } from '../pops/marks.js';
 
-export const snapshot = () => ({ have: idsMarked('have'), want: idsMarked('want'), user: load(KEYS.user), suggestions: load(KEYS.suggestions, []), collections: customCollections().map((c) => c.name) });
+export const snapshot = () => ({ have: idsMarked('have'), want: idsMarked('want'), user: load(KEYS.user), suggestions: load(KEYS.suggestions, []), collections: customCollections().map((c) => c.name), games: allGames() });
 
 const isSuggestion = (s) => Number.isInteger(s?.id) && typeof s.title === 'string' && /^https:\/\/anilist\.co\//.test(s.url) && /^https:\/\//.test(s.cover);
 
@@ -19,8 +20,10 @@ async function addMissingCollections(names) {
 /** Adds what is missing after asking. Nothing already on this device is removed. */
 export function restore(data) {
   const { have, want } = cleanMarks(data);
-  if (!confirm(`Add ${have.length} Have and ${want.length} Want marks to this device?`)) return;
+  const games = cleanGames(data.games);
+  if (!confirm(`Add ${have.length} Have and ${want.length} Want marks${games.length ? ` and ${plural(games.length, 'game')}` : ''} to this device?`)) return;
   addMarks({ have, want });
+  addGames(games);
   if (typeof data.user === 'string' && !load(KEYS.user)) save(KEYS.user, data.user.slice(0, 40));
   const mine = load(KEYS.suggestions, []);
   const others = (Array.isArray(data.suggestions) ? data.suggestions : []).filter((s) => isSuggestion(s) && !mine.some((m) => m.id === s.id));
@@ -36,7 +39,7 @@ export function saveFile() {
   link.download = `shelf-backup-${data.saved.slice(0, 10)}.json`;
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 10_000);
-  toast(`Backup saved with ${data.have.length + data.want.length} marks. Look in Downloads.`);
+  toast(`Backup saved with ${plural(data.have.length + data.want.length, 'mark')} and ${plural(data.games.length, 'game')}. Look in Downloads.`);
 }
 
 export async function loadFile(file) {

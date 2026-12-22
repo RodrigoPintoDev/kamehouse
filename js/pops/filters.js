@@ -1,6 +1,5 @@
 // Search, filters and sorting. Reads the form and returns the Pops to show.
-import { $, esc } from '../lib/dom.js';
-import { fold } from './catalog.js';
+import { $, esc, fold } from '../lib/dom.js';
 import { markOf } from './marks.js';
 
 const SMALL = ['Keychain', 'Bitty Pop', 'Pocket Pop'];

@@ -2,7 +2,7 @@
   "id": "/",
   "name": "Rodrigo's shelf",
   "short_name": "Shelf",
-  "description": "Funko Pops and anime, all in one place.",
+  "description": "Funko Pops, anime and games, all in one place.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -17,7 +17,9 @@
   ],
   "shortcuts": [
     { "name": "Pops", "url": "/#pops", "icons": [{ "src": "icons/192.png", "sizes": "192x192" }] },
-    { "name": "Anime", "url": "/#anime", "icons": [{ "src": "icons/192.png", "sizes": "192x192" }] }
+    { "name": "Anime", "url": "/#anime", "icons": [{ "src": "icons/192.png", "sizes": "192x192" }] },
+    { "name": "Games", "url": "/#games", "icons": [{ "src": "icons/192.png", "sizes": "192x192" }] },
+    { "name": "Voice timer", "url": "/#timer", "icons": [{ "src": "icons/192.png", "sizes": "192x192" }] }
   ],
   "screenshots": [
     { "src": "icons/screen-pops.jpg", "sizes": "780x1688", "type": "image/jpeg", "form_factor": "narrow", "label": "Pops" },

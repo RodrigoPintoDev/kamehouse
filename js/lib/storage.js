@@ -1,5 +1,5 @@
 // Everything the site remembers in this browser.
-export const KEYS = { marks: 'shelf:marks', franchise: 'shelf:franchise', collections: 'shelf:collections', user: 'shelf:anilist', lists: 'shelf:anilist-data', suggestions: 'shelf:suggestions' };
+export const KEYS = { marks: 'shelf:marks', franchise: 'shelf:franchise', collections: 'shelf:collections', user: 'shelf:anilist', lists: 'shelf:anilist-data', suggestions: 'shelf:suggestions', games: 'shelf:games', asked: 'shelf:asked', timer: 'shelf:timer', labels: 'shelf:labels' };
 
 export function load(key, fallback = null) {
   try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
