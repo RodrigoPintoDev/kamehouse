@@ -2,8 +2,9 @@ import { findMatch, idFor, IGNORE } from './match.mjs';
 import { ANY_EXCLUSIVE } from './traits.mjs';
 
 const MAX_PHOTOS = 4;
-const FILL_IF_MISSING = ['number', 'itemNo', 'series', 'year', 'url'];
+const FILL_IF_MISSING = ['number', 'itemNo', 'finish', 'series', 'year', 'url'];
 const photoKey = (src) => src.split('?')[0]; // shops change the query without changing the photo
+const isWikiPhoto = (src) => src.includes('nocookie.net') || src.startsWith('File:');
 const saleKey = (i) => i.number ?? i.id;
 
 function uniqueId(p, taken) {
@@ -14,7 +15,7 @@ function uniqueId(p, taken) {
 }
 
 const createEntry = (p, id, added) => ({
-  id, number: p.number, itemNo: p.itemNo, name: p.name, series: p.series, line: p.line, finish: p.finish,
+  id, franchise: p.franchise, number: p.number, itemNo: p.itemNo, name: p.name, series: p.series, line: p.line, finish: p.finish,
   exclusive: p.exclusive, year: p.year, images: [...p.images], url: p.url, added,
 });
 
@@ -26,6 +27,8 @@ function updateEntry(entry, p) {
     const known = entry.images.some((s) => photoKey(s) === photoKey(src));
     if (!known && entry.images.length < MAX_PHOTOS) entry.images.push(src);
   }
+  // Shops photograph the exact item they sell, so the wiki's photos are the backup.
+  entry.images.sort((a, b) => isWikiPhoto(a) - isWikiPhoto(b));
 }
 
 /** A box number is a pre-order only while nobody sells any version of it. */
@@ -41,7 +44,7 @@ function applyPreorders(items, listings) {
  */
 export function merge(saved, incoming, today) {
   const items = saved.map((i) => ({ ...i, images: [...i.images] }));
-  const added = saved.length ? today : null; // nothing is "new" on the very first run
+  const known = new Set(saved.map((i) => i.franchise)); // nothing is "new" the first time a franchise is read
   const taken = new Set(items.map((i) => i.id));
   const listings = [];
   const ignored = [];
@@ -50,7 +53,7 @@ export function merge(saved, incoming, today) {
     let entry = findMatch(items, p);
     if (entry === IGNORE) { ignored.push(p); continue; }
     if (entry) updateEntry(entry, p);
-    else items.push(entry = createEntry(p, uniqueId(p, taken), added));
+    else items.push(entry = createEntry(p, uniqueId(p, taken), known.has(p.franchise) ? today : null));
     if (p.preorder != null) listings.push([entry, p.preorder]);
   }
   applyPreorders(items, listings);

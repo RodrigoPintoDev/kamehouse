@@ -1,12 +1,13 @@
 // The Pops view: puts the pieces together and reacts to clicks.
 import { $, plural, setMessage, toast } from '../lib/dom.js';
 import { card, refreshMarks } from './card.js';
-import { allPops, getPop, loadCatalog } from './catalog.js';
+import { currentPops, getPop, isLoaded, loadCatalog } from './catalog.js';
 import { initDetail, openDetail } from './detail.js';
 import { applyFilters, clearFilters, onFilterChange } from './filters.js';
+import { initFranchises } from './franchises.js';
 import { onMarksChange, toggleMark } from './marks.js';
 import { replaceBrokenPhotos } from './photo.js';
-import { drawProgress, initProgress } from './progress.js';
+import { drawProgress } from './progress.js';
 import { receiveShelf, sendShelf } from './transfer.js';
 
 const NOTHING_MARKED = {
@@ -17,7 +18,7 @@ const NOTHING_MARKED = {
 const NO_MATCHES = '<p>No Pops match these filters.</p><button type="button" class="solid" id="clear">Clear filters</button>';
 
 function drawGrid() {
-  const { shown, status, narrowed } = applyFilters(allPops());
+  const { shown, status, narrowed } = applyFilters(currentPops());
   $('grid').innerHTML = shown.map(card).join('');
   $('count').textContent = plural(shown.length, 'Pop');
   setMessage('empty', shown.length ? '' : narrowed ? NO_MATCHES : `<p>${NOTHING_MARKED[status]}</p>`);
@@ -37,7 +38,7 @@ function onClick({ target }) {
 const longDate = (day) => new Date(`${day}T12:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 
 export async function initPops() {
-  initProgress();
+  initFranchises(showPops);
   initDetail();
   receiveShelf();
   onMarksChange(() => { refreshMarks(); drawProgress(); });
@@ -54,7 +55,7 @@ export async function initPops() {
 }
 
 export function showPops() {
-  if (!allPops().length) return;
+  if (!isLoaded()) return;
   drawProgress();
   drawGrid();
 }

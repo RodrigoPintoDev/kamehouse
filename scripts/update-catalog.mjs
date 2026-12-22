@@ -1,5 +1,6 @@
 // Refreshes data/pops.json. Runs on a schedule in GitHub Actions.
 import { readFile, writeFile } from 'node:fs/promises';
+import { franchises } from './catalog/franchises.mjs';
 import { merge } from './catalog/merge.mjs';
 import { sources } from './sources/index.mjs';
 
@@ -30,5 +31,6 @@ const changed = JSON.stringify(items) !== JSON.stringify(saved.items);
 const stale = !saved.checked || Date.parse(today) - Date.parse(saved.checked) >= WEEK_MS;
 if (changed || stale) await writeFile(FILE, JSON.stringify({ checked: today, items }, null, 1) + '\n');
 
+for (const { name } of franchises) console.log(`${name}: ${items.filter((i) => i.franchise === name).length}`);
 console.log(`${items.length} Pops, ${items.length - saved.items.length} new, ${items.filter((i) => !i.images.length).length} without a photo, ${ignored.length} vague listings ignored`);
 if (process.env.VERBOSE) for (const p of ignored) console.log('  ignored:', p.name, p.finish ?? '', p.url);

@@ -1,0 +1,39 @@
+// The collections on the shelf. To add another, describe it here and give its shop sections in sources/index.mjs.
+export const franchises = [
+  {
+    name: 'Dragon Ball',
+    slug: 'dragon-ball',
+    match: /dragon\s*ball|\bdb[zs]\b/i,
+    series: [
+      [/daima/i, 'Daima'],
+      [/ball\s*gt\b|\bdbgt\b/i, 'GT'],
+      [/ball\s*(z\s*)?:?\s*super|\bdbs\b|\bbroly the movie|super hero/i, 'Super'],
+      [/ball\s*z|\bdbz\b/i, 'Z'],
+      [/dragon\s*-?ball|\bdb\b/i, 'Dragon Ball'],
+    ],
+    // How often a description mentions each series, for shops that leave it out of the title.
+    mentions: { Daima: /daima/gi, GT: /ball gt|\bGT\b/g, Super: /ball super/gi, Z: /ball z/gi },
+    // Removed from listing titles to leave the character's name.
+    inTitles: [
+      [/dragon\s*ball\s*(z|gt|daima)?\s*(super(?!\s+(saiyan|hercule|trunks|vegeta|buu|android|baby|yi)))?\s*:?\s*(broly( the movie)?\s*(-|:)?|super hero)?/i, ' '],
+      [/\bdb[zs]\b:?/i, ' '],
+    ],
+  },
+  {
+    name: 'One Piece',
+    slug: 'one-piece',
+    match: /one\s*piece/i,
+    series: [[/one\s*piece/i, 'One Piece']],
+    inTitles: [[/(shonen jump\s*)?one\s*piece\s*[:-]?/gi, ' ']],
+  },
+  {
+    name: 'Naruto',
+    slug: 'naruto',
+    match: /naruto|boruto/i,
+    series: [[/boruto/i, 'Boruto'], [/shippuden/i, 'Shippuden'], [/naruto/i, 'Naruto']],
+    // "Naruto" is also a character, so on its own it only goes when a separator follows.
+    inTitles: [[/^\s*naruto\s+(?=naruto)/i, ''], [/boruto\s*:?\s*naruto next generations?\s*[:-]?/i, ' '], [/naruto\s*:?\s*shippuden\s*[:-]?/i, ' '], [/(^|\s)naruto\s*(:|\s-)\s/i, ' ']],
+  },
+];
+
+export const franchiseOf = (text) => franchises.find((f) => f.match.test(text ?? '')) ?? null;

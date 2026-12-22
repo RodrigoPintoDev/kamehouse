@@ -4,12 +4,15 @@ import { fold } from './catalog.js';
 import { markOf } from './marks.js';
 
 const SMALL = ['Keychain', 'Bitty Pop', 'Pocket Pop'];
+const BIG = ['Multi-pack', 'Moment', 'Pop Ride', 'Pop Town'];
 const KIND = {
   regular: (p) => p.line === 'Pop' && !p.finish,
   chase: (p) => p.finish === 'Chase',
-  finish: (p) => p.line === 'Pop' && p.finish && p.finish !== 'Chase',
+  glow: (p) => p.finish === 'Glow',
+  finish: (p) => p.finish && !['Chase', 'Glow'].includes(p.finish),
+  exclusive: (p) => p.exclusive,
   preorder: (p) => p.preorder,
-  packs: (p) => p.line === 'Multi-pack',
+  packs: (p) => BIG.includes(p.line),
   small: (p) => SMALL.includes(p.line),
 };
 const byName = (a, b) => a.name.localeCompare(b.name);

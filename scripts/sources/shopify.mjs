@@ -1,26 +1,35 @@
 // Reads any shop that runs on Shopify. Shops differ only by the options in index.mjs.
+import { franchiseOf } from '../catalog/franchises.mjs';
 import { createRecord } from '../catalog/record.mjs';
 import { decode, plain } from '../catalog/text.mjs';
-import { cleanName, isNoise } from '../catalog/title.mjs';
-import { exclusiveOf, finishOf, isDragonBall, lineOf, seriesOf } from '../catalog/traits.mjs';
+import { figureName } from '../catalog/title.mjs';
+import { exclusiveOf, finishOf, lineOf, separateLineOf, seriesOf } from '../catalog/traits.mjs';
 import { getJson, pause } from './http.mjs';
 
 const PAGE_SIZE = 250;
 const MAX_PAGES = 20;
-const MENTIONS = { Daima: /daima/gi, GT: /ball gt|\bGT\b/g, Super: /ball super/gi, Z: /ball z/gi };
-
-function mostMentionedSeries(text) {
-  const [series, count] = Object.entries(MENTIONS)
+/** The series a description mentions most, for shops that leave it out of the title. */
+function seriesFromText(text, franchise) {
+  const { mentions } = franchise;
+  if (!mentions) return seriesOf(text, franchise);
+  const [series, count] = Object.entries(mentions)
     .map(([name, pattern]) => [name, (text.match(pattern) ?? []).length])
     .sort((a, b) => b[1] - a[1])[0];
   return count ? series : null;
 }
 
+/** Vendor and type are sometimes wrong, so the description has to agree when it names a franchise. */
+function franchiseFromDetails(about, body) {
+  const stated = franchiseOf(about);
+  return !stated || stated.match.test(body) ? stated : franchiseOf(body) ?? stated;
+}
+
+const headingOf = (body) => body.match(/name:\s*(.{0,140})/i)?.[1] ?? '';
+
 function boxNumber(title, body, shop) {
-  const heading = body.match(/name:\s*(.{0,140})/i)?.[1] ?? '';
   const found = title.match(/#\s?(\d{1,4})\b/) ?? title.match(/\[(\d{1,4})\]/)
-    ?? (shop.trailingNumber ? title.match(/Dragon Ball.*?\s(\d{2,4})\b/i) : null)
-    ?? (shop.numberInBody ? heading.match(/#(\d{1,4})\b/) ?? body.match(/box number:\s*#(\d+)/i) : null);
+    ?? (shop.trailingNumber ? title.match(/(?:Dragon Ball|One Piece|Naruto|Boruto).*?\s(\d{2,4})\b/i) : null)
+    ?? (shop.numberInBody ? headingOf(body).match(/#(\d{1,4})\b/) ?? body.match(/box number:\s*#(\d+)/i) : null);
   return found ? Number(found[1]) : null;
 }
 
@@ -30,13 +39,17 @@ export function parseProduct(product, shop) {
   const body = plain(product.body_html);
   const listing = `${title} ${tags}`;
   const about = `${listing} ${product.vendor} ${product.product_type}`;
-  if (!isDragonBall(about) || !/funko|\bpop\b/i.test(about) || isNoise(title)) return null;
-  const line = /pop! town/i.test(about) ? 'Pop Town' : lineOf(title);
+  const franchise = franchiseOf(title) ?? franchiseOf(tags) ?? franchiseFromDetails(about, body);
+  if (!franchise || !/funko|\bpop\b/i.test(about) || product.product_type === 'Apparel') return null;
+  const name = figureName(title);
+  if (!name) return null;
+  const line = /bitty/i.test(title) ? 'Bitty Pop' : separateLineOf(`${about} ${headingOf(body).slice(0, 60)}`) ?? lineOf(title);
   return createRecord({
+    franchise: franchise.name,
     number: line === 'Keychain' ? null : boxNumber(title, body, shop),
     itemNo: body.match(/funko item number:\s*(\d{4,6})/i)?.[1] ?? null,
-    name: cleanName(title),
-    series: (shop.seriesInTitle ? seriesOf(title) : null) ?? (/ball gt/i.test(tags) ? 'GT' : mostMentionedSeries(body)),
+    name,
+    series: (shop.seriesInTitle ? seriesOf(title, franchise) : null) ?? (/ball gt/i.test(tags) ? 'GT' : seriesFromText(`${tags} ${body}`, franchise)),
     line,
     finish: finishOf(title),
     exclusive: exclusiveOf(listing),

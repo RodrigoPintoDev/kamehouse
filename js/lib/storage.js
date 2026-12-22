@@ -1,5 +1,5 @@
 // Everything the site remembers in this browser.
-export const KEYS = { marks: 'shelf:marks', user: 'shelf:anilist', lists: 'shelf:anilist-data' };
+export const KEYS = { marks: 'shelf:marks', franchise: 'shelf:franchise', user: 'shelf:anilist', lists: 'shelf:anilist-data' };
 
 export function load(key, fallback = null) {
   try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
@@ -8,3 +8,6 @@ export function load(key, fallback = null) {
 export function save(key, value) {
   try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { return false; }
 }
+
+/** Asks the browser not to clear this site's data when the phone runs low on space. */
+export const keepStorage = () => navigator.storage?.persist?.().catch(() => false);

@@ -2,15 +2,20 @@
 import { esc } from '../lib/dom.js';
 import { getPop } from './catalog.js';
 
+const isWiki = (src) => src.includes('static.wikia.nocookie.net');
+
 function sized(src, width) {
+  if (isWiki(src)) return src.replace('/revision/latest', `/revision/latest/scale-to-width-down/${width}`);
   const url = new URL(src, location.href);
   if (url.host === 'cdn.shopify.com') url.searchParams.set('width', width);
   return url.href;
 }
+// The wiki only serves photos to pages that say who is asking. Shops do not need to know.
+const policy = (src) => (isWiki(src) ? 'origin' : 'no-referrer');
 const placeholder = (p) => `<span class="none"><b>${p.number ?? 'Pop'}</b>No photo yet</span>`;
 
 export const photo = (p, width, { lazy = false } = {}) => (p.photos.length
-  ? `<img src="${esc(sized(p.photos[0], width))}" data-pop="${esc(p.id)}" data-try="0" data-width="${width}" alt="" referrerpolicy="no-referrer" decoding="async"${lazy ? ' loading="lazy"' : ''}>`
+  ? `<img src="${esc(sized(p.photos[0], width))}" data-pop="${esc(p.id)}" data-try="0" data-width="${width}" alt="" referrerpolicy="${policy(p.photos[0])}" decoding="async"${lazy ? ' loading="lazy"' : ''}>`
   : placeholder(p));
 
 /** Shops take photos down. Work through the backups before giving up. */
@@ -19,7 +24,10 @@ export function replaceBrokenPhotos() {
     if (!target.dataset?.pop) return;
     const p = getPop(target.dataset.pop);
     const next = Number(target.dataset.try) + 1;
-    if (p.photos[next]) { target.dataset.try = next; target.src = sized(p.photos[next], target.dataset.width); }
-    else target.outerHTML = placeholder(p);
+    if (p.photos[next]) {
+      target.dataset.try = next;
+      target.referrerPolicy = policy(p.photos[next]);
+      target.src = sized(p.photos[next], target.dataset.width);
+    } else target.outerHTML = placeholder(p);
   }, true);
 }

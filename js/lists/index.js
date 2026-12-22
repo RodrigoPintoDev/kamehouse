@@ -1,10 +1,10 @@
 // The anime and manga views.
-import { $, esc, externalLink, setMessage } from '../lib/dom.js';
+import { $, esc, externalLink, segments, setMessage } from '../lib/dom.js';
 import { KEYS, load, save } from '../lib/storage.js';
 import { fetchLists, ProfileNotFound, usernameFrom } from './anilist.js';
 import { cover, MEDIA } from './cover.js';
 
-const OWNER = 'Corsby'; // shown until someone picks another profile on this device
+const OWNER = 'Crosby'; // shown until someone picks another profile on this device
 const FRESH_MS = 5 * 60 * 1000;
 const LOADING = '<p>Loading your list from AniList.</p>';
 const NO_ANSWER = '<p>AniList did not answer. Wait a minute, then try again.</p><button type="button" class="solid" id="retry">Try again</button>';
@@ -27,7 +27,7 @@ function draw(data) {
   if (!present.includes(chosen[type])) chosen[type] = present[0];
   $('list-user').innerHTML = `${externalLink(data.user.siteUrl, `${esc(data.user.name)} on AniList`)} <button type="button" id="change-user">Change</button>`;
   $('list-status').hidden = !present.length;
-  $('list-status').innerHTML = present.map((s) => `<label><input type="radio" name="list" value="${s}"${s === chosen[type] ? ' checked' : ''}><span>${statuses[s]} ${withStatus(s).length}</span></label>`).join('');
+  $('list-status').innerHTML = segments('list', present.map((s) => [s, `${statuses[s]} ${withStatus(s).length}`]), chosen[type]);
   $('covers').innerHTML = withStatus(chosen[type]).map((e) => cover(e, type)).join('');
   setMessage('list-empty', present.length ? '' : `<p>There is no ${type} on this AniList profile yet.</p>`);
 }

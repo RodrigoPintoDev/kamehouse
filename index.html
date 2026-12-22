@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Rodrigo's shelf</title>
-  <meta name="description" content="Dragon Ball Funko Pops, anime and manga, all in one place.">
+  <meta name="description" content="Dragon Ball, One Piece and Naruto Funko Pops, anime and manga, all in one place.">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#d5ebdf" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0f2229" media="(prefers-color-scheme: dark)">
@@ -34,7 +34,8 @@
 
   <main id="main" tabindex="-1">
     <section id="view-pops" hidden>
-      <h1 class="sr">Dragon Ball Funko Pops</h1>
+      <h1 class="sr">Funko Pops</h1>
+      <div class="segments collections" id="franchises" role="radiogroup" aria-label="Collection"></div>
       <div class="progress">
         <ol class="balls" id="balls" aria-hidden="true"></ol>
         <p class="tally" id="tally" aria-live="polite"></p>
@@ -52,10 +53,9 @@
         </div>
         <div class="selects">
           <label><span class="sr">Series</span><select class="field" id="series">
-            <option value="">Every series</option><option>Dragon Ball</option><option value="Z">Dragon Ball Z</option><option value="GT">Dragon Ball GT</option><option value="Super">Dragon Ball Super</option><option value="Daima">Dragon Ball Daima</option>
-          </select></label>
+</select></label>
           <label><span class="sr">Type</span><select class="field" id="kind">
-            <option value="">Every type</option><option value="regular">Regular Pops</option><option value="chase">Chases</option><option value="finish">Glow, metallic and other versions</option><option value="preorder">Pre-orders</option><option value="packs">Multi-packs</option><option value="small">Keychains and Bitty Pops</option>
+            <option value="">Every type</option><option value="regular">Regular Pops</option><option value="chase">Chases</option><option value="glow">Glow in the dark</option><option value="finish">Metallic, flocked and other versions</option><option value="exclusive">Shop and convention exclusives</option><option value="preorder">Pre-orders</option><option value="packs">Multi-packs, rides and scenes</option><option value="small">Keychains and Bitty Pops</option>
           </select></label>
           <label><span class="sr">Sort by</span><select class="field" id="sort">
             <option value="new">Newest</option><option value="number">Box number</option><option value="name">Name</option>
@@ -69,7 +69,7 @@
       <footer class="foot">
         <button type="button" class="plain" id="transfer">Copy to another device</button>
         <p id="checked"></p>
-        <p>Details from the <a href="https://funko.fandom.com/wiki/Pop!_Animation">Funko Wiki</a> (CC BY-SA). Photos from Funko and the shops linked on each Pop.</p>
+        <p>Details from the <a href="https://funko.fandom.com/wiki/Pop!_Animation">Funko Wiki</a> (CC BY-SA). Photos from Funko, the wiki and the shops linked on each Pop.</p>
       </footer>
     </section>
 

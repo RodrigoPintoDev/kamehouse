@@ -3,14 +3,14 @@
 const firstMatch = (rules, fallback = null) => (text) => rules.find(([pattern]) => pattern.test(text ?? ''))?.[1] ?? fallback;
 
 export const CHASE = 'Chase';
-export const isDragonBall = (text) => /dragon\s*ball|\bdb[zs]\b/i.test(text);
+/** The series within one franchise. */
+export const seriesOf = (text, franchise) => firstMatch(franchise.series)(text);
 
-export const seriesOf = firstMatch([
-  [/daima/i, 'Daima'],
-  [/ball\s*gt\b|\bdbgt\b/i, 'GT'],
-  [/ball\s*(z\s*)?:?\s*super|\bdbs\b|\bbroly the movie|super hero/i, 'Super'],
-  [/ball\s*z|\bdbz\b/i, 'Z'],
-  [/dragon\s*-?ball|\bdb\b/i, 'Dragon Ball'],
+/** Lines with box numbers of their own, so their #111 is not the #111 of the main line. */
+export const separateLineOf = firstMatch([
+  [/pop!? towns?\b/i, 'Pop Town'],
+  [/pop!? rides?\b|\(ride!?\)|, rides,|on gamakichi/i, 'Pop Ride'],
+  [/live action|netflix|\blive s\d/i, 'Live action'],
 ]);
 
 export const lineOf = firstMatch([
@@ -55,12 +55,16 @@ export const exclusiveOf = firstMatch([
   [/insider club/i, 'Funko Insider Club'],
   [/over 9000\.com/i, 'Over9000.com'],
   [/bam!/i, 'BAM!'],
-  [/alliance entertainment/i, 'Alliance Entertainment'],
+  [/alliance entertainment|\bAE\b/i, 'Alliance Entertainment'],
   [/evend/i, 'eVend'],
   [/toys "?r"? us/i, 'Toys R Us'],
+  [/crunchyroll/i, 'Crunchyroll'],
+  [/chrono toys/i, 'Chrono Toys'],
+  [/dragons trading/i, 'Dragons Trading'],
+  [/toystop/i, 'ToyStop'],
   [/funimation/i, 'Funimation'],
   [/anime expo/i, 'Anime Expo'],
-  [/convention|nycc|sdcc|c2e2|eccc|dragon con|comic con|japan expo|entertainment expo|summer exclusive/i, 'Convention'],
+  [/convention|wondercon|funkon|\bpax\b|nycc|sdcc|c2e2|eccc|dragon con|comic con|japan expo|entertainment expo|summer exclusive/i, 'Convention'],
   [/special edition|specialty series|gitd se/i, 'Special Edition'],
   [/\bexclusive|exclsuive/i, ANY_EXCLUSIVE],
 ]);

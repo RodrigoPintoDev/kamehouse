@@ -1,5 +1,6 @@
 /** The one shape every source returns. A source only fills in what it knows. */
 export const createRecord = (known) => ({
+  franchise: null, // a name from franchises.mjs
   number: null, // on the box
   itemNo: null, // Funko's own product number
   name: '',

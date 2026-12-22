@@ -7,6 +7,10 @@ export const joined = (parts) => parts.filter(Boolean).join(', ');
 /** A link to another site. `html` must already be escaped. */
 export const externalLink = (href, html) => `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${html}</a>`;
 
+/** Radio buttons drawn as one bar. `options` is a list of [value, label]. */
+export const segments = (name, options, chosen) => options.map(([value, label]) =>
+  `<label><input type="radio" name="${name}" value="${esc(value)}"${value === chosen ? ' checked' : ''}><span>${esc(label)}</span></label>`).join('');
+
 /** Shows a message in place of content, or hides it when there is nothing to say. */
 export function setMessage(id, html = '') {
   $(id).hidden = !html;

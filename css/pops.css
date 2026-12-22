@@ -1,4 +1,7 @@
-/* Seven balls, each worth a seventh of the collection */
+/* The collection, then its orbs. Each orb is an equal share of it. */
+.collections { max-width: 520px; margin-top: 4px; }
+.balls[data-franchise="One Piece"] { --ball: #f7cf6b; --edge: #b98a1d; --star: #a8231c; }
+.balls[data-franchise="Naruto"] { --ball: #f4702a; --edge: #b8430c; --star: #10243e; }
 .progress { padding: 20px 0 26px; }
 .balls { display: flex; gap: clamp(6px, 1.6vw, 20px); max-width: 860px; }
 .balls li { flex: 1; min-width: 0; }
@@ -8,7 +11,7 @@
 .balls .level { transform-box: fill-box; transform-origin: bottom; transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
 .balls .stars { fill: var(--line); }
 .balls .full .stars { fill: var(--star); }
-.balls .full .shell { stroke: #d98200; }
+.balls .full .shell { stroke: var(--edge, #d98200); }
 .balls .shine { fill: #fff; opacity: 0; }
 .balls .full .shine { opacity: .65; }
 .tally { margin-top: 16px; font-size: 1.05rem; }

@@ -1,6 +1,6 @@
 # Shelf
 
-A personal hub: every Dragon Ball Funko Pop with Have and Want buttons, plus an AniList anime and manga list.
+A personal hub: every Dragon Ball, One Piece and Naruto Funko Pop with Have and Want buttons, plus an AniList anime and manga list.
 
 Live at https://shelf-eight-lac.vercel.app
 
@@ -8,7 +8,7 @@ Plain HTML, CSS and JavaScript. There is no build step.
 
 ## How the Pop list stays current
 
-`.github/workflows/update-catalog.yml` runs `npm run update` every morning. It reads the Funko Wiki, the Dragon Ball page on funko.com and the public product feeds of five shops, merges them into `data/pops.json` and commits any change. The site reads the list from this repo, so changes show up without a new deploy; the copy deployed with the site is the backup. If a source is down, the entries it supplied stay as they were.
+`.github/workflows/update-catalog.yml` runs `npm run update` every morning. It reads the Funko Wiki, the pages for each series on funko.com and the public product feeds of five shops, merges them into `data/pops.json` and commits any change. The site reads the list from this repo, so changes show up without a new deploy; the copy deployed with the site is the backup. If a source is down, the entries it supplied stay as they were.
 
 Entries are never deleted and ids never change, so saved marks keep working.
 
@@ -20,7 +20,7 @@ Entries are never deleted and ids never change, so saved marks keep working.
 | `js/pops` | The Pops view, one file per job: catalogue, marks, filters, card, detail, progress, transfer |
 | `js/lists` | The anime and manga views, and the AniList request |
 | `css` | One file per part of the page. Shared pieces are in `components.css` |
-| `scripts/sources` | One reader per kind of source. Add a Shopify shop with one line in `index.mjs` |
+| `scripts/sources` | One reader per kind of source. Add a Shopify shop with one line in `index.mjs`, or a new franchise in `scripts/catalog/franchises.mjs` and `js/pops/franchises.js` |
 | `scripts/catalog` | Cleans titles, recognises versions and merges records into the list |
 
 ## Run it
