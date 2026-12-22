@@ -2,6 +2,9 @@
 import { joined } from '../lib/dom.js';
 
 const SERIES = { 'Dragon Ball': 'Dragon Ball', Z: 'Dragon Ball Z', GT: 'Dragon Ball GT', Super: 'Dragon Ball Super', Daima: 'Dragon Ball Daima' };
+// The daily update lands in the repo first, so read it there. The copy next to the page is the backup.
+const LISTS = ['https://raw.githubusercontent.com/RodrigoPintoDev/shelf/main/data/pops.json', 'data/pops.json'];
+const LIST_TIMEOUT_MS = 5000;
 const NEW_FOR_MS = 45 * 864e5;
 let pops = [];
 let byId = new Map();
@@ -20,11 +23,20 @@ export const fold = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u0
 const searchText = (p) => fold(`${p.name} #${p.number ?? ''} ${p.finish ?? ''} ${p.exclusive ?? ''} ${SERIES[p.series] ?? ''} ${p.line} ${p.year ?? ''}`)
   .replace(/super saiyan/g, 'super saiyan ssj ss');
 
+async function fetchList([url, ...backups]) {
+  try {
+    const res = await fetch(url, { cache: 'no-cache', signal: backups.length ? AbortSignal.timeout(LIST_TIMEOUT_MS) : undefined });
+    if (!res.ok) throw new Error(res.status);
+    return await res.json();
+  } catch (err) {
+    if (!backups.length) throw err;
+    return fetchList(backups);
+  }
+}
+
 /** Fills the catalogue and returns the date it was last checked. */
 export async function loadCatalog() {
-  const res = await fetch('data/pops.json', { cache: 'no-cache' });
-  if (!res.ok) throw new Error(res.status);
-  const { items, checked } = await res.json();
+  const { items, checked } = await fetchList(LISTS);
   const photosByNumber = new Map();
   for (const p of items) if (p.images.length && !photosByNumber.has(p.number)) photosByNumber.set(p.number, p.images);
   pops = items.map((p) => {

@@ -6,7 +6,7 @@ Plain HTML, CSS and JavaScript. There is no build step.
 
 ## How the Pop list stays current
 
-`.github/workflows/update-catalog.yml` runs `npm run update` every morning. It reads the Funko Wiki, the Dragon Ball page on funko.com and the public product feeds of five shops, merges them into `data/pops.json` and commits any change. The host then redeploys. If a source is down, the entries it supplied stay as they were.
+`.github/workflows/update-catalog.yml` runs `npm run update` every morning. It reads the Funko Wiki, the Dragon Ball page on funko.com and the public product feeds of five shops, merges them into `data/pops.json` and commits any change. The site reads the list from this repo, so changes show up without a new deploy; the copy deployed with the site is the backup. If a source is down, the entries it supplied stay as they were.
 
 Entries are never deleted and ids never change, so saved marks keep working.
 
