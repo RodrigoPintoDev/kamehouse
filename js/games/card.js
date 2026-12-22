@@ -1,5 +1,6 @@
 // Draws a game, on the list and among the search results.
 import { esc, joined, plural } from '../lib/dom.js';
+import { standIn } from '../lib/images.js';
 import { STATUSES } from './games.js';
 
 export const hoursText = (hours) => (hours ? plural(hours, 'hour') : '');
@@ -19,23 +20,9 @@ export const picture = (g) => (g.cover
   ? `<img src="${esc(g.cover)}" data-cover="${esc(g.title)}" alt="" loading="lazy" decoding="async"${g.id[0] === 's' ? ' class="landscape"' : ' crossorigin="anonymous"'}>`
   : noCover(g.title));
 
-const RETRIES_MS = [12_000, 40_000]; // Wikipedia turns requests away for a moment when it is busy
-/** Shows the name while a cover is missing, and tries it again a little later. */
-export const replaceBrokenCovers = () => document.addEventListener('error', ({ target: image }) => {
-  if (!image.dataset?.cover) return;
-  const name = document.createElement('span');
-  name.className = 'no-cover';
-  name.ariaHidden = 'true';
-  name.textContent = image.dataset.cover;
-  image.replaceWith(name);
-  const tried = Number(image.dataset.tried ?? 0);
-  if (tried >= RETRIES_MS.length) return;
-  setTimeout(() => {
-    if (!name.isConnected) return;
-    const again = image.cloneNode();
-    again.dataset.tried = tried + 1;
-    name.replaceWith(again);
-  }, RETRIES_MS[tried]);
+/** Shows the name while a cover is missing. */
+export const replaceBrokenCovers = () => document.addEventListener('error', ({ target }) => {
+  if (target.dataset?.cover) standIn(target, noCover(target.dataset.cover));
 }, true);
 
 const capital = (s) => s.charAt(0).toUpperCase() + s.slice(1);

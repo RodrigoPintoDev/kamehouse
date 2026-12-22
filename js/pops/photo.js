@@ -1,5 +1,6 @@
 // Pop photos: the right size, backups when one is taken down, and a placeholder when there is none.
 import { esc } from '../lib/dom.js';
+import { standIn } from '../lib/images.js';
 import { getPop } from './catalog.js';
 
 const isWiki = (src) => src.includes('static.wikia.nocookie.net');
@@ -28,6 +29,6 @@ export function replaceBrokenPhotos() {
       target.dataset.try = next;
       target.referrerPolicy = policy(p.photos[next]);
       target.src = sized(p.photos[next], target.dataset.width);
-    } else target.outerHTML = placeholder(p);
+    } else standIn(target, placeholder(p), { src: sized(p.photos[0], target.dataset.width), policy: policy(p.photos[0]), dataset: { try: 0 } });
   }, true);
 }

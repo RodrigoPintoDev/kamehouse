@@ -2,7 +2,7 @@
 import { $, toast } from '../lib/dom.js';
 import { KEYS, load, save } from '../lib/storage.js';
 import { clock, cuesFor, MAX_SECONDS } from './cues.js';
-import { recordTrack } from './track.js';
+import { loadVoice, recordTrack } from './track.js';
 
 const DEFAULTS = { total: 330, every: 10, countLast: true };
 const audio = new Audio();
@@ -52,6 +52,7 @@ async function toggle() {
   if (isRunning()) return audio.pause();
   if (readForm().total < 5) return toast('Set at least 5 seconds.');
   $('timer-start').disabled = true;
+  $('timer-start').textContent = 'Getting ready';
   try {
     await prepare();
     await audio.play();
@@ -60,7 +61,10 @@ async function toggle() {
   finally { $('timer-start').disabled = false; draw(); }
 }
 
-export const showTimer = draw;
+export function showTimer() {
+  draw();
+  loadVoice().catch(() => {}); // ready by the time Start is tapped
+}
 
 export function initTimer() {
   const { total, every, countLast } = { ...DEFAULTS, ...load(KEYS.timer) };
