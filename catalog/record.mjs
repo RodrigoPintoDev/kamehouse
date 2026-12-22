@@ -7,6 +7,7 @@ export const createRecord = (known) => ({
   series: null,
   line: 'Pop',
   finish: null,
+  chaseFinish: null, // for a chase, what it looks like
   exclusive: null,
   year: null,
   preorder: null, // null means the source does not sell it, so cannot say
@@ -14,5 +15,6 @@ export const createRecord = (known) => ({
   url: null,
   from: 'shop', // shop, funko or wiki: how far the merge trusts it
   onlyVersion: false,
+  sharedNumber: false, // the wiki lists different figures under this box number
   ...known,
 });

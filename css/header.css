@@ -1,6 +1,7 @@
 /* Header */
 .top { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 18px var(--side); max-width: 1560px; margin: 0 auto; }
 .brand { font-family: var(--display); font-size: 1.25rem; text-decoration: none; }
+.install { min-height: 40px; margin-left: auto; }
 .tabs { display: flex; gap: 4px; }
 .tabs a { display: flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 8px; text-decoration: none; font-weight: 700; }
 .tabs a:hover { background: color-mix(in srgb, var(--card) 60%, transparent); }

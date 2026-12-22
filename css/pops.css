@@ -1,5 +1,7 @@
 /* The collection, then its orbs. Each orb is an equal share of it. */
-.collections { max-width: 520px; margin-top: 4px; }
+.collections { display: flex; gap: 8px; margin-top: 4px; }
+.collections .segments { flex: 0 1 auto; min-width: 0; }
+.collections .plain { flex: none; min-height: 46px; padding: 0 12px; border-color: var(--line); background: var(--card); }
 .balls[data-franchise="One Piece"] { --ball: #f7cf6b; --edge: #b98a1d; --star: #a8231c; }
 .balls[data-franchise="Naruto"] { --ball: #f4702a; --edge: #b8430c; --star: #10243e; }
 .progress { padding: 20px 0 26px; }
@@ -16,9 +18,11 @@
 .balls .full .shine { opacity: .65; }
 .tally { margin-top: 16px; font-size: 1.05rem; }
 .tally strong { font: 400 var(--title)/1.1 var(--display); display: block; }
+.meter-note { color: var(--soft); font-size: .9rem; margin-top: 4px; }
 
 /* Filters */
 .filters { position: sticky; top: 0; z-index: 5; display: grid; grid-template-columns: minmax(200px, 1fr) auto auto; gap: 10px; padding: 12px 0; background: var(--page); }
+.series { grid-column: 1 / -1; }
 .selects { display: flex; gap: 8px; }
 .selects select { width: 164px; padding: 0 8px; text-overflow: ellipsis; }
 .count { padding: 6px 0 12px; color: var(--soft); }
@@ -61,3 +65,4 @@
   .info { padding: 10px 10px 8px; }
   .marks { gap: 6px; padding: 0 8px 8px; }
 }
+

@@ -1,3 +1,5 @@
+import { slug } from './text.mjs';
+
 // The collections on the shelf. To add another, describe it here and give its shop sections in sources/index.mjs.
 export const franchises = [
   {
@@ -23,6 +25,7 @@ export const franchises = [
     name: 'One Piece',
     slug: 'one-piece',
     match: /one\s*piece/i,
+    superSized: /\bsuper\b/i, // "Pop! Super" is a size here, not part of a name
     series: [[/one\s*piece/i, 'One Piece']],
     inTitles: [[/(shonen jump\s*)?one\s*piece\s*[:-]?/gi, ' ']],
   },
@@ -36,4 +39,17 @@ export const franchises = [
   },
 ];
 
-export const franchiseOf = (text) => franchises.find((f) => f.match.test(text ?? '')) ?? null;
+export const franchiseOf = (text, list = franchises) => list.find((f) => f.match.test(text ?? '')) ?? null;
+
+/** A franchise nobody described here, made from its name alone. Used for collections added on the site. */
+export function franchiseFromName(name) {
+  const words = name.match(/[\p{L}\p{N}]+/gu) ?? [];
+  const pattern = words.join('[^\\p{L}\\p{N}]*');
+  return {
+    name,
+    slug: slug(name),
+    match: new RegExp(`(?<![\\p{L}\\p{N}])${pattern}(?![\\p{L}\\p{N}])`, 'iu'),
+    series: [],
+    inTitles: [[new RegExp(`${pattern}\\s*[:-]?`, 'giu'), ' ']],
+  };
+}

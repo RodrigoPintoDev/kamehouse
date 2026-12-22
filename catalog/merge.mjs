@@ -1,21 +1,21 @@
 import { findMatch, idFor, IGNORE } from './match.mjs';
 import { ANY_EXCLUSIVE } from './traits.mjs';
 
-const MAX_PHOTOS = 4;
-const FILL_IF_MISSING = ['number', 'itemNo', 'finish', 'series', 'year', 'url'];
+const MAX_PHOTOS = 5;
+const FILL_IF_MISSING = ['number', 'itemNo', 'finish', 'chaseFinish', 'series', 'year', 'url'];
 const photoKey = (src) => src.split('?')[0]; // shops change the query without changing the photo
 const isWikiPhoto = (src) => src.includes('nocookie.net') || src.startsWith('File:');
 const saleKey = (i) => i.number ?? i.id;
 
-function uniqueId(p, taken) {
-  let id = idFor(p);
+function uniqueId(p, taken, prefix) {
+  let id = prefix + idFor(p);
   while (taken.has(id)) id += '-2';
   taken.add(id);
   return id;
 }
 
 const createEntry = (p, id, added) => ({
-  id, franchise: p.franchise, number: p.number, itemNo: p.itemNo, name: p.name, series: p.series, line: p.line, finish: p.finish,
+  id, franchise: p.franchise, number: p.number, itemNo: p.itemNo, name: p.name, series: p.series, line: p.line, finish: p.finish, chaseFinish: p.chaseFinish,
   exclusive: p.exclusive, year: p.year, images: [...p.images], url: p.url, added,
 });
 
@@ -27,8 +27,19 @@ function updateEntry(entry, p) {
     const known = entry.images.some((s) => photoKey(s) === photoKey(src));
     if (!known && entry.images.length < MAX_PHOTOS) entry.images.push(src);
   }
-  // Shops photograph the exact item they sell, so the wiki's photos are the backup.
-  entry.images.sort((a, b) => isWikiPhoto(a) - isWikiPhoto(b));
+}
+
+/**
+ * Shops show the item they sell, so their photos come first. When a box number has several
+ * versions they sometimes show the wrong one, and the wiki, which has a photo per version, leads.
+ */
+function orderPhotos(items) {
+  const versions = new Map();
+  for (const i of items) versions.set(saleKey(i), (versions.get(saleKey(i)) ?? 0) + 1);
+  for (const i of items) {
+    const wikiFirst = versions.get(saleKey(i)) > 1 ? -1 : 1;
+    i.images.sort((a, b) => wikiFirst * (isWikiPhoto(a) - isWikiPhoto(b)));
+  }
 }
 
 /** A box number is a pre-order only while nobody sells any version of it. */
@@ -41,22 +52,31 @@ function applyPreorders(items, listings) {
 /**
  * Folds fresh records into the saved catalogue. Entries are never removed and
  * ids never change, because saved Have/Want marks point at them.
+ * `prefix` keeps the ids of a separate catalogue apart from this one.
  */
-export function merge(saved, incoming, today) {
+export function merge(saved, incoming, today, prefix = '') {
   const items = saved.map((i) => ({ ...i, images: [...i.images] }));
   const known = new Set(saved.map((i) => i.franchise)); // nothing is "new" the first time a franchise is read
+  // A figure from an earlier year is new to this list, not a new release.
+  const addedOn = (p) => (known.has(p.franchise) && !(p.year && p.year < Number(today.slice(0, 4))) ? today : null);
   const taken = new Set(items.map((i) => i.id));
   const listings = [];
   const ignored = [];
 
-  for (const p of incoming) {
+  for (let p of incoming) {
     let entry = findMatch(items, p);
     if (entry === IGNORE) { ignored.push(p); continue; }
     if (entry) updateEntry(entry, p);
-    else items.push(entry = createEntry(p, uniqueId(p, taken), known.has(p.franchise) ? today : null));
+    else {
+      // Another version of a figure goes by the name it already has here.
+      const sibling = p.from !== 'wiki' && p.number && items.find((i) => i.number === p.number && i.franchise === p.franchise && i.line === p.line);
+      if (sibling) p = { ...p, name: sibling.name };
+      items.push(entry = createEntry(p, uniqueId(p, taken, prefix), addedOn(p)));
+    }
     if (p.preorder != null) listings.push([entry, p.preorder]);
   }
   applyPreorders(items, listings);
+  orderPhotos(items);
   items.sort((a, b) => (a.number ?? 1e6) - (b.number ?? 1e6) || a.id.localeCompare(b.id));
   return { items, ignored };
 }

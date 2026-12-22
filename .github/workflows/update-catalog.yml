@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push: # also try it whenever the updater itself changes
     branches: [main]
-    paths: ["scripts/**", ".github/workflows/update-catalog.yml"]
+    paths: ["scripts/**", "catalog/**", "sources/**", ".github/workflows/update-catalog.yml"]
 permissions:
   contents: write
 concurrency: update-catalog

@@ -1,15 +1,17 @@
-// The Funko Wiki "Pop! Animation" tables: every box number with each of its versions.
-import { franchiseOf } from '../catalog/franchises.mjs';
+// The Funko Wiki tables: every box number with each of its versions.
+import { franchiseOf, franchises } from '../catalog/franchises.mjs';
 import { createRecord } from '../catalog/record.mjs';
 import { fixSpelling, squash, stripTags } from '../catalog/text.mjs';
-import { CHASE, exclusiveOf, finishOf, seriesOf } from '../catalog/traits.mjs';
+import { CHASE, chaseFinishOf, exclusiveOf, finishOf, seriesOf } from '../catalog/traits.mjs';
 import { getJson } from './http.mjs';
 
 const API = 'https://funko.fandom.com/api.php?format=json&action=';
-const PAGE = `${API}parse&page=Pop!_Animation&prop=wikitext`;
+const PAGE = `${API}parse&prop=wikitext&page=`;
+// Each table has its own box numbers, so each is a line of its own.
+const MAIN_TABLES = { 'Pop!_Animation': 'Pop', 'Pop!_Rides': 'Pop Ride', 'Pop!_Television': 'Live action', 'Pop!_Town': 'Pop Town' };
 const FILES = `${API}query&prop=imageinfo&iiprop=url&titles=`;
 const FILES_PER_REQUEST = 50; // the most the API allows
-const PACKS_HEADING = /==\s*Pop! Animation Multi-packs List\s*==/;
+const PACKS_HEADING = /==\s*Pop![^=]*Multi-packs? List\s*==/i;
 
 const NOT_A_VERSION = /^(or\w*inal|ori\w+|regular|standard|normal|build-a-scene|shelf sitter|\w{1,2}|.*collector box)$/i;
 
@@ -31,11 +33,13 @@ function versionOf(note) {
 function numberRows(rows) {
   let number = null;
   const numbered = rows.map((row) => {
-    const found = row.match(/^!.*?#\s?(\d+)\s*$/m);
+    const found = row.match(/^!(?:.*?#\s?|\s*)(\d+)\s*$/m);
     if (found) number = Number(found[1]);
-    return { row, number };
+    return { row, number, inherited: !found };
   });
   numbered.forEach((r, i) => {
+    // A row without a number of its own is another figure under the one above.
+    if (r.inherited && /^!/m.test(r.row) && numbered[i - 1]) r.sharedNumber = numbered[i - 1].sharedNumber = true;
     const before = numbered[i - 1]?.number, after = numbered[i + 1]?.number;
     // The table is in box order, so a number that jumps out of a run of three is a typo.
     if (before && after === before + 2 && r.number !== before && r.number !== after) r.number = before + 1;
@@ -43,14 +47,14 @@ function numberRows(rows) {
   return numbered;
 }
 
-function parseCells(row) {
+function parseCells(row, list) {
   const text = row.replace(/\[\[File:[^\]]*\]\]/g, '');
   const name = text.split(/^!/m).slice(1)
     .map((h) => cleanMarkup(h.split(/^\|/m)[0].replace(/^[^|\n]*span="?\d+"?\s*\|/, '')))
     .find((h) => h && !/^#?\s?\d+$/.test(h));
   const cells = text.split(/^\|/m).slice(1).map((c) => c.trim());
   const notes = (cells.at(-2) ?? '').split('\n');
-  const franchise = franchiseOf(cells.at(-1)?.match(/''[^\n]*/)?.[0]); // the title is in italics
+  const franchise = franchiseOf(cells.at(-1)?.match(/''[^\n]*/)?.[0], list); // the title is in italics
   return {
     name,
     franchise,
@@ -62,12 +66,12 @@ function parseCells(row) {
   };
 }
 
-function parseRow({ row, number }) {
-  const { name, franchise, series, files, years, note, versions } = parseCells(row);
+function parseRow({ row, number, sharedNumber = false }, line, list) {
+  const { name, franchise, series, files, years, note, versions } = parseCells(row, list);
   if (!name || !franchise) return [];
   const shared = {
-    from: 'wiki', franchise: franchise.name, number, series, line: number ? 'Pop' : 'Multi-pack',
-    name: name.replace(/\s*\((metallic|flocked)\)$/i, ''), onlyVersion: versions.length < 2,
+    from: 'wiki', franchise: franchise.name, number, sharedNumber, series, line: number ? line : 'Multi-pack',
+    name: name.replace(/\s*\((metallic|flocked)\)$/i, '') + (/shelf sitter/i.test(note) ? ' (Shelf Sitter)' : ''), onlyVersion: versions.length < 2,
   };
   if (!versions.length) {
     return [createRecord({ ...shared, finish: versionOf(note) ?? finishOf(name), exclusive: exclusiveOf(note), year: Number(years[0]) || null, images: files.slice(0, 1) })];
@@ -75,13 +79,13 @@ function parseRow({ row, number }) {
   // Photos follow the order of the versions. If some are missing we cannot tell which, except the first.
   const photoOf = (i) => (files.length === versions.length || i === 0 ? files.slice(i, i + 1) : []);
   return versions.map((v, i) => createRecord({
-    ...shared, images: photoOf(i), finish: versionOf(v), exclusive: exclusiveOf(v) ?? exclusiveOf(note), year: Number(years[Math.min(i, years.length - 1)]) || null,
+    ...shared, images: photoOf(i), finish: versionOf(v), chaseFinish: versionOf(v) === CHASE ? chaseFinishOf(v) : null, exclusive: exclusiveOf(v) ?? exclusiveOf(note), year: Number(years[Math.min(i, years.length - 1)]) || null,
   }));
 }
 
-export function parseWiki(wikitext) {
+export function parseWiki(wikitext, line = 'Pop', list = undefined) {
   const [singles, packs = ''] = wikitext.split(PACKS_HEADING);
-  return [...numberRows(splitRows(singles)), ...splitRows(packs).map((row) => ({ row, number: null }))].flatMap(parseRow);
+  return [...numberRows(splitRows(singles)), ...splitRows(packs).map((row) => ({ row, number: null }))].flatMap((r) => parseRow(r, line, list));
 }
 
 /** Asks the wiki for the address of each file. */
@@ -97,10 +101,28 @@ async function findPhotos(files) {
   return urls;
 }
 
+/** The tables above, plus any other Pop! page that mentions a franchise the updater does not know. */
+async function tablesFor(list) {
+  const tables = { ...MAIN_TABLES };
+  for (const { name } of list.filter((f) => !franchises.includes(f))) {
+    const { query } = await getJson(`${API}query&list=search&srlimit=50&srsearch=${encodeURIComponent(`"${name}"`)}`);
+    for (const { title } of query.search) if (/^Pop! /.test(title)) tables[title.replace(/ /g, '_')] ??= title.replace('!', '');
+  }
+  return tables;
+}
+
+/** Every title in the main table, to suggest while someone types. */
+export async function wikiTitles() {
+  const text = (await getJson(`${PAGE}Pop!_Animation`)).parse.wikitext['*'];
+  const titles = splitRows(text).map((row) => cleanMarkup(row.match(/^\|\s*''([^\n]+)/m)?.[1] ?? '').replace(/^Shonen Jump /, '')).filter((t) => t.length > 2);
+  return [...new Set(titles)].sort((a, b) => a.localeCompare(b));
+}
+
 export const wiki = {
   name: 'Funko Wiki',
-  async read() {
-    const records = parseWiki((await getJson(PAGE)).parse.wikitext['*']);
+  async read(list) {
+    const tables = await Promise.all(Object.entries(await tablesFor(list)).map(async ([page, line]) => parseWiki((await getJson(PAGE + page)).parse.wikitext['*'], line, list)));
+    const records = tables.flat();
     const urls = await findPhotos([...new Set(records.flatMap((r) => r.images))]);
     return records.map((r) => ({ ...r, images: r.images.map((file) => urls.get(file)).filter(Boolean) }));
   },

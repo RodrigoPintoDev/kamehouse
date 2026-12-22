@@ -32,7 +32,15 @@ const finishRule = firstMatch([
   [/metallic/i, 'Metallic'],
   [/glow|gitd/i, 'Glow'],
 ]);
-export const finishOf = (text) => finishRule(text.replace(/non-chase/gi, ''));
+export const finishOf = (text) => finishRule(text.replace(/non-chase|chance (of|at)( a)? chase/gi, ''));
+
+/** What makes a chase special, since "Chase" alone does not say: "Flocked and glow". */
+export function chaseFinishOf(text) {
+  const looks = ['chrome', 'flocked', 'diamond', 'pearl', 'metallic', 'glow'].filter((w) => (w === 'glow' ? /glow|gitd/i : new RegExp(w, 'i')).test(text));
+  if (!looks.length) return null;
+  const words = looks.join(' and ');
+  return words[0].toUpperCase() + words.slice(1);
+}
 
 export const ANY_EXCLUSIVE = 'Exclusive';
 export const exclusiveOf = firstMatch([

@@ -32,10 +32,12 @@ const tomoe = (count) => range(count).map((i) => {
 }).join('');
 
 const METERS = {
-  'Dragon Ball': { count: 7, emblem: (i) => STARS[i].map(star).join(''), start: 'Mark the Pops you have to start filling the Dragon Balls.' },
-  'One Piece': { count: 10, emblem: () => STRAW_HAT, start: 'Mark the Pops you have to start gathering the ten Straw Hats.' },
-  Naruto: { count: 9, emblem: (i) => tomoe(i + 1), start: 'Mark the Pops you have to start gathering the nine tailed beasts.' },
+  'Dragon Ball': { count: 7, emblem: (i) => STARS[i].map(star).join(''), one: 'Dragon Ball', all: 'all seven Dragon Balls' },
+  'One Piece': { count: 10, emblem: () => STRAW_HAT, one: 'straw hat', all: 'all ten straw hats' },
+  Naruto: { count: 9, emblem: (i) => tomoe(i + 1), one: 'tailed beast', all: 'all nine tailed beasts' },
 };
+
+const ADDED = { count: 5, emblem: () => '<g transform="translate(-75 -75) scale(2.5)">' + star([50, 50]) + '</g>', one: 'star', all: 'all five stars' }; // collections added on the site
 
 const orb = (emblem, i) => `<li><svg viewBox="0 0 100 100">
     <clipPath id="b${i}"><circle cx="50" cy="50" r="47"/></clipPath>
@@ -45,7 +47,7 @@ const orb = (emblem, i) => `<li><svg viewBox="0 0 100 100">
     <ellipse class="shine" cx="31" cy="22" rx="11" ry="6" transform="rotate(-38 31 22)"/></svg></li>`;
 
 export function drawProgress() {
-  const franchise = currentFranchise(), { count: orbs, emblem, start } = METERS[franchise];
+  const franchise = currentFranchise(), { count: orbs, emblem, one, all } = METERS[franchise] ?? ADDED;
   if ($('balls').dataset.franchise !== franchise) {
     $('balls').dataset.franchise = franchise;
     $('balls').innerHTML = range(orbs).map((i) => orb(emblem(i), i)).join('');
@@ -60,5 +62,9 @@ export function drawProgress() {
     ball.classList.toggle('full', level > 0.999);
     ball.querySelector('.level').style.transform = `scaleY(${level})`;
   });
-  $('tally').innerHTML = `<strong>${have} of ${pops.length}</strong>${have || want ? `on your shelf, ${want} on the want list` : start}`;
+  $('tally').innerHTML = `<strong>${have} of ${pops.length}</strong>on your shelf${want ? `, ${want} on the want list` : ''}`;
+  // The smallest number of Pops that completes one more orb.
+  const missing = Math.ceil((pops.length * (Math.floor(filled + 1e-9) + 1)) / orbs - 1e-9) - have;
+  $('meter-note').textContent = have === pops.length ? `You collected ${all}.`
+    : `This is your collection meter. Tap Have on ${missing} more ${missing === 1 ? 'Pop' : 'Pops'} to fill the next ${one}.`;
 }

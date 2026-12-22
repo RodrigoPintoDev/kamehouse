@@ -1,14 +1,15 @@
 // The Pops view: puts the pieces together and reacts to clicks.
 import { $, plural, setMessage, toast } from '../lib/dom.js';
+import { initAddCollection } from './add-collection.js';
 import { card, refreshMarks } from './card.js';
-import { currentPops, getPop, isLoaded, loadCatalog } from './catalog.js';
+import { currentPops, getPop, isLoaded, loadCatalog, prepareCatalog } from './catalog.js';
+import { refreshCollections } from './collections.js';
 import { initDetail, openDetail } from './detail.js';
-import { applyFilters, clearFilters, onFilterChange } from './filters.js';
-import { initFranchises } from './franchises.js';
+import { applyFilters, clearFilters, drawYears, onFilterChange } from './filters.js';
+import { drawFranchises, initFranchises } from './franchises.js';
 import { onMarksChange, toggleMark } from './marks.js';
 import { replaceBrokenPhotos } from './photo.js';
 import { drawProgress } from './progress.js';
-import { receiveShelf, sendShelf } from './transfer.js';
 
 const NOTHING_MARKED = {
   have: 'Nothing on your shelf yet. Tap Have on a Pop you own.',
@@ -37,18 +38,25 @@ function onClick({ target }) {
 
 const longDate = (day) => new Date(`${day}T12:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 
+/** After a collection was added, removed or updated. */
+export function collectionsChanged(wanted) {
+  prepareCatalog();
+  drawFranchises(wanted);
+  showPops();
+}
+
 export async function initPops() {
   initFranchises(showPops);
+  initAddCollection(collectionsChanged);
   initDetail();
-  receiveShelf();
   onMarksChange(() => { refreshMarks(); drawProgress(); });
   onFilterChange(drawGrid);
   replaceBrokenPhotos();
   document.addEventListener('click', onClick);
   $('empty').addEventListener('click', (e) => { if (e.target.id === 'clear') { clearFilters(); drawGrid(); } });
-  $('transfer').addEventListener('click', sendShelf);
   try {
     $('checked').textContent = `New Pops are added automatically. List last updated ${longDate(await loadCatalog())}.`;
+    refreshCollections().then((changed) => { if (changed) collectionsChanged(); });
   } catch {
     setMessage('empty', '<p>The Pop list did not load. Check your connection, then reload the page.</p>');
   }
@@ -56,6 +64,7 @@ export async function initPops() {
 
 export function showPops() {
   if (!isLoaded()) return;
+  drawYears(currentPops());
   drawProgress();
   drawGrid();
 }

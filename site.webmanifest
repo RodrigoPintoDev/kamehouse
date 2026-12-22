@@ -1,2 +1,27 @@
-{ "name": "Rodrigo's shelf", "short_name": "Shelf", "start_url": "/", "display": "standalone", "background_color": "#d5ebdf", "theme_color": "#d5ebdf",
-  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }] }
+{
+  "id": "/",
+  "name": "Rodrigo's shelf",
+  "short_name": "Shelf",
+  "description": "Funko Pops and anime, all in one place.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "launch_handler": { "client_mode": "navigate-existing" },
+  "background_color": "#d5ebdf",
+  "theme_color": "#d5ebdf",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "icons/192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Pops", "url": "/#pops", "icons": [{ "src": "icons/192.png", "sizes": "192x192" }] },
+    { "name": "Anime", "url": "/#anime", "icons": [{ "src": "icons/192.png", "sizes": "192x192" }] }
+  ],
+  "screenshots": [
+    { "src": "icons/screen-pops.jpg", "sizes": "780x1688", "type": "image/jpeg", "form_factor": "narrow", "label": "Pops" },
+    { "src": "icons/screen-anime.jpg", "sizes": "780x1688", "type": "image/jpeg", "form_factor": "narrow", "label": "Anime" }
+  ],
+  "share_target": { "action": "/", "method": "GET", "enctype": "application/x-www-form-urlencoded", "params": { "title": "title", "text": "text", "url": "url" } }
+}

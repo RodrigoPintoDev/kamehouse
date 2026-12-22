@@ -9,6 +9,10 @@
 .segments input:checked + span { background: var(--ink); color: var(--page); font-weight: 700; }
 .segments input:focus-visible + span { outline: 3px solid var(--blue); outline-offset: -3px; }
 
+/* A bar that scrolls sideways when it does not fit */
+.wide { width: fit-content; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.wide label { flex: none; }
+
 .empty { padding: 48px 0; max-width: 46ch; }
 .empty p { margin-bottom: 14px; }
 .solid { min-height: 46px; padding: 0 20px; border: 0; border-radius: 8px; background: var(--ink); color: var(--page); font-weight: 700; }
@@ -28,3 +32,6 @@
   .segments span { padding: 0 10px; }
   .toast { bottom: calc(80px + env(safe-area-inset-bottom)); }
 }
+
+/* A minor action that should not compete with the main ones */
+.quiet { border: 0; background: none; padding: 8px 4px; min-height: 40px; color: var(--soft); font-size: .9rem; text-decoration: underline; text-underline-offset: 3px; }

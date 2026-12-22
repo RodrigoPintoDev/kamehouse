@@ -1,11 +1,13 @@
 // Loads the Pop list and knows how to describe a Pop in words.
 import { joined } from '../lib/dom.js';
+import { customCollections } from './collections.js';
 import { currentFranchise, seriesName } from './franchises.js';
 
 // The daily update lands in the repo first, so read it there. The copy next to the page is the backup.
 const LISTS = ['https://raw.githubusercontent.com/RodrigoPintoDev/shelf/main/data/pops.json', 'data/pops.json'];
 const LIST_TIMEOUT_MS = 5000;
 const NEW_FOR_MS = 45 * 864e5;
+let listed = []; // the list that comes with the site
 let pops = [];
 let byId = new Map();
 
@@ -14,15 +16,15 @@ export const isLoaded = () => pops.length > 0;
 export const currentPops = () => pops.filter((p) => p.franchise === currentFranchise());
 export const getPop = (id) => byId.get(id);
 
-export const versionOf = (p) => joined([p.line !== 'Pop' && p.line, p.finish]);
-export const labelOf = (p) => joined([p.name, p.finish]);
+export const versionOf = (p) => joined([p.line !== 'Pop' && p.line, p.finish, p.chaseFinish?.toLowerCase()]);
+export const labelOf = (p) => joined([p.name, p.finish, p.chaseFinish?.toLowerCase()]);
 export const seriesAndYear = (p) => joined([seriesName(p), p.year]);
 export const exclusiveText = (p) => (!p.exclusive || p.exclusive === 'Exclusive' ? p.exclusive ?? '' : `${p.exclusive} exclusive`);
 export const flagOf = (p) => (p.preorder ? 'Pre-order' : p.added && Date.now() - Date.parse(p.added) < NEW_FOR_MS ? 'New' : '');
 
 /** Lower case without accents, so searches match however they are typed. */
 export const fold = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-const searchText = (p) => fold(`${p.name} #${p.number ?? ''} ${p.finish ?? ''} ${p.exclusive ?? ''} ${seriesName(p)} ${p.line} ${p.year ?? ''}`)
+const searchText = (p) => fold(`${p.name} #${p.number ?? ''} ${p.finish ?? ''} ${p.chaseFinish ?? ''} ${p.exclusive ?? ''} ${seriesName(p)} ${p.line} ${p.year ?? ''}`)
   .replace(/super saiyan/g, 'super saiyan ssj ss').replace(/\bglow\b/g, 'glow in the dark gitd');
 
 async function fetchList([url, ...backups]) {
@@ -39,9 +41,18 @@ async function fetchList([url, ...backups]) {
   }
 }
 
-/** Fills the catalogue and returns the date it was last checked. */
-export async function loadCatalog() {
-  const { items, checked } = await fetchList(LISTS);
+/** Box numbers go up over time, so a Pop with no known year is sorted with its neighbours. Only for sorting, never shown. */
+function estimateRelease(list) {
+  const lastYear = {}; // by line, because each has its own numbers
+  for (const p of [...list].sort((a, b) => (a.number ?? 0) - (b.number ?? 0))) {
+    if (p.year && p.number) lastYear[p.line] = Math.max(p.year, lastYear[p.line] ?? 0);
+    p.released = p.year ?? (p.number ? lastYear[p.line] ?? 0 : p.added ? Number(p.added.slice(0, 4)) : 0);
+  }
+}
+
+/** Combines the site's list with the collections added on this device. */
+export function prepareCatalog() {
+  const items = [...listed, ...customCollections().flatMap((c) => c.items)];
   const boxOf = (p) => `${p.franchise} ${p.number}`;
   const photosByNumber = new Map();
   for (const p of items) if (p.images.length && !photosByNumber.has(boxOf(p))) photosByNumber.set(boxOf(p), p.images);
@@ -50,6 +61,14 @@ export async function loadCatalog() {
     const borrowed = !p.images.length && p.number ? photosByNumber.get(boxOf(p)) : null;
     return { ...p, photos: borrowed ?? p.images, borrowedPhoto: Boolean(borrowed), text: searchText(p) };
   });
+  estimateRelease(pops);
   byId = new Map(pops.map((p) => [p.id, p]));
+}
+
+/** Returns the date the list was last checked. */
+export async function loadCatalog() {
+  const { items, checked } = await fetchList(LISTS);
+  listed = items;
+  prepareCatalog();
   return checked;
 }

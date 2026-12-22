@@ -6,5 +6,13 @@ dialog .big { height: min(52dvh, 440px); padding: 20px; background: var(--photo)
 dialog .big img { max-width: 100%; max-height: 100%; min-height: 0; object-fit: contain; }
 dialog .text { padding: 18px 18px 14px; }
 dialog h2 { margin: 0 0 4px; font: 400 1.35rem/1.25 var(--display); }
+dialog h3 { margin: 26px 0 4px; font-size: 1.05rem; }
+dialog label { display: block; margin: 16px 0 6px; font-weight: 700; }
+#added-collections { margin-top: 20px; }
+dialog .actions { margin-top: 12px; }
+dialog textarea.field { height: auto; padding: 10px 14px; margin-top: 10px; resize: vertical; }
 dialog .text p { color: var(--soft); }
 dialog .marks { padding: 0 18px 20px; }
+
+/* Keeps titles clear of the close button. */
+dialog h2 { padding-right: 48px; }

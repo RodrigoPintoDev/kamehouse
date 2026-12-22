@@ -3,7 +3,7 @@ import { franchises } from './franchises.mjs';
 import { decode, fixSpelling, replaceAll, squash } from './text.mjs';
 
 const PROTECTOR = / in PopShield Protector$/i;
-const NOISE = /\bproto\b|prototype|pop mart|\bsigned\b|signature series|mega box|select (figure|set|pin)|mystery|one random|\bpin\b|wave|\((common|common chase)\) bundle|advent calendar|blind box|complete set|sealed display|display (case|hidden)|plush|chance at|6 pop|autographed|protector$/i;
+const NOISE = /\bcustom\b|bootleg|replica|unofficial|\bfake\b|fan[ -]?made|inspired by|glitter globe|\bsoda\b|labubu|lanyard|\bproto\b|prototype|pop mart|\bsigned\b|signature series|mega box|select (figure|set|pin)|mystery|one random|\bpin\b|wave|\((common|common chase)\) bundle|advent calendar|blind box|complete set|sealed display|display (case|hidden)|plush|chance at|6 pop|autographed|protector$/i;
 /** Listings that are not a single collectable Pop. */
 export const isNoise = (title) => NOISE.test(title.replace(PROTECTOR, '').replace(/kamehameha wave/i, ''));
 
@@ -28,7 +28,7 @@ const BRAND = [
   [/\s+keychain$/i, ''],
   [/(\d+(\.\d+)?)"\s*(vinyl\s*)?figure/i, ''],
 ];
-const FRANCHISE = franchises.flatMap((f) => f.inTitles);
+const wordsOf = (list) => list.flatMap((f) => f.inTitles);
 const NUMBER_AND_EDITION = [
   [/^[\s:]*premium\s/i, ' '],
   [/\blive action\b|, rides,/i, ' '],
@@ -48,21 +48,22 @@ const PUNCTUATION = [
   [/\(\s*\)/g, ''],
   [/^[\s,:&-]+|[\s,:&-]+$/g, ''],
 ];
-export const cleanName = (title) =>
-  replaceAll(fixSpelling(replaceAll(decode(title), [...BRAND, ...FRANCHISE, ...NUMBER_AND_EDITION])), PUNCTUATION).trim();
+export const cleanName = (title, list = franchises) =>
+  replaceAll(fixSpelling(replaceAll(decode(title), [...BRAND, ...wordsOf(list), ...NUMBER_AND_EDITION])), PUNCTUATION).trim();
 
 /** The figure's name, or null when the listing is not one figure. */
-export function figureName(title) {
-  const name = isNoise(title) ? '' : cleanName(title);
+export function figureName(title, list) {
+  const name = isNoise(title) ? '' : cleanName(title, list);
   return name && !/\bbundle\b/i.test(name) ? name : null;
 }
 
-const FILLER = new Set('deluxe bounty art cover covers with and in the a of pop dragon ball z gt dbz dbs db vs son base wave figure s'.split(' '));
+const FILLER = new Set('arc poster deluxe bounty art cover covers with and in the a of pop dragon ball z gt dbz dbs db vs son base wave figure s'.split(' '));
 const SAIYAN_FORMS = [
   [/ssgss|super saiyan god super saiyan|super saiyan blue/g, 'ssblue'],
   [/super saiyan god|\bssg\b/g, 'ssgod'],
   [/super saiyan (\d)|\bss(\d)\b/g, (_, a, b) => `ss${a ?? b}`],
   [/super saiyan|\bss\b/g, 'ss'],
+  [/\b\d+("|-inch)/g, ' '], // sizes
 ];
 /** The words that identify a figure, in a fixed order: "Goku (Super Saiyan)" equals "SS Goku". */
 export function nameKey(name) {

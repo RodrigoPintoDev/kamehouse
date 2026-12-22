@@ -11,6 +11,14 @@ export const externalLink = (href, html) => `<a href="${esc(href)}" target="_bla
 export const segments = (name, options, chosen) => options.map(([value, label]) =>
   `<label><input type="radio" name="${name}" value="${esc(value)}"${value === chosen ? ' checked' : ''}><span>${esc(label)}</span></label>`).join('');
 
+export async function copyText(text, done) {
+  try { await navigator.clipboard.writeText(text); toast(done); return true; }
+  catch { prompt('Copy this', text); return false; }
+}
+
+/** Dialogs close with their button, with Back, or by tapping outside. */
+export const closeOnOutsideTap = (id) => $(id).addEventListener('click', (e) => { if (e.target === $(id)) $(id).close(); });
+
 /** Shows a message in place of content, or hides it when there is nothing to say. */
 export function setMessage(id, html = '') {
   $(id).hidden = !html;

@@ -1,14 +1,20 @@
 // The Have and Want marks. Nothing else reads or writes them.
+import { currentId } from './renamed.js';
 import { keepStorage, KEYS, load, save } from '../lib/storage.js';
 
 export const MARKS = { have: 'Have', want: 'Want' };
 const listeners = [];
-let marks = load(KEYS.marks, {});
+const read = () => Object.fromEntries(Object.entries(load(KEYS.marks, {})).map(([id, mark]) => [currentId(id), mark]));
+let marks = read();
 
 const changed = () => listeners.forEach((listener) => listener());
 export const onMarksChange = (listener) => listeners.push(listener);
 
 export const markOf = (id) => marks[id] ?? '';
+const validIds = (ids) => (Array.isArray(ids) ? ids.filter((id) => typeof id === 'string' && /^[a-z0-9-]{1,120}$/.test(id)).map(currentId) : []);
+/** Keeps only what can be a mark, for data that comes from a link or a file. */
+export const cleanMarks = ({ have, want }) => ({ have: validIds(have), want: validIds(want) });
+
 export const idsMarked = (mark) => Object.keys(marks).filter((id) => marks[id] === mark);
 
 function store() {
@@ -20,7 +26,7 @@ function store() {
 
 /** Sets a mark, or clears it when it is already set. Returns false if it could not be saved. */
 export function toggleMark(id, mark) {
-  marks = load(KEYS.marks, {}); // another tab may have saved since this one loaded
+  marks = read(); // another tab may have saved since this one loaded
   if (marks[id] === mark) delete marks[id]; else marks[id] = mark;
   return store();
 }
@@ -33,6 +39,6 @@ export function addMarks({ have, want }) {
 
 addEventListener('storage', (e) => {
   if (e.key !== KEYS.marks) return;
-  marks = load(KEYS.marks, {});
+  marks = read();
   changed();
 });

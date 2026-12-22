@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { cleanName, isNoise } from '../scripts/catalog/title.mjs';
-import { finishOf, seriesOf } from '../scripts/catalog/traits.mjs';
-import { parseProduct } from '../scripts/sources/shopify.mjs';
-import { parseWiki } from '../scripts/sources/wiki.mjs';
-import { parseFunkoPage } from '../scripts/sources/funko.mjs';
-import { franchises } from '../scripts/catalog/franchises.mjs';
-import { merge } from '../scripts/catalog/merge.mjs';
+import { cleanName, isNoise } from '../catalog/title.mjs';
+import { finishOf, seriesOf } from '../catalog/traits.mjs';
+import { parseProduct } from '../sources/shopify.mjs';
+import { parseWiki } from '../sources/wiki.mjs';
+import { parseFunkoPage } from '../sources/funko.mjs';
+import { franchiseFromName, franchises } from '../catalog/franchises.mjs';
+import { merge } from '../catalog/merge.mjs';
 
 const wiki = `
 |-
@@ -146,4 +146,40 @@ test('funko.com: single figures only', () => {
   const item = (name) => ({ item: { '@type': 'Product', name, sku: 1, '@id': 'https://funko.com/x' } });
   const html = `<script type="application/ld+json">${JSON.stringify({ '@type': 'ItemList', itemListElement: [item('Pop! Naruto Bundle'), item('Pop! Sasuke Uchiha')] })}</script>`;
   assert.deepEqual(parseFunkoPage(html, franchises.at(-1)).map((p) => p.name), ['Sasuke Uchiha']);
+});
+
+test('wiki: rides, live action and towns are read with their own box numbers', () => {
+  const table = "|-\n!46\n!Master Roshi at Kame House\n|[[File:46.png|center|thumb]]\n|2025\n|\n|''Dragon Ball''\n";
+  const [town] = merge([], parseWiki(table, 'Pop Town'), '2026-01-01').items;
+  assert.deepEqual([town.id, town.name, town.images[0]], ['town-46-standard', 'Master Roshi at Kame House', 'File:46.png']);
+});
+
+test('custom and unofficial figures are never listed', () => {
+  for (const title of ['Custom Funko Pop! One Piece - Luffy #99', 'Naruto Kakashi Pop! (Unofficial Replica)', 'Funko Proto - Goku [Dragon Ball Z] Prototype']) assert.equal(listing(title), null);
+  assert.equal(finishOf('Bitty Pops 4-Pack (Chance of Chase)'), null);
+});
+
+test('funko.com entries join the numbered Pop they describe', () => {
+  const base = merge([], parseWiki("|-\n!#2572\n!Demonio Fleur (Nico Robin)\n|\n|2026\n|\n|''One Piece''\n"), '2026-01-01').items;
+  const fresh = { ...base[0], number: null, itemNo: '1', name: 'Demonio Fleur', from: 'funko', images: ['https://funko.com/a.png'] };
+  assert.equal(merge(base, [fresh], '2026-02-01').items.length, 1);
+});
+
+test('any franchise can be read from its name alone', () => {
+  const solo = franchiseFromName('Solo Leveling');
+  const table = "|-\n!#1980\n!Sung Jinwoo\n|[[File:S.png]]\n|2025\n|\n#Original\n#GITD - Chase\n|''Solo Leveling''\n";
+  const { items } = merge([], parseWiki(table, 'Pop', [solo]), '2026-01-01', `${solo.slug}-`);
+  assert.deepEqual(items.map((i) => i.id).sort(), ['solo-leveling-pop-1980-chase', 'solo-leveling-pop-1980-standard']);
+  assert.ok(!franchiseFromName('Bleach').match.test('Unbleached'));
+  assert.ok(franchiseFromName('Spider-Man').match.test('Marvel Spider Man 2'));
+});
+
+test('different figures under one box number stay separate, and doubles are not made', () => {
+  const table = "|-\n! rowspan=\"2\" |#1023\n!Sasuke (Rinnegan)\n|\n|2021\n|\n# Normal\n# Chase - GITD\n|''Naruto: Shippuden''\n|-\n!Asuma\n|\n|2021\n|\n|''Naruto: Shippuden''\n";
+  const once = merge([], parseWiki(table), '2026-01-01').items;
+  assert.deepEqual(once.map((i) => [i.name, i.finish, i.chaseFinish]), [['Sasuke (Rinnegan)', 'Chase', 'Glow'], ['Sasuke (Rinnegan)', null, null], ['Asuma', null, null]]);
+  assert.deepEqual(merge(once, parseWiki(table), '2026-01-02').items, once);
+  const unnumbered = listing('Naruto Shippuden: Asuma (Chase)');
+  assert.equal(merge(once, [unnumbered], '2026-01-02').items.length, 3);
+  assert.equal(merge(once, [unnumbered], '2026-01-02').items.filter((i) => i.finish === 'Chase').length, 1);
 });

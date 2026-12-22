@@ -1,0 +1,7 @@
+/* The More tab, and the button rows it shares with the recommendation dialog */
+.more { max-width: 620px; padding: 22px 0; }
+.more h1 { margin: 0; font: 400 var(--title)/1.15 var(--display); }
+.more h2 { margin: 30px 0 6px; font-size: 1.15rem; }
+.more p { color: var(--soft); margin-bottom: 14px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.actions button { flex: 1 1 170px; }

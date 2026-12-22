@@ -1,5 +1,5 @@
 // The dialog with a larger photo and everything known about one Pop.
-import { $, esc, externalLink, joined } from '../lib/dom.js';
+import { $, closeOnOutsideTap, esc, externalLink, joined } from '../lib/dom.js';
 import { markButtons, paragraph } from './card.js';
 import { exclusiveText, seriesAndYear, versionOf } from './catalog.js';
 import { markOf } from './marks.js';
@@ -24,6 +24,4 @@ export function openDetail(p) {
   $('detail').showModal();
 }
 
-export function initDetail() {
-  $('detail').addEventListener('click', (e) => { if (e.target === $('detail')) $('detail').close(); });
-}
+export const initDetail = () => closeOnOutsideTap('detail');

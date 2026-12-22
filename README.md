@@ -8,7 +8,7 @@ Plain HTML, CSS and JavaScript. There is no build step.
 
 ## How the Pop list stays current
 
-`.github/workflows/update-catalog.yml` runs `npm run update` every morning. It reads the Funko Wiki, the pages for each series on funko.com and the public product feeds of five shops, merges them into `data/pops.json` and commits any change. The site reads the list from this repo, so changes show up without a new deploy; the copy deployed with the site is the backup. If a source is down, the entries it supplied stay as they were.
+`.github/workflows/update-catalog.yml` runs `npm run update` every morning. It reads the Funko Wiki tables, the pages for each series on funko.com and the public product feeds of five shops, merges them into `data/pops.json` and commits any change. The site reads the list from this repo, so changes show up without a new deploy; the copy deployed with the site is the backup. If a source is down, the entries it supplied stay as they were.
 
 Entries are never deleted and ids never change, so saved marks keep working.
 
@@ -16,12 +16,15 @@ Entries are never deleted and ids never change, so saved marks keep working.
 
 | Folder | What it does |
 | --- | --- |
-| `js/lib` | Helpers both views share: page elements, messages, browser storage |
-| `js/pops` | The Pops view, one file per job: catalogue, marks, filters, card, detail, progress, transfer |
-| `js/lists` | The anime and manga views, and the AniList request |
+| `js/lib` | Helpers every view shares: page elements, messages, browser storage |
+| `js/pops` | The Pops view, one file per job, including collections added on the site |
+| `js/lists` | Anime and manga, the AniList requests, and recommendations |
+| `js/more` | Installing, backups and copying to another device |
 | `css` | One file per part of the page. Shared pieces are in `components.css` |
-| `scripts/sources` | One reader per kind of source. Add a Shopify shop with one line in `index.mjs`, or a new franchise in `scripts/catalog/franchises.mjs` and `js/pops/franchises.js` |
-| `scripts/catalog` | Cleans titles, recognises versions and merges records into the list |
+| `catalog` | Cleans titles, recognises versions and merges records. Used by the daily update, the site and the API |
+| `sources` | One reader per kind of source. Add a Shopify shop with one line in `index.mjs` |
+| `api` | `anime.js` is the readable list at `/anime-list`, `collection.js` finds a collection by name |
+| `sw.js` | Lets the installed app open without a connection |
 
 ## Run it
 

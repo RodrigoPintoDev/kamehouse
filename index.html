@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="css/header.css">
   <link rel="stylesheet" href="css/pops.css">
   <link rel="stylesheet" href="css/lists.css">
+  <link rel="stylesheet" href="css/more.css">
   <link rel="stylesheet" href="css/detail.css">
 </head>
 <body>
@@ -25,23 +26,29 @@
 
   <header class="top">
     <a class="brand" href="#pops">Rodrigo's shelf</a>
+    <button type="button" class="solid install" data-install hidden>Install app</button>
     <nav class="tabs" aria-label="Sections">
       <a href="#pops" data-tab="pops"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 15h16M8 8h8v7H8z"/></svg>Pops</a>
       <a href="#anime" data-tab="anime"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v12H3zM8 21h8M10.500 8.500v5l4-2.500z"/></svg>Anime</a>
-      <a href="#manga" data-tab="manga"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v14M12 6c-2-2-5-2-9-2v14c4 0 7 0 9 2 2-2 5-2 9-2V4c-4 0-7 0-9 2z"/></svg>Manga</a>
+      <a href="#more" data-tab="more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>More</a>
     </nav>
   </header>
 
   <main id="main" tabindex="-1">
     <section id="view-pops" hidden>
       <h1 class="sr">Funko Pops</h1>
-      <div class="segments collections" id="franchises" role="radiogroup" aria-label="Collection"></div>
+      <div class="collections">
+        <div class="segments wide" id="franchises" role="radiogroup" aria-label="Collection"></div>
+        <button type="button" class="plain" id="add-open" aria-label="Add a collection">Add</button>
+      </div>
       <div class="progress">
         <ol class="balls" id="balls" aria-hidden="true"></ol>
         <p class="tally" id="tally" aria-live="polite"></p>
+        <p class="meter-note" id="meter-note"></p>
       </div>
 
       <form class="filters" id="filters" role="search" onsubmit="return false">
+        <div class="segments wide series" id="series" role="radiogroup" aria-label="Series"></div>
         <label class="search"><span class="sr">Search Pops</span>
           <input class="field" type="search" id="q" placeholder="Search name, number or shop" autocomplete="off" enterkeyhint="search">
         </label>
@@ -52,13 +59,12 @@
           <label><input type="radio" name="status" value="none"><span>Unmarked</span></label>
         </div>
         <div class="selects">
-          <label><span class="sr">Series</span><select class="field" id="series">
-</select></label>
           <label><span class="sr">Type</span><select class="field" id="kind">
             <option value="">Every type</option><option value="regular">Regular Pops</option><option value="chase">Chases</option><option value="glow">Glow in the dark</option><option value="finish">Metallic, flocked and other versions</option><option value="exclusive">Shop and convention exclusives</option><option value="preorder">Pre-orders</option><option value="packs">Multi-packs, rides and scenes</option><option value="small">Keychains and Bitty Pops</option>
           </select></label>
+          <label><span class="sr">Release year</span><select class="field" id="year"><option value="">Any year</option></select></label>
           <label><span class="sr">Sort by</span><select class="field" id="sort">
-            <option value="new">Newest</option><option value="number">Box number</option><option value="name">Name</option>
+            <option value="new">Newest</option><option value="old">Oldest</option><option value="number">Box number</option><option value="name">Name</option>
           </select></label>
         </div>
       </form>
@@ -67,7 +73,6 @@
       <ul class="grid" id="grid"></ul>
       <div class="empty" id="empty" hidden></div>
       <footer class="foot">
-        <button type="button" class="plain" id="transfer">Copy to another device</button>
         <p id="checked"></p>
         <p>Details from the <a href="https://funko.fandom.com/wiki/Pop!_Animation">Funko Wiki</a> (CC BY-SA). Photos from Funko, the wiki and the shops linked on each Pop.</p>
       </footer>
@@ -77,6 +82,7 @@
       <div class="list-head">
         <h1 id="list-title"></h1>
         <p id="list-user"></p>
+        <button type="button" class="solid" id="recommend-open">Get recommendations</button>
       </div>
       <form class="connect" id="connect" hidden>
         <label for="user">AniList username</label>
@@ -87,11 +93,60 @@
       <ul class="covers" id="covers"></ul>
       <div class="empty" id="list-empty" hidden></div>
     </section>
+
+    <section id="view-more" class="more" hidden>
+      <h1>More</h1>
+      <h2>App</h2>
+      <p id="install-note"></p>
+      <button type="button" class="solid" data-install hidden>Install app</button>
+      <h2>Your data</h2>
+      <p id="backup-note"></p>
+      <div class="actions">
+        <button type="button" class="solid" id="save-backup">Save a backup</button>
+        <button type="button" class="plain" id="load-backup">Load a backup</button>
+        <button type="button" class="plain" id="transfer">Copy to another device</button>
+      </div>
+      <input type="file" id="backup-file" accept=".json,application/json" hidden>
+      <h2>Manga</h2>
+      <p><a href="#manga">Open the manga list</a></p>
+    </section>
   </main>
 
   <dialog id="detail" aria-labelledby="detail-name">
     <form method="dialog"><button class="close" aria-label="Close">&times;</button></form>
     <div id="detail-body"></div>
+  </dialog>
+  <dialog id="add-collection" aria-labelledby="add-title">
+    <form method="dialog"><button class="close" aria-label="Close">&times;</button></form>
+    <div class="text">
+      <h2 id="add-title">Add a collection</h2>
+      <p>Type a series and its Funko Pops are found for you, then checked for new ones every day.</p>
+      <form id="add-form">
+        <label for="collection-name">Series</label>
+        <input class="field" id="collection-name" list="title-list" required minlength="2" maxlength="40" placeholder="Solo Leveling" autocomplete="off">
+        <datalist id="title-list"></datalist>
+        <div class="actions"><button class="solid" id="add-submit">Add</button></div>
+      </form>
+      <div id="added-collections" hidden></div>
+    </div>
+  </dialog>
+  <dialog id="recommend" aria-labelledby="recommend-title">
+    <form method="dialog"><button class="close" aria-label="Close">&times;</button></form>
+    <div class="text">
+      <h2 id="recommend-title">Get recommendations</h2>
+      <p>Ask an AI chat. It gets a link to your list and your top genres, so it knows what you have seen.</p>
+      <label for="wish">What do you feel like watching?</label>
+      <input class="field" id="wish" maxlength="200" placeholder="Short, funny, no romance" autocomplete="off">
+      <div class="actions">
+        <button type="button" class="solid" data-chat="chatgpt">Ask ChatGPT</button>
+        <button type="button" class="solid" data-chat="claude">Ask Claude</button>
+        <button type="button" class="plain" id="copy-question">Copy with my full list</button>
+      </div>
+      <h3>Bring the answer back</h3>
+      <p>Tap the link at the end of the answer, share the answer to the Shelf app, or paste it here.</p>
+      <textarea class="field" id="answer" rows="4" aria-label="Answer from the chat"></textarea>
+      <div class="actions"><button type="button" class="solid" id="add-answer">Add to my site</button></div>
+    </div>
   </dialog>
   <div class="toast" id="toast" role="status"></div>
   <noscript>This page needs JavaScript to show the collection.</noscript>

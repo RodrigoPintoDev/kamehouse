@@ -5,8 +5,9 @@ import { CHASE } from './traits.mjs';
 
 export const IGNORE = Symbol('too vague to use');
 
-const NUMBERED_APART = { 'Pop Town': 'town', 'Pop Ride': 'ride', 'Live action': 'tv' }; // these have their own box numbers
-const numbering = (p) => NUMBERED_APART[p.line] ?? 'pop';
+// Main-line anime Pops share one run of box numbers. Every other line ("Pop Ride", "Pop Games") has its own.
+const SHORT = { 'Pop Town': 'town', 'Pop Ride': 'ride', 'Live action': 'tv' };
+const numbering = (p) => SHORT[p.line] ?? (p.line.startsWith('Pop ') ? slug(p.line.slice(4)) : 'pop');
 const sameFinish = (a, b) => (a.finish ?? '') === (b.finish ?? '');
 const isChase = (p) => p.finish === CHASE;
 
@@ -14,17 +15,27 @@ export const idFor = (p) => (p.number == null
   ? slug(`${p.line} ${p.series ?? ''} ${p.name} ${p.finish ?? ''}`)
   : `${numbering(p)}-${p.number}-${slug(p.finish ?? 'standard')}`);
 
+/** "Miss Wednesday" and "Miss Wednesday (Nefertari Vivi)": every word of one is in the other. */
+function similarNames(a, b) {
+  const [short, long] = [a, b].map((n) => nameKey(n).split(' ')).sort((x, y) => x.length - y.length);
+  return short.every((word) => long.includes(word));
+}
+
 function matchByNumber(items, p) {
   const id = idFor(p);
-  const siblings = items.filter((i) => i.number === p.number && numbering(i) === numbering(p));
-  const exact = items.find((i) => i.id === id) ?? siblings.find((i) => idFor(i) === id);
+  const sameNumber = items.filter((i) => i.number === p.number && numbering(i) === numbering(p));
+  // Now and then different figures share a box number, and then the name decides.
+  const named = sameNumber.filter((i) => similarNames(i.name, p.name));
+  const siblings = p.sharedNumber || (named.length && p.from !== 'wiki') ? named : sameNumber;
+  if (p.sharedNumber && !siblings.length) return null;
+  const exact = siblings.find((i) => i.id === id || idFor(i) === id);
   if (exact) return exact;
   if (!siblings.length) {
     // First time we see a box number: it may belong to something announced earlier by name,
     // or to a ride or live-action figure that this shop did not label as one.
-    const key = nameKey(p.name);
-    const sameName = items.filter((i) => sameFinish(i, p) && nameKey(i.name) === key);
-    return sameName.find((i) => i.number === p.number) ?? sameName.find((i) => i.number == null && [p.line, 'Live action'].includes(i.line)) ?? null;
+    const alike = items.filter((i) => sameFinish(i, p) && similarNames(i.name, p.name));
+    const sameName = alike.filter((i) => nameKey(i.name) === nameKey(p.name));
+    return alike.find((i) => i.number === p.number) ?? sameName.find((i) => i.number == null && [p.line, 'Live action'].includes(i.line)) ?? null;
   }
   // A chase is always its own entry, and so is each version the wiki lists separately.
   if (isChase(p) || (p.from === 'wiki' && !p.onlyVersion)) return null;
@@ -44,8 +55,16 @@ function matchByName(items, p) {
   if (!key) return IGNORE;
   const named = items.filter((i) => i.line === p.line && nameKey(i.name) === key
     && (!i.series || !p.series || i.series === p.series)
-    && (p.line === 'Pop' ? !isChase(i) : sameFinish(i, p)));
+    && (p.line === 'Pop' ? isChase(i) === isChase(p) : sameFinish(i, p)));
   if (named.length) return named.at(-1);
+  if (p.from === 'funko') {
+    // Funko leaves out box numbers and shortens names. If just one recent Pop has all these words, it is that one.
+    const words = key.split(' ');
+    const recent = items.filter((i) => i.number && i.line === p.line && sameFinish(i, p) && (!i.year || i.year >= new Date().getFullYear() - 1)
+      && words.every((word) => nameKey(i.name).split(' ').includes(word)));
+    if (words.length > 1 && recent.length === 1) return recent[0];
+  }
+  if (isChase(p) && p.line === 'Pop') return IGNORE;
   // Without a box number a shop listing is too vague to become a new Pop. Funko's own page is not.
   return p.line === 'Moment' || (p.line === 'Pop' && p.from !== 'funko') ? IGNORE : null;
 }

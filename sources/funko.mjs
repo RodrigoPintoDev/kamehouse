@@ -1,5 +1,4 @@
 // Funko's own page for each franchise: the newest official products.
-import { franchises } from '../catalog/franchises.mjs';
 import { createRecord } from '../catalog/record.mjs';
 import { decode } from '../catalog/text.mjs';
 import { figureName } from '../catalog/title.mjs';
@@ -24,7 +23,7 @@ export function parseFunkoPage(html, franchise) {
         from: 'funko',
         franchise: franchise.name,
         itemNo: String(item.sku),
-        name: figureName(name.replace(/^Pop! Art Covers/i, '')),
+        name: figureName(name.replace(/^Pop! Art Covers/i, '').replace(franchise.superSized ?? '', ''), [franchise]),
         series: seriesOf(name, franchise) ?? (franchise.series.length === 1 ? franchise.series[0][1] : null),
         line: /bitty/i.test(name) ? 'Bitty Pop' : separateLineOf(name) ?? lineOf(name),
         finish: finishOf(name),
@@ -38,7 +37,7 @@ export function parseFunkoPage(html, franchise) {
 
 export const funko = {
   name: 'funko.com',
-  async read() {
+  async read(franchises) {
     const pages = await Promise.all(franchises.map(async (f) => parseFunkoPage(await getText(`${PAGES}${f.slug}/`), f)));
     return pages.flat();
   },

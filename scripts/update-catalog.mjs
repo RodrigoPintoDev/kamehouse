@@ -1,14 +1,14 @@
 // Refreshes data/pops.json. Runs on a schedule in GitHub Actions.
 import { readFile, writeFile } from 'node:fs/promises';
-import { franchises } from './catalog/franchises.mjs';
-import { merge } from './catalog/merge.mjs';
-import { sources } from './sources/index.mjs';
+import { franchises } from '../catalog/franchises.mjs';
+import { merge } from '../catalog/merge.mjs';
+import { sources } from '../sources/index.mjs';
 
 const FILE = new URL('../data/pops.json', import.meta.url);
 const WEEK_MS = 7 * 864e5;
 
 async function readSources() {
-  const results = await Promise.allSettled(sources.map((s) => s.read()));
+  const results = await Promise.allSettled(sources.map((s) => s.read(franchises)));
   return results.flatMap((result, i) => {
     if (result.status === 'fulfilled') {
       console.log(`${sources[i].name}: ${result.value.length}`);
