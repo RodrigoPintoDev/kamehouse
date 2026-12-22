@@ -1,0 +1,23 @@
+# Shelf
+
+A personal hub: every Dragon Ball Funko Pop with Have and Want buttons, plus an AniList anime and manga list.
+
+Plain HTML, CSS and JavaScript. There is no build step.
+
+## How the Pop list stays current
+
+`.github/workflows/update-catalog.yml` runs `npm run update` every morning. It reads the Funko Wiki, the Dragon Ball page on funko.com and the public product feeds of five shops, merges them into `data/pops.json` and commits any change. The host then redeploys. If a source is down, the entries it supplied stay as they were.
+
+Entries are never deleted and ids never change, so saved marks keep working.
+
+## Run it
+
+```bash
+npm test
+npm run update
+npx serve
+```
+
+Have and Want marks are kept in the browser. "Copy to another device" makes a link that carries them across.
+
+Catalogue text from the Funko Wiki is CC BY-SA. Photos come from Funko and the shops; Pops none of them list show their box number instead.

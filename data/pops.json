@@ -1,0 +1,5608 @@
+{
+ "checked": "2026-12-22",
+ "items": [
+  {
+   "id": "pop-9-standard",
+   "number": 9,
+   "itemNo": null,
+   "name": "Goku",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "Hot Topic",
+   "year": 2014,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1113/5514/products/goku.jpg?v=1589150726"
+   ],
+   "url": "https://www.fugitivetoys.com/products/dragon-ball-z-pop-vinyl-figure-goku-09",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-10-metallic",
+   "number": 10,
+   "itemNo": null,
+   "name": "Vegeta",
+   "series": "Z",
+   "line": "Pop",
+   "finish": "Metallic",
+   "exclusive": "Convention",
+   "year": 2015,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/products/vegeta-con-still-874068.jpg?v=1688994781",
+    "https://cdn.shopify.com/s/files/1/1113/5514/products/2739_vegetametallic.jpg?v=1589150487",
+    "https://cdn.shopify.com/s/files/1/1113/5514/products/metallicvegetasticker_cdebc3c6-0f09-4bf7-9671-29c687a8f161.jpeg?v=1598485948"
+   ],
+   "url": "https://www.popcollectibles.ca/products/vegeta-scouter-convention",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-10-planet-arlia",
+   "number": 10,
+   "itemNo": null,
+   "name": "Vegeta",
+   "series": "Z",
+   "line": "Pop",
+   "finish": "Planet Arlia",
+   "exclusive": "Convention",
+   "year": 2014,
+   "images": [],
+   "url": null,
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-10-silver-chrome",
+   "number": 10,
+   "itemNo": null,
+   "name": "Vegeta",
+   "series": "Z",
+   "line": "Pop",
+   "finish": "Silver chrome",
+   "exclusive": "Funimation",
+   "year": 2019,
+   "images": [],
+   "url": null,
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-10-standard",
+   "number": 10,
+   "itemNo": null,
+   "name": "Vegeta",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2014,
+   "images": [],
+   "url": null,
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-11-standard",
+   "number": 11,
+   "itemNo": null,
+   "name": "Piccolo",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2014,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-12-standard",
+   "number": 12,
+   "itemNo": null,
+   "name": "Frieza (Final Form)",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2014,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1113/5514/products/friezafinalform_1_bfb25bd9-0b7f-4486-bd17-b1b07f25cce4.jpeg?v=1598485149"
+   ],
+   "url": "https://www.fugitivetoys.com/products/dragon-ball-z-pop-vinyl-figure-final-form-frieza-12",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-13-metallic",
+   "number": 13,
+   "itemNo": null,
+   "name": "Perfect Cell",
+   "series": "Z",
+   "line": "Pop",
+   "finish": "Metallic",
+   "exclusive": "GameStop",
+   "year": 2019,
+   "images": [],
+   "url": null,
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-13-standard",
+   "number": 13,
+   "itemNo": null,
+   "name": "Perfect Cell",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2014,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/products/perfect-cell-still-817607.jpg?v=1698607919",
+    "https://cdn.shopify.com/s/files/1/1113/5514/products/perfectcell_2_eb0205cb-cd5d-4f95-a0af-a51ded5a6224.jpeg?v=1598485147"
+   ],
+   "url": "https://www.popcollectibles.ca/products/perfect-cell",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-14-glow",
+   "number": 14,
+   "itemNo": null,
+   "name": "Super Saiyan Goku",
+   "series": "Z",
+   "line": "Pop",
+   "finish": "Glow",
+   "exclusive": "Entertainment Earth",
+   "year": 2014,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-14-metallic",
+   "number": 14,
+   "itemNo": null,
+   "name": "Super Saiyan Goku",
+   "series": "Z",
+   "line": "Pop",
+   "finish": "Metallic",
+   "exclusive": "Loot Crate",
+   "year": 2016,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-14-standard",
+   "number": 14,
+   "itemNo": null,
+   "name": "Super Saiyan Goku",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2014,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-24-standard",
+   "number": 24,
+   "itemNo": null,
+   "name": "Goku (Super Saiyan God)",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "Exclusive",
+   "year": 2014,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/goku-ssg-still-739226.jpg?v=1735448376",
+    "https://cdn.shopify.com/s/files/1/1113/5514/products/WjI5dlpaV040TG1sdFlXZGxjeTFoYldGNmIyNHVZMjl0TDJsdFlXZGxjeTlKTHpVeGFIVm5Uamd6VlRaTUxtcHdadz09MnhsYzNWamEzTQ.jpeg?v=1598485194"
+   ],
+   "url": "https://www.popcollectibles.ca/products/goku-super-saiyan-god",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "town-46-standard",
+   "number": 46,
+   "itemNo": null,
+   "name": "Master Roshi with Kame House (Town)",
+   "series": null,
+   "line": "Pop Town",
+   "finish": null,
+   "exclusive": null,
+   "year": null,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/roshikamehousedragonballstill.jpg?v=1745244939"
+   ],
+   "url": "https://www.popcollectibles.ca/products/master-roshi-with-kame-house-pop-town",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-47-black-eyes",
+   "number": 47,
+   "itemNo": null,
+   "name": "Golden Frieza",
+   "series": "Z",
+   "line": "Pop",
+   "finish": "Black Eyes",
+   "exclusive": "Convention",
+   "year": 2015,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-47-red-eyes",
+   "number": 47,
+   "itemNo": null,
+   "name": "Golden Frieza",
+   "series": "Z",
+   "line": "Pop",
+   "finish": "Red Eyes",
+   "exclusive": "Convention",
+   "year": 2015,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-106-standard",
+   "number": 106,
+   "itemNo": null,
+   "name": "Gohan",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2016,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-107-standard",
+   "number": 107,
+   "itemNo": null,
+   "name": "Trunks",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2016,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-108-standard",
+   "number": 108,
+   "itemNo": null,
+   "name": "Bulma",
+   "series": "Dragon Ball",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2016,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-109-orange-clothing",
+   "number": 109,
+   "itemNo": null,
+   "name": "Goku & Flying Nimbus",
+   "series": "Dragon Ball",
+   "line": "Pop",
+   "finish": "Orange Clothing",
+   "exclusive": "Galactic Toys",
+   "year": 2016,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-109-silver-chrome",
+   "number": 109,
+   "itemNo": null,
+   "name": "Goku & Flying Nimbus",
+   "series": "Dragon Ball",
+   "line": "Pop",
+   "finish": "Silver chrome",
+   "exclusive": "Funimation",
+   "year": 2016,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-109-standard",
+   "number": 109,
+   "itemNo": null,
+   "name": "Goku & Flying Nimbus",
+   "series": "Dragon Ball",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2016,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-110-standard",
+   "number": 110,
+   "itemNo": null,
+   "name": "Krillin",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2016,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-111-chocolate-buu",
+   "number": 111,
+   "itemNo": null,
+   "name": "Majin Buu",
+   "series": "Z",
+   "line": "Pop",
+   "finish": "Chocolate Buu",
+   "exclusive": "Convention",
+   "year": 2017,
+   "images": [],
+   "url": null,
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-111-pink-chrome",
+   "number": 111,
+   "itemNo": null,
+   "name": "Majin Buu",
+   "series": "Z",
+   "line": "Pop",
+   "finish": "Pink chrome",
+   "exclusive": "FYE",
+   "year": 2017,
+   "images": [],
+   "url": null,
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-111-standard",
+   "number": 111,
+   "itemNo": null,
+   "name": "Majin Buu",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "Exclusive",
+   "year": 2016,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1113/5514/products/majinbuu.jpg?v=1589150693"
+   ],
+   "url": "https://www.fugitivetoys.com/products/dragon-ball-z-pop-vinyl-figure-chocolate-majin-buu-exclusive-111",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-120-metallic",
+   "number": 120,
+   "itemNo": null,
+   "name": "Beerus",
+   "series": "Z",
+   "line": "Pop",
+   "finish": "Metallic",
+   "exclusive": "Convention",
+   "year": 2016,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-120-standard",
+   "number": 120,
+   "itemNo": null,
+   "name": "Beerus",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2016,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-121-standard",
+   "number": 121,
+   "itemNo": null,
+   "name": "Super Saiyan God Super Saiyan Goku",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "Hot Topic",
+   "year": 2016,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1113/5514/files/goku_34dc2ad0-b903-4853-904d-6ccf58e4425c.jpg?v=1753310820"
+   ],
+   "url": "https://www.fugitivetoys.com/products/dragon-ball-z-pop-vinyl-figure-super-saiyan-god-super-saiyan-goku-blue-121",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-154-blue-chrome",
+   "number": 154,
+   "itemNo": null,
+   "name": "Super Saiyan Vegeta",
+   "series": "Z",
+   "line": "Pop",
+   "finish": "Blue chrome",
+   "exclusive": "Convention",
+   "year": 2018,
+   "images": [],
+   "url": null,
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-154-gold-chrome",
+   "number": 154,
+   "itemNo": null,
+   "name": "Super Saiyan Vegeta",
+   "series": "Z",
+   "line": "Pop",
+   "finish": "Gold chrome",
+   "exclusive": "Convention",
+   "year": 2018,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1113/5514/products/s-l640_205af8c4-254c-46f6-9da7-2613e8f18790.jpg?v=1598510302"
+   ],
+   "url": "https://www.fugitivetoys.com/products/dragon-ball-z-pop-vinyl-figure-super-saiyan-vegeta-gold-chrome-summer-2018-convention-154",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-154-red-chrome",
+   "number": 154,
+   "itemNo": null,
+   "name": "Super Saiyan Vegeta",
+   "series": "Z",
+   "line": "Pop",
+   "finish": "Red chrome",
+   "exclusive": "Hot Topic",
+   "year": 2019,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1113/5514/products/popssvegeta154__51988.1563915121.jpg?v=1589150471"
+   ],
+   "url": "https://www.fugitivetoys.com/products/dragon-ball-pop-vinyl-figure-super-saiyan-vegeta-red-chrome-2019-summer-exclusive-154",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-154-standard",
+   "number": 154,
+   "itemNo": null,
+   "name": "Super Saiyan Vegeta",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "AAA Anime",
+   "year": 2016,
+   "images": [],
+   "url": null,
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-155-standard",
+   "number": 155,
+   "itemNo": null,
+   "name": "Super Saiyan Trunks",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "Convention",
+   "year": 2016,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/products/trunks-still-220300.jpg?v=1667953339"
+   ],
+   "url": "https://www.popcollectibles.ca/products/funko-pop-super-saiyan-trunks-nycc-limited",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-156-metallic",
+   "number": 156,
+   "itemNo": null,
+   "name": "Super Saiyan God Super Saiyan Vegeta",
+   "series": "Z",
+   "line": "Pop",
+   "finish": "Metallic",
+   "exclusive": "GameStop",
+   "year": 2016,
+   "images": [],
+   "url": null,
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-156-standard",
+   "number": 156,
+   "itemNo": null,
+   "name": "Super Saiyan God Super Saiyan Vegeta",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2016,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1113/5514/products/FU10699lg.jpg?v=1589150804"
+   ],
+   "url": "https://www.fugitivetoys.com/products/dragonball-z-pop-vinyl-figure-super-saiyan-god-super-saiyan-vegeta-156",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-157-standard",
+   "number": 157,
+   "itemNo": null,
+   "name": "Vegeta Black",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "GameStop",
+   "year": 2016,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/products/vegeta-black-still-991525.jpg?v=1698690840"
+   ],
+   "url": "https://www.popcollectibles.ca/products/vegeta-black-gamestop-exclusive",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-158-standard",
+   "number": 158,
+   "itemNo": null,
+   "name": "Badman Vegeta",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "Hot Topic",
+   "year": 2016,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-260-standard",
+   "number": 260,
+   "itemNo": null,
+   "name": "Super Saiyan Rose Goku Black",
+   "series": "Super",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "Hot Topic",
+   "year": 2017,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1113/5514/products/supersayanrose.jpg?v=1598513441"
+   ],
+   "url": "https://www.fugitivetoys.com/products/dragon-ball-super-pop-vinyl-figure-super-saiyan-rose-goku-260",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-265-golden",
+   "number": 265,
+   "itemNo": null,
+   "name": "Shenron 6\"",
+   "series": "Z",
+   "line": "Pop",
+   "finish": "Golden",
+   "exclusive": "Hot Topic",
+   "year": 2017,
+   "images": [],
+   "url": null,
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-265-jade",
+   "number": 265,
+   "itemNo": null,
+   "name": "Shenron 6\"",
+   "series": "Z",
+   "line": "Pop",
+   "finish": "Jade",
+   "exclusive": "Hot Topic",
+   "year": 2019,
+   "images": [],
+   "url": null,
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-265-standard",
+   "number": 265,
+   "itemNo": null,
+   "name": "Shenron 6\"",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "Galactic Toys",
+   "year": 2017,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/products/jade-shenron-still-756612.jpg?v=1700751020"
+   ],
+   "url": "https://www.popcollectibles.ca/products/jade-shenron-hot-topic-exclusive",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-313-standard",
+   "number": 313,
+   "itemNo": null,
+   "name": "Future Trunks",
+   "series": "Super",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2017,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-314-standard",
+   "number": 314,
+   "itemNo": null,
+   "name": "Goku Black",
+   "series": "Super",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2017,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/products/goku-black-still-873636.jpg?v=1667953361",
+    "https://cdn.shopify.com/s/files/1/1113/5514/products/Dragon-Ball-Super-POP-Vinyl-Figure_3A-Goku-Black.jpg?v=1589150497"
+   ],
+   "url": "https://www.popcollectibles.ca/products/goku-black",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-315-standard",
+   "number": 315,
+   "itemNo": null,
+   "name": "Hit",
+   "series": "Super",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "Toys R Us",
+   "year": 2018,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/hit-tru-still-890009.jpg?v=1735448384"
+   ],
+   "url": "https://www.popcollectibles.ca/products/hit-toys-r-us-exclusive",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-316-glow",
+   "number": 316,
+   "itemNo": null,
+   "name": "Zamasu",
+   "series": "Super",
+   "line": "Pop",
+   "finish": "Glow",
+   "exclusive": "Walmart",
+   "year": 2018,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1113/5514/products/dragon-ball-super-zamasu-glow-in-the-dark-exclusive-pop-vinyl-figure.1515389469.png?v=1589150496"
+   ],
+   "url": "https://www.fugitivetoys.com/products/dragon-ball-super-pop-vinyl-figure-glow-in-the-dark-zamasu-316",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-316-standard",
+   "number": 316,
+   "itemNo": null,
+   "name": "Zamasu",
+   "series": "Super",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2017,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1113/5514/products/zamasu.jpg?v=1589150510"
+   ],
+   "url": "https://www.fugitivetoys.com/products/dragon-ball-super-pop-vinyl-figure-zamasu-316",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-317-glow",
+   "number": 317,
+   "itemNo": null,
+   "name": "Whis",
+   "series": "Super",
+   "line": "Pop",
+   "finish": "Glow",
+   "exclusive": "Galactic Toys",
+   "year": 2020,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1113/5514/products/whisgitd_sq.jpg?v=1603989505"
+   ],
+   "url": "https://www.fugitivetoys.com/products/dragon-ball-super-pop-vinyl-figure-whis-glow-in-the-dark-317",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-317-metallic",
+   "number": 317,
+   "itemNo": null,
+   "name": "Whis",
+   "series": "Super",
+   "line": "Pop",
+   "finish": "Metallic",
+   "exclusive": "Funimation",
+   "year": 2018,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1113/5514/products/Screen-Shot-2018-06-21-at-11.24.15-AM.png?v=1598513439"
+   ],
+   "url": "https://www.fugitivetoys.com/products/dragon-ball-super-pop-vinyl-figure-metallic-whis-sdcc-2018-exclusive-317",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-317-standard",
+   "number": 317,
+   "itemNo": null,
+   "name": "Whis",
+   "series": "Super",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2017,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1113/5514/products/Dragon-Ball-Super-POP-Vinyl-Figure_3A-Whis.jpg?v=1589150507"
+   ],
+   "url": "https://www.fugitivetoys.com/products/dragon-ball-super-pop-vinyl-figure-whis-317",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-318-standard",
+   "number": 318,
+   "itemNo": null,
+   "name": "Super Saiyan Future Trunks",
+   "series": "Super",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2018,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-319-standard",
+   "number": 319,
+   "itemNo": null,
+   "name": "Gotenks",
+   "series": "Super",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "PX Previews",
+   "year": 2018,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1113/5514/products/Gotenks.jpg?v=1598503919"
+   ],
+   "url": "https://www.fugitivetoys.com/products/dragon-ball-super-pop-vinyl-figure-gotenks-319",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-362-standard",
+   "number": 362,
+   "itemNo": null,
+   "name": "Zen-Oh",
+   "series": "Super",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "Galactic Toys",
+   "year": 2018,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1113/5514/products/figur-funko-pop-dragon-ball-super-zen-oh-limited-edition-geneva-switzerland-online-shop.jpg?v=1589150511"
+   ],
+   "url": "https://www.fugitivetoys.com/products/dragon-ball-super-pop-vinyl-figure-zen-oh-362",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-381-standard",
+   "number": 381,
+   "itemNo": null,
+   "name": "Master Roshi (Peace Sign)",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "FYE",
+   "year": 2018,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-382-standard",
+   "number": 382,
+   "itemNo": null,
+   "name": "Master Roshi",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2018,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-383-standard",
+   "number": 383,
+   "itemNo": null,
+   "name": "Gohan (Training Outfit)",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2018,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-384-standard",
+   "number": 384,
+   "itemNo": null,
+   "name": "Tien and Chiaotzu",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2018,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1113/5514/products/uXeN39G8B6P3qC-MiPURCLv79xFDauC95A4S9U1rkpbCU3VHKfzrV52CES0IPINifc3_eMHPjWD_NfjV1JHj2Y2XxiYIUO5p8YDz4jLZ3HbwV5LerrCykTVKZZ_hOZsOOvKQQpJrGmq7vWvsbFNs3IWf6AIne-sjYrdFVQs_s0-d-e1-ft.jpg?v=1589150816"
+   ],
+   "url": "https://www.fugitivetoys.com/products/dragon-ball-z-pop-vinyl-figure-tien-and-chiaotzu-384",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-385-standard",
+   "number": 385,
+   "itemNo": null,
+   "name": "Bulma (Yellow)",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2018,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1113/5514/products/7_qwDVkS6TqkOJyPKlsvzMADjntTBRiMkAfT-4yGQ9g3cQG0ju5sUyEHYPKcWB-YlW3SZjnag5QUnvLZP8P0rTynTUt8coizzgYFXtaw4v3TM-ZtNuzmt3Sije34d6FvvIDuvI7yL698b9PmdLslS-uI1_FqkcbVN2oAF7s_s0-d-e1-ft.jpg?v=1589150626"
+   ],
+   "url": "https://www.fugitivetoys.com/products/dragon-ball-z-pop-vinyl-figure-bulma-yw-385",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-386-standard",
+   "number": 386,
+   "itemNo": null,
+   "name": "Goku (Ultra Instinct)",
+   "series": "Super",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2018,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/products/ultra-instinct-goku-still-819948.jpg?v=1667953606",
+    "https://cdn.shopify.com/s/files/1/1113/5514/products/7B82LPICMV5esQfzPzVPGDnvTHFcp0LJ7F8ezXlFQZDDTlTaRwszgh0Nb9D5cNLxL4uJfR6wA4IfYMZovz7PkoNZSAc9o6oCBdhgONyV1iOsT0F8BAzqCUuAdy9VvVhA8I3nTPmCRZMBkOIy2zJWYTF2b-EL_nEqI4utNCE_s0-d-e1-ft.jpg?v=1598513390"
+   ],
+   "url": "https://www.popcollectibles.ca/products/goku-ultra-instinct",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-397-standard",
+   "number": 397,
+   "itemNo": null,
+   "name": "Dead Yamcha",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "Hot Topic",
+   "year": 2018,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-402-standard",
+   "number": 402,
+   "itemNo": null,
+   "name": "Super Saiyan Broly",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "Convention",
+   "year": 2018,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-434-standard",
+   "number": 434,
+   "itemNo": null,
+   "name": "Great Ape Vegeta 6\"",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "Hot Topic",
+   "year": 2018,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-445-standard",
+   "number": 445,
+   "itemNo": null,
+   "name": "Majin Vegeta",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "Over9000.com",
+   "year": 2018,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-491-standard",
+   "number": 491,
+   "itemNo": null,
+   "name": "Super Saiyan Vegito",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "AAA Anime",
+   "year": 2018,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-492-glow",
+   "number": 492,
+   "itemNo": null,
+   "name": "Super Saiyan 3 Goku",
+   "series": "Z",
+   "line": "Pop",
+   "finish": "Glow",
+   "exclusive": "GameStop",
+   "year": 2018,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-492-standard",
+   "number": 492,
+   "itemNo": null,
+   "name": "Super Saiyan 3 Goku",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "GameStop",
+   "year": 2018,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-509-standard",
+   "number": 509,
+   "itemNo": null,
+   "name": "Super Saiyan Gohan",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "Galactic Toys",
+   "year": 2018,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-514-flocked",
+   "number": 514,
+   "itemNo": null,
+   "name": "Beerus",
+   "series": "Super",
+   "line": "Pop",
+   "finish": "Flocked",
+   "exclusive": "Funimation",
+   "year": 2018,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-514-purple-chrome",
+   "number": 514,
+   "itemNo": null,
+   "name": "Beerus",
+   "series": "Super",
+   "line": "Pop",
+   "finish": "Purple chrome",
+   "exclusive": "Funimation",
+   "year": 2020,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-515-metallic",
+   "number": 515,
+   "itemNo": null,
+   "name": "SSGSS Vegito",
+   "series": "Super",
+   "line": "Pop",
+   "finish": "Metallic",
+   "exclusive": "Hot Topic",
+   "year": 2018,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/super-saiyan-blue-vegito-still-256466.jpg?v=1735449167"
+   ],
+   "url": "https://www.popcollectibles.ca/products/super-saiyan-blue-vegito-hot-topic-exclusive",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-516-standard",
+   "number": 516,
+   "itemNo": null,
+   "name": "Jiren",
+   "series": "Super",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "Convention",
+   "year": 2018,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1113/5514/products/jiren.jpeg?v=1589150503"
+   ],
+   "url": "https://www.fugitivetoys.com/products/dragon-ball-super-pop-vinyl-figure-jiren-516",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-517-standard",
+   "number": 517,
+   "itemNo": null,
+   "name": "Son Goku",
+   "series": "Dragon Ball",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "Funko Insider Club",
+   "year": 2018,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-518-glow",
+   "number": 518,
+   "itemNo": null,
+   "name": "Super Saiyan 2 Gohan",
+   "series": "Z",
+   "line": "Pop",
+   "finish": "Glow",
+   "exclusive": "GameStop",
+   "year": 2018,
+   "images": [],
+   "url": null,
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-518-standard",
+   "number": 518,
+   "itemNo": null,
+   "name": "Super Saiyan 2 Gohan",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "GameStop",
+   "year": 2018,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/products/gohan-ss2-still-719827.jpg?v=1687917546"
+   ],
+   "url": "https://www.popcollectibles.ca/products/super-saiyan-2-gohan-gamestop",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-527-standard",
+   "number": 527,
+   "itemNo": null,
+   "name": "Goku (Casual)",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2019,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-528-standard",
+   "number": 528,
+   "itemNo": null,
+   "name": "Videl",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2019,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1113/5514/products/3QAn_XMpxVnAzqAT3aVRWu7Gz6hqLIAGcai3st8U82hSqOzOMmfPHtBUtnM8Aj3VEYoOpcQmHuBqmzmiAvV1TqgwdnweJTVpIv02HyhBVbpa8hmq7h4yxJPRopTfUZqxjEOn-IrDNdaA2NVxVyZ-uw_s0-d-e1-ft.jpg?v=1589150838"
+   ],
+   "url": "https://www.fugitivetoys.com/products/dragon-ball-z-pop-vinyl-figure-videl-528",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-529-standard",
+   "number": 529,
+   "itemNo": null,
+   "name": "Android 17",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2019,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-530-standard",
+   "number": 530,
+   "itemNo": null,
+   "name": "Android 18",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2019,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-531-standard",
+   "number": 531,
+   "itemNo": null,
+   "name": "Yamcha & Puar",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2019,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-532-standard",
+   "number": 532,
+   "itemNo": null,
+   "name": "King Kai & Bubbles",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2019,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-533-standard",
+   "number": 533,
+   "itemNo": null,
+   "name": "Master Roshi (Max Power)",
+   "series": "Super",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "Special Edition",
+   "year": 2018,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1113/5514/products/iKAYNyjLJH2hWINgD4yhhY4N4UCO3tToF5Js0g2j97NsBTForIHP20xMXaFdOLEZmQDxnwoWagFP1-L1uxv5Z3QvZDb3wr2LhXBK_kJwRtnh4RjtbxxSzoEDkJqILlv7NLFx8AmEL7KuVKOGIEC3WA8qJPnV-D6hYbCTMs_s0-d-e1-ft.jpg?v=1598519593"
+   ],
+   "url": "https://www.fugitivetoys.com/products/dragon-ball-super-pop-vinyl-figure-master-roshi-max-power-specialty-series-533",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-553-standard",
+   "number": 553,
+   "itemNo": null,
+   "name": "Porunga 6\"",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "Hot Topic",
+   "year": 2019,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-563-standard",
+   "number": 563,
+   "itemNo": null,
+   "name": "SSGSS Goku (Kamehameha)",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "Chalice Collectibles",
+   "year": 2019,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/products/goku-chalice-still-480770.jpg?v=1667953767"
+   ],
+   "url": "https://www.popcollectibles.ca/products/ssgss-goku-kamehameha-chalice-collectibles-exclusive",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-613-standard",
+   "number": 613,
+   "itemNo": null,
+   "name": "Nappa",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2019,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-614-metallic",
+   "number": 614,
+   "itemNo": null,
+   "name": "Vegeta (Windy)",
+   "series": "Z",
+   "line": "Pop",
+   "finish": "Metallic",
+   "exclusive": "BoxLunch",
+   "year": 2019,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-614-standard",
+   "number": 614,
+   "itemNo": null,
+   "name": "Vegeta (Windy)",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2019,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-615-standard",
+   "number": 615,
+   "itemNo": null,
+   "name": "Goku (Windy)",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2019,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/products/goku-still-866398.jpg?v=1667953318"
+   ],
+   "url": "https://www.popcollectibles.ca/products/goku",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-616-standard",
+   "number": 616,
+   "itemNo": null,
+   "name": "Raditz",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2019,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-617-standard",
+   "number": 617,
+   "itemNo": null,
+   "name": "Chi-Chi",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2019,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1113/5514/products/c5169b6074c3493191db623ad7fc9a33lg_b694956b-df8b-404c-afbe-8a7ff8dd2a14.jpg?v=1589150690"
+   ],
+   "url": "https://www.fugitivetoys.com/products/dragon-ball-z-pop-vinyl-figure-chi-chi-617",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-618-standard",
+   "number": 618,
+   "itemNo": null,
+   "name": "Goten",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2019,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-619-standard",
+   "number": 619,
+   "itemNo": null,
+   "name": "Frieza (Hoverchair)",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2019,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/products/frieza-still-210217.jpg?v=1667953352"
+   ],
+   "url": "https://www.popcollectibles.ca/products/frieza",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-620-standard",
+   "number": 620,
+   "itemNo": null,
+   "name": "Kid Buu",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2019,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-621-standard",
+   "number": 621,
+   "itemNo": null,
+   "name": "Gohan with Sword",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "Funko Insider Club",
+   "year": 2019,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1113/5514/products/funko-pop-dragon-ball-z-621-young-gohan-with-sword-1_1563921559.jpg?v=1589150712"
+   ],
+   "url": "https://www.fugitivetoys.com/products/dragon-ball-z-pop-vinyl-figure-gohan-with-sword-exclusive-621",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-622-standard",
+   "number": 622,
+   "itemNo": null,
+   "name": "Super Saiyan Gotenks",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "AAA Anime",
+   "year": 2019,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-623-chase",
+   "number": 623,
+   "itemNo": null,
+   "name": "Legendary Super Saiyan Broly 6\"",
+   "series": "Z",
+   "line": "Pop",
+   "finish": "Chase",
+   "exclusive": "Galactic Toys",
+   "year": 2019,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-623-standard",
+   "number": 623,
+   "itemNo": null,
+   "name": "Legendary Super Saiyan Broly 6\"",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "Galactic Toys",
+   "year": 2019,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-624-standard",
+   "number": 624,
+   "itemNo": null,
+   "name": "Great Ape Goku 6\"",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "Entertainment Earth",
+   "year": 2019,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-634-standard",
+   "number": 634,
+   "itemNo": null,
+   "name": "Gotenks (Super Ghost Kamikaze Attack)",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "BoxLunch",
+   "year": 2019,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1113/5514/products/gotenks_ghost_attack.png?v=1589150453"
+   ],
+   "url": "https://www.fugitivetoys.com/products/dragon-ball-pop-vinyl-figure-gotenks-super-ghost-kamikaze-attack-2019-summer-exclusive-634",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-639-chase",
+   "number": 639,
+   "itemNo": null,
+   "name": "Future Trunks",
+   "series": "Z",
+   "line": "Pop",
+   "finish": "Chase",
+   "exclusive": "Hot Topic",
+   "year": 2019,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-639-standard",
+   "number": 639,
+   "itemNo": null,
+   "name": "Future Trunks",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "Hot Topic",
+   "year": 2019,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-641-standard",
+   "number": 641,
+   "itemNo": null,
+   "name": "Super Saiyan Goten",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "Hot Topic",
+   "year": 2019,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-642-standard",
+   "number": 642,
+   "itemNo": null,
+   "name": "Goku (Kamehameha)",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "GameStop",
+   "year": 2019,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-668-standard",
+   "number": 668,
+   "itemNo": null,
+   "name": "SSGSS Goku",
+   "series": "Super",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "Hot Topic",
+   "year": 2019,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/products/goku-ht-still-110949.jpg?v=1688994719"
+   ],
+   "url": "https://www.popcollectibles.ca/products/ssgss-goku-hot-topic-exclusive",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-669-standard",
+   "number": 669,
+   "itemNo": null,
+   "name": "Vegeta",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "Hot Topic",
+   "year": 2019,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-670-standard",
+   "number": 670,
+   "itemNo": null,
+   "name": "Piccolo",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "GameStop",
+   "year": 2019,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-676-standard",
+   "number": 676,
+   "itemNo": null,
+   "name": "Vegeta (Over 9000!)",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "Hot Topic",
+   "year": 2019,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/vegeta-9000-still-703744.jpg?v=1735449298"
+   ],
+   "url": "https://www.popcollectibles.ca/products/vegeta-over-9000",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-701-standard",
+   "number": 701,
+   "itemNo": null,
+   "name": "Vegeta (Training)",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2019,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-702-standard",
+   "number": 702,
+   "itemNo": null,
+   "name": "Future Trunks",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2019,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-703-standard",
+   "number": 703,
+   "itemNo": null,
+   "name": "Goku 28th World Tournament",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2019,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-704-metallic",
+   "number": 704,
+   "itemNo": null,
+   "name": "Piccolo",
+   "series": "Z",
+   "line": "Pop",
+   "finish": "Metallic",
+   "exclusive": "FYE",
+   "year": 2019,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-704-standard",
+   "number": 704,
+   "itemNo": null,
+   "name": "Piccolo",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2019,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-705-standard",
+   "number": 705,
+   "itemNo": null,
+   "name": "Mecha Frieza",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2019,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-706-standard",
+   "number": 706,
+   "itemNo": null,
+   "name": "Krillin",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2019,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-707-standard",
+   "number": 707,
+   "itemNo": null,
+   "name": "Bulma",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2019,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/bulma-dragon-ball-still.jpg?v=1745244939",
+    "https://cdn.shopify.com/s/files/1/1113/5514/products/b8e9b006f86445a88819da12b9364d96lg.jpg?v=1589150624"
+   ],
+   "url": "https://www.popcollectibles.ca/products/bulma-dragon-ball",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-708-metallic",
+   "number": 708,
+   "itemNo": null,
+   "name": "Android 16",
+   "series": "Z",
+   "line": "Pop",
+   "finish": "Metallic",
+   "exclusive": "Walmart",
+   "year": 2020,
+   "images": [],
+   "url": null,
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-708-standard",
+   "number": 708,
+   "itemNo": null,
+   "name": "Android 16",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2019,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1113/5514/products/android16.png?v=1589150589"
+   ],
+   "url": "https://www.fugitivetoys.com/products/dragonball-z-pop-vinyl-figure-android-16-708",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-709-chase",
+   "number": 709,
+   "itemNo": null,
+   "name": "Super Saiyan 2 Vegeta",
+   "series": "Z",
+   "line": "Pop",
+   "finish": "Chase",
+   "exclusive": "PX Previews",
+   "year": 2019,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1113/5514/products/19731_supersaiyan2vegetaglowinthedark_1571092559.jpg?v=1598510302"
+   ],
+   "url": "https://www.fugitivetoys.com/products/dragon-ball-z-pop-vinyl-figure-super-saiyan-2-vegeta-glow-in-the-dark-chase-709",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-709-standard",
+   "number": 709,
+   "itemNo": null,
+   "name": "Super Saiyan 2 Vegeta",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "PX Previews",
+   "year": 2019,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/products/vegeta-ss2-px-still-285012.jpg?v=1699105106",
+    "https://cdn.shopify.com/s/files/1/1113/5514/products/vegeta_common_700x700_thumbnail.jpg?v=1589150465",
+    "https://cdn.shopify.com/s/files/1/1661/9981/products/709supersaiyan2vegetapx.jpg?v=1762447384"
+   ],
+   "url": "https://www.popcollectibles.ca/products/super-saiyan-2-vegeta-px",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-710-standard",
+   "number": 710,
+   "itemNo": null,
+   "name": "Goku Eating Noodles",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "Amazon",
+   "year": 2020,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-711-standard",
+   "number": 711,
+   "itemNo": null,
+   "name": "King Cold",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "Walmart",
+   "year": 2020,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-712-chase",
+   "number": 712,
+   "itemNo": null,
+   "name": "Vegeta (Galick Gun)",
+   "series": "Super",
+   "line": "Pop",
+   "finish": "Chase",
+   "exclusive": "Chalice Collectibles",
+   "year": 2020,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-712-standard",
+   "number": 712,
+   "itemNo": null,
+   "name": "Vegeta (Galick Gun)",
+   "series": "Super",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "Chalice Collectibles",
+   "year": 2020,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-713-chase",
+   "number": 713,
+   "itemNo": null,
+   "name": "Vegeta (Powering Up)",
+   "series": "Super",
+   "line": "Pop",
+   "finish": "Chase",
+   "exclusive": "Chalice Collectibles",
+   "year": 2020,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/products/vegeta-chalice-chase-still-358829.jpg?v=1667953704",
+    "https://cdn.shopify.com/s/files/1/2783/6586/files/v.jpg?v=1795724434"
+   ],
+   "url": "https://www.popcollectibles.ca/products/vegeta-powering-up-chase",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-713-glow",
+   "number": 713,
+   "itemNo": null,
+   "name": "Vegeta (Powering Up)",
+   "series": "Super",
+   "line": "Pop",
+   "finish": "Glow",
+   "exclusive": "Chalice Collectibles",
+   "year": 2020,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/products/vegeta-chalice-still-917281.jpg?v=1667953745"
+   ],
+   "url": "https://www.popcollectibles.ca/products/vegeta-powering-up-chalice-collectibles-exclusive",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-714-standard",
+   "number": 714,
+   "itemNo": null,
+   "name": "Fused Zamasu",
+   "series": "Super",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "Hot Topic",
+   "year": 2020,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-758-standard",
+   "number": 758,
+   "itemNo": null,
+   "name": "Vegeta Eating Noodles",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "Convention",
+   "year": 2020,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-759-glow",
+   "number": 759,
+   "itemNo": null,
+   "name": "Perfect Cell",
+   "series": "Z",
+   "line": "Pop",
+   "finish": "Glow",
+   "exclusive": "Convention",
+   "year": 2020,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-760-standard",
+   "number": 760,
+   "itemNo": null,
+   "name": "Piccolo",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "Convention",
+   "year": 2020,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-811-flocked",
+   "number": 811,
+   "itemNo": null,
+   "name": "Champa",
+   "series": "Super",
+   "line": "Pop",
+   "finish": "Flocked",
+   "exclusive": "Hot Topic",
+   "year": 2020,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-812-standard",
+   "number": 812,
+   "itemNo": null,
+   "name": "Hercule",
+   "series": "Super",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2020,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1113/5514/products/hercule_sq.jpg?v=1602196983"
+   ],
+   "url": "https://www.fugitivetoys.com/products/dragon-ball-super-pop-vinyl-figure-hercule-812",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-813-metallic",
+   "number": 813,
+   "itemNo": null,
+   "name": "Gohan",
+   "series": "Super",
+   "line": "Pop",
+   "finish": "Metallic",
+   "exclusive": "GameStop",
+   "year": 2020,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-813-standard",
+   "number": 813,
+   "itemNo": null,
+   "name": "Gohan",
+   "series": "Super",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2020,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-814-standard",
+   "number": 814,
+   "itemNo": null,
+   "name": "Vegeta (Casual)",
+   "series": "Super",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2020,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-815-glow",
+   "number": 815,
+   "itemNo": null,
+   "name": "Super Saiyan Kale",
+   "series": "Super",
+   "line": "Pop",
+   "finish": "Glow",
+   "exclusive": "BoxLunch",
+   "year": 2020,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1113/5514/products/gitdkale_sq.jpg?v=1603989504"
+   ],
+   "url": "https://www.fugitivetoys.com/products/dragon-ball-super-pop-vinyl-figure-super-saiyan-kale-gitd-815",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-815-standard",
+   "number": 815,
+   "itemNo": null,
+   "name": "Super Saiyan Kale",
+   "series": "Super",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2020,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1113/5514/products/kale_sq.jpg?v=1602196984"
+   ],
+   "url": "https://www.fugitivetoys.com/products/dragon-ball-super-pop-vinyl-figure-super-saiyan-kale-815",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-816-standard",
+   "number": 816,
+   "itemNo": null,
+   "name": "Super Saiyan Caulifla",
+   "series": "Super",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2020,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-817-standard",
+   "number": 817,
+   "itemNo": null,
+   "name": "Future Mai",
+   "series": "Super",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2020,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1113/5514/products/futuremai_sq.jpg?v=1602196986"
+   ],
+   "url": "https://www.fugitivetoys.com/products/dragon-ball-super-pop-vinyl-figure-future-mai-817",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-818-glow",
+   "number": 818,
+   "itemNo": null,
+   "name": "Super Hercule",
+   "series": "Super",
+   "line": "Pop",
+   "finish": "Glow",
+   "exclusive": "Special Edition",
+   "year": 2020,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1113/5514/products/superhercule_sq.jpg?v=1602196982"
+   ],
+   "url": "https://www.fugitivetoys.com/products/dragon-ball-super-pop-vinyl-figure-super-hercule-gitd-specialty-series-641",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-819-chase",
+   "number": 819,
+   "itemNo": null,
+   "name": "Super Saiyan Kale",
+   "series": "Super",
+   "line": "Pop",
+   "finish": "Chase",
+   "exclusive": "Chalice Collectibles",
+   "year": 2020,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1113/5514/products/sskaleglow.jpg?v=1602197109"
+   ],
+   "url": "https://www.fugitivetoys.com/products/dragon-ball-super-pop-vinyl-figure-super-saiyan-kale-w-energy-base-gitd-chase-exclusive-819",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-819-standard",
+   "number": 819,
+   "itemNo": null,
+   "name": "Super Saiyan Kale",
+   "series": "Super",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "Chalice Collectibles",
+   "year": 2020,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1113/5514/products/supersaiyankale.jpg?v=1652731209"
+   ],
+   "url": "https://www.fugitivetoys.com/products/dragon-ball-super-pop-vinyl-figure-super-saiyan-kale-with-energy-base-819",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-827-standard",
+   "number": 827,
+   "itemNo": null,
+   "name": "SSG Goku",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "Convention",
+   "year": 2020,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/ssg-goku-convention-shared-still-783967.jpg?v=1735449169",
+    "https://cdn.shopify.com/s/files/1/1113/5514/products/ssggodgoku-sq.jpg?v=1605179813"
+   ],
+   "url": "https://www.popcollectibles.ca/products/ssg-goku-convention",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-828-standard",
+   "number": 828,
+   "itemNo": null,
+   "name": "Super Saiyan Kefla",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "GameStop",
+   "year": 2020,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-845-glow",
+   "number": 845,
+   "itemNo": null,
+   "name": "Mecha Frieza With Blaster",
+   "series": "Z",
+   "line": "Pop",
+   "finish": "Glow",
+   "exclusive": "GameStop",
+   "year": 2020,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-845-standard",
+   "number": 845,
+   "itemNo": null,
+   "name": "Mecha Frieza With Blaster",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "GameStop",
+   "year": 2020,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-846-standard",
+   "number": 846,
+   "itemNo": null,
+   "name": "Majin Buu With Chocolate Bar",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "GameStop",
+   "year": 2020,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-847-standard",
+   "number": 847,
+   "itemNo": null,
+   "name": "Majin Buu With Lollipop",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "GameStop",
+   "year": 2020,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-848-standard",
+   "number": 848,
+   "itemNo": null,
+   "name": "Jackie Chun",
+   "series": "Dragon Ball",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "Convention",
+   "year": 2021,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1661/9981/products/848jackiechunspring_e9733bdf-6d15-4aa3-942a-eaf85ea64de8.jpg?v=1762452938"
+   ],
+   "url": "https://7bucksapop.com/products/jackie-chun-dragon-ball-848-2021-spring-convention-exclusive",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-849-standard",
+   "number": 849,
+   "itemNo": null,
+   "name": "Vegeta Cooking with Apron",
+   "series": "Super",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "Hot Topic",
+   "year": 2020,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-858-glow",
+   "number": 858,
+   "itemNo": null,
+   "name": "Super Saiyan Gohan (Green Suit)",
+   "series": "Z",
+   "line": "Pop",
+   "finish": "Glow",
+   "exclusive": "Entertainment Earth",
+   "year": 2020,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/products/super-saiyan-gohan-ee-still-959785.jpg?v=1687917545"
+   ],
+   "url": "https://www.popcollectibles.ca/products/super-saiyan-gohan-ee",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-858-standard",
+   "number": 858,
+   "itemNo": null,
+   "name": "Super Saiyan Gohan (Green Suit)",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2020,
+   "images": [],
+   "url": null,
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-859-metallic",
+   "number": 859,
+   "itemNo": null,
+   "name": "Shenron 10\"",
+   "series": "Z",
+   "line": "Pop",
+   "finish": "Metallic",
+   "exclusive": "Funimation",
+   "year": 2020,
+   "images": [],
+   "url": null,
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-859-standard",
+   "number": 859,
+   "itemNo": null,
+   "name": "Shenron 10\"",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2020,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/shenron-still-136515.jpg?v=1735449061"
+   ],
+   "url": "https://www.popcollectibles.ca/products/shenron",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-860-glow",
+   "number": 860,
+   "itemNo": null,
+   "name": "Super Saiyan Goku",
+   "series": "Z",
+   "line": "Pop",
+   "finish": "Glow",
+   "exclusive": "Exclusive",
+   "year": 2020,
+   "images": [],
+   "url": null,
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-860-standard",
+   "number": 860,
+   "itemNo": null,
+   "name": "Super Saiyan Goku",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2020,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/products/saiyan-still-516801.jpg?v=1667953704"
+   ],
+   "url": "https://www.popcollectibles.ca/products/super-saiyan-goku",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-861-metallic",
+   "number": 861,
+   "itemNo": null,
+   "name": "Frieza 4th Form",
+   "series": "Z",
+   "line": "Pop",
+   "finish": "Metallic",
+   "exclusive": null,
+   "year": 2022,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-861-standard",
+   "number": 861,
+   "itemNo": null,
+   "name": "Frieza 4th Form",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2020,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-862-glow",
+   "number": 862,
+   "itemNo": null,
+   "name": "Majin Vegeta",
+   "series": "Z",
+   "line": "Pop",
+   "finish": "Glow",
+   "exclusive": null,
+   "year": 2023,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/vegeta-gitd-glowing-still-826718.jpg?v=1735448790"
+   ],
+   "url": "https://www.popcollectibles.ca/products/majin-vegeta-gitd-bundle",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-862-standard",
+   "number": 862,
+   "itemNo": null,
+   "name": "Majin Vegeta",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2020,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/products/majin-vegeta-still-291943.jpg?v=1688911736",
+    "https://cdn.shopify.com/s/files/1/1113/5514/products/majinvegeta.jpg?v=1652734597"
+   ],
+   "url": "https://www.popcollectibles.ca/products/majin-vegeta",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-863-standard",
+   "number": 863,
+   "itemNo": null,
+   "name": "Prince Vegeta",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2020,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1661/9981/files/863princevegeta.jpg?v=1688139826"
+   ],
+   "url": "https://7bucksapop.com/products/prince-vegeta-dragon-ball-z-863",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-864-metallic",
+   "number": 864,
+   "itemNo": null,
+   "name": "Evil Majin Buu",
+   "series": "Z",
+   "line": "Pop",
+   "finish": "Metallic",
+   "exclusive": "Funimation",
+   "year": 2021,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-864-standard",
+   "number": 864,
+   "itemNo": null,
+   "name": "Evil Majin Buu",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2020,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-865-chase",
+   "number": 865,
+   "itemNo": null,
+   "name": "Super Saiyan Goku (With Energy)",
+   "series": "Z",
+   "line": "Pop",
+   "finish": "Chase",
+   "exclusive": "PX Previews",
+   "year": 2020,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/products/goku-px-chase-still-390209.jpg?v=1667953695"
+   ],
+   "url": "https://www.popcollectibles.ca/products/goku-with-energy-px-exclusive-glow-in-the-dark-chase",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-865-standard",
+   "number": 865,
+   "itemNo": null,
+   "name": "Super Saiyan Goku (With Energy)",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "PX Previews",
+   "year": 2020,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/products/goku-ss2-px-previews-still-875533.jpg?v=1698690813",
+    "https://cdn.shopify.com/s/files/1/1113/5514/products/supersaiyangokupx.jpg?v=1621923948"
+   ],
+   "url": "https://www.popcollectibles.ca/products/super-saiyan-2-goku-px-common",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-878-chase",
+   "number": 878,
+   "itemNo": null,
+   "name": "Kid Buu Kamehameha",
+   "series": "Z",
+   "line": "Pop",
+   "finish": "Chase",
+   "exclusive": "Galactic Toys",
+   "year": 2020,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-878-standard",
+   "number": 878,
+   "itemNo": null,
+   "name": "Kid Buu Kamehameha",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "Galactic Toys",
+   "year": 2020,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-889-standard",
+   "number": 889,
+   "itemNo": null,
+   "name": "Super Saiyan Gohan with Sunglasses",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "Funko Shop",
+   "year": 2021,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-896-flocked",
+   "number": 896,
+   "itemNo": null,
+   "name": "Karin",
+   "series": "Z",
+   "line": "Pop",
+   "finish": "Flocked",
+   "exclusive": "Funimation",
+   "year": 2021,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-919-standard",
+   "number": 919,
+   "itemNo": null,
+   "name": "Emperor Pilaf",
+   "series": "Dragon Ball",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "GameStop",
+   "year": 2021,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-947-glow",
+   "number": 947,
+   "itemNo": null,
+   "name": "Cell (First Form)",
+   "series": "Z",
+   "line": "Pop",
+   "finish": "Glow",
+   "exclusive": "Walmart",
+   "year": 2022,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-947-standard",
+   "number": 947,
+   "itemNo": null,
+   "name": "Cell (First Form)",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2021,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-948-diamond",
+   "number": 948,
+   "itemNo": null,
+   "name": "Super Saiyan Goku with Kamehameha",
+   "series": "Z",
+   "line": "Pop",
+   "finish": "Diamond",
+   "exclusive": "Hot Topic",
+   "year": 2021,
+   "images": [],
+   "url": null,
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-948-glow",
+   "number": 948,
+   "itemNo": null,
+   "name": "Super Saiyan Goku with Kamehameha",
+   "series": "Z",
+   "line": "Pop",
+   "finish": "Glow",
+   "exclusive": "FYE",
+   "year": 2021,
+   "images": [],
+   "url": null,
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-948-standard",
+   "number": 948,
+   "itemNo": null,
+   "name": "Super Saiyan Goku with Kamehameha",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2021,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1113/5514/files/goku_4e6502ff-6345-44de-8d76-22a3d35e64f0.jpg?v=1762995970"
+   ],
+   "url": "https://www.fugitivetoys.com/products/dragon-ball-z-pop-vinyl-figure-super-saiyan-goku-with-kamehameha-948",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-949-metallic",
+   "number": 949,
+   "itemNo": null,
+   "name": "Vegito",
+   "series": "Z",
+   "line": "Pop",
+   "finish": "Metallic",
+   "exclusive": "GameStop",
+   "year": 2021,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-949-standard",
+   "number": 949,
+   "itemNo": null,
+   "name": "Vegito",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2021,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-950-standard",
+   "number": 950,
+   "itemNo": null,
+   "name": "Dr. Gero",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2021,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-951-standard",
+   "number": 951,
+   "itemNo": null,
+   "name": "Super Saiyan Gohan with Noodles",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2021,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/products/gohan-noodles-box-747337.jpg?v=1687917546"
+   ],
+   "url": "https://www.popcollectibles.ca/products/gohan-noodles",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-952-standard",
+   "number": 952,
+   "itemNo": null,
+   "name": "Kami",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2021,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1661/9981/products/952kami.png?v=1762454342"
+   ],
+   "url": "https://7bucksapop.com/products/kami-dragonball-z-952",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-970-standard",
+   "number": 970,
+   "itemNo": null,
+   "name": "Great Saiyaman",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "Funko Shop",
+   "year": 2021,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/products/saiyaman-still-716604.jpg?v=1667953338"
+   ],
+   "url": "https://www.popcollectibles.ca/products/great-saiyaman",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-971-standard",
+   "number": 971,
+   "itemNo": null,
+   "name": "Great Saiyagirl",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "Funko Shop",
+   "year": 2021,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/products/saiyagirl-still-946823.jpg?v=1667953313"
+   ],
+   "url": "https://www.popcollectibles.ca/products/great-saiyagirl-dragonball",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-973-standard",
+   "number": 973,
+   "itemNo": null,
+   "name": "Majin Buu with Ice Cream",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "GameStop",
+   "year": 2021,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-1043-standard",
+   "number": 1043,
+   "itemNo": null,
+   "name": "Dodoria",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "Convention",
+   "year": 2021,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/products/dodoria-still-199559.jpg?v=1700750848"
+   ],
+   "url": "https://www.popcollectibles.ca/products/dodoria",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1089-standard",
+   "number": 1089,
+   "itemNo": null,
+   "name": "Whis (Eating Noodles)",
+   "series": "Super",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "Funimation",
+   "year": 2022,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/products/whis-noodle-still-524974.jpg?v=1667953781"
+   ],
+   "url": "https://www.popcollectibles.ca/products/whis-eating-noodles",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1107-standard",
+   "number": 1107,
+   "itemNo": null,
+   "name": "Piccolo (Driving Exam)",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "FYE",
+   "year": 2022,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-1109-standard",
+   "number": 1109,
+   "itemNo": null,
+   "name": "Goku & Flying Nimbus 10\"",
+   "series": "Dragon Ball",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "GameStop",
+   "year": 2022,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-1110-standard",
+   "number": 1110,
+   "itemNo": null,
+   "name": "Beerus (Eating Noodles)",
+   "series": "Super",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "Hot Topic",
+   "year": 2022,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/products/beerus-noodles-still-133847.jpg?v=1667953221",
+    "https://cdn.shopify.com/s/files/1/1113/5514/products/beeruseatingnoodles.jpg?v=1653356366"
+   ],
+   "url": "https://www.popcollectibles.ca/products/beerus-eating-noodles",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1138-standard",
+   "number": 1138,
+   "itemNo": null,
+   "name": "Vegeta 10\"",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "GameStop",
+   "year": 2022,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-1162-standard",
+   "number": 1162,
+   "itemNo": null,
+   "name": "Goku (Driving Exam)",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "Convention",
+   "year": 2022,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/products/hoku-still-203196.jpg?v=1667953343"
+   ],
+   "url": "https://www.popcollectibles.ca/products/goku-sdcc-2022",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1211-standard",
+   "number": 1211,
+   "itemNo": null,
+   "name": "Goku (Ultra Instinct with Kamehameha)",
+   "series": "Super",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "Convention",
+   "year": 2022,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/products/goku-ui-kame-still-974428.jpg?v=1667953313",
+    "https://cdn.shopify.com/s/files/1/2783/6586/files/goku_477d31f7-1d4a-4462-a697-64c8f516fb60.jpg?v=1795725025"
+   ],
+   "url": "https://www.popcollectibles.ca/products/goku-ui-kamehameha-nycc-2022",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1227-standard",
+   "number": 1227,
+   "itemNo": null,
+   "name": "Cell (2nd Form)",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "Convention",
+   "year": 2022,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/products/cell-2-still-363244.jpg?v=1667953226"
+   ],
+   "url": "https://www.popcollectibles.ca/products/cell-second-form-nycc",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1232-standard",
+   "number": 1232,
+   "itemNo": null,
+   "name": "Goku (Ultra Instinct -Sign-)",
+   "series": "Super",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "Convention",
+   "year": 2022,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/products/goku-ui-sign-still-490017.jpg?v=1667953355",
+    "https://cdn.shopify.com/s/files/1/1113/5514/files/goku_0ee20b5c-beef-4402-9218-b32735832e2c.jpg?v=1750545561"
+   ],
+   "url": "https://www.popcollectibles.ca/products/goku-ui-sign-nycc",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1256-glow",
+   "number": 1256,
+   "itemNo": null,
+   "name": "SSGSS Goku (Kaio-Ken Times Twenty)",
+   "series": "Super",
+   "line": "Pop",
+   "finish": "Glow",
+   "exclusive": "BoxLunch",
+   "year": 2023,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/products/goku-boxlunch-still-271103.jpg?v=1675407592"
+   ],
+   "url": "https://www.popcollectibles.ca/products/ssgss-goku-boxlunch",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1279-glow",
+   "number": 1279,
+   "itemNo": null,
+   "name": "Super Saiyan Rosé Goku Black",
+   "series": "Super",
+   "line": "Pop",
+   "finish": "Glow",
+   "exclusive": "Entertainment Earth",
+   "year": 2023,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1113/5514/files/funko_pop_dragonballz_super_saiyan_rose_goku_black.jpg?v=1682658633"
+   ],
+   "url": "https://www.fugitivetoys.com/products/dragon-ball-super-pop-vinyl-figure-super-saiyan-rose-goku-black-gitd-1279",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1279-standard",
+   "number": 1279,
+   "itemNo": null,
+   "name": "Super Saiyan Rosé Goku Black",
+   "series": "Super",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "Entertainment Earth",
+   "year": 2023,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/products/super-saiyan-rose-goku-black-ee-still-858990.jpg?v=1676797537",
+    "https://cdn.shopify.com/s/files/1/1113/5514/files/Fugitive-Toys-Funko-goku-black-1279.jpg?v=1709079177"
+   ],
+   "url": "https://www.popcollectibles.ca/products/goku-black-rose-glow",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1280-standard",
+   "number": 1280,
+   "itemNo": null,
+   "name": "Jiren",
+   "series": "Super",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "Exclusive",
+   "year": 2023,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1661/9981/files/1280jiren.jpg?v=1704398163"
+   ],
+   "url": "https://7bucksapop.com/products/jiren-dragon-ball-super-1280",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1281-glow",
+   "number": 1281,
+   "itemNo": null,
+   "name": "Super Saiyan Trunks with Sword",
+   "series": "Super",
+   "line": "Pop",
+   "finish": "Glow",
+   "exclusive": "Amazon",
+   "year": 2023,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1113/5514/files/funko_pop_super_saiyan_trunks_with_sword.jpg?v=1682659864"
+   ],
+   "url": "https://www.fugitivetoys.com/products/dragon-ball-super-pop-vinyl-figure-super-saiyan-trunks-with-sword-gitd-se-1281",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1281-standard",
+   "number": 1281,
+   "itemNo": null,
+   "name": "Super Saiyan Trunks with Sword",
+   "series": "Super",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2023,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1661/9981/files/1281supersaiyantrunkswithsword.jpg?v=1703093626"
+   ],
+   "url": "https://7bucksapop.com/products/super-saiyan-trunks-w-sword-dragon-ball-super-1283",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1282-standard",
+   "number": 1282,
+   "itemNo": null,
+   "name": "Kale",
+   "series": "Super",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2023,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1661/9981/files/1282kale.jpg?v=1689090357"
+   ],
+   "url": "https://7bucksapop.com/products/kale-dragon-ball-super-1282",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1283-standard",
+   "number": 1283,
+   "itemNo": null,
+   "name": "Shin",
+   "series": "Super",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2023,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1661/9981/files/1283shin.jpg?v=1703094042"
+   ],
+   "url": "https://7bucksapop.com/products/shin-dragon-ball-super-1283",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1284-standard",
+   "number": 1284,
+   "itemNo": null,
+   "name": "Super Saiyan Rosé Goku Black 10\"",
+   "series": "Super",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2023,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-1285-glow",
+   "number": 1285,
+   "itemNo": null,
+   "name": "Jiren (Powered)",
+   "series": "Super",
+   "line": "Pop",
+   "finish": "Glow",
+   "exclusive": "Funko Shop",
+   "year": 2023,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/products/jiren-funko-shop-still_4a5946be-d5d0-4247-8f78-80ad2e8fe15e-667659.jpg?v=1671838275"
+   ],
+   "url": "https://www.popcollectibles.ca/products/jiren-funko-shop",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1286-standard",
+   "number": 1286,
+   "itemNo": null,
+   "name": "Bulma (Bunny Suit)",
+   "series": "Dragon Ball",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "FYE",
+   "year": 2023,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/products/bulma-still-945883.jpg?v=1700750827",
+    "https://cdn.shopify.com/s/files/1/1113/5514/files/Fugitive-Toys-Funko-bulma-bunny-1286.jpg?v=1709080521"
+   ],
+   "url": "https://www.popcollectibles.ca/products/bulma-fye",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1370-metallic",
+   "number": 1370,
+   "itemNo": null,
+   "name": "Frieza 1st Form",
+   "series": "Z",
+   "line": "Pop",
+   "finish": "Metallic",
+   "exclusive": "Target",
+   "year": 2023,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-1385-standard",
+   "number": 1385,
+   "itemNo": null,
+   "name": "Dende",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "FYE",
+   "year": 2023,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/products/dende-still-774099.jpg?v=1698690461"
+   ],
+   "url": "https://www.popcollectibles.ca/products/dende-fye-exclusive",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1430-chase",
+   "number": 1430,
+   "itemNo": null,
+   "name": "Goku with Wings",
+   "series": "Z",
+   "line": "Pop",
+   "finish": "Chase",
+   "exclusive": "PX Previews",
+   "year": 2025,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/products/goku-with-wings-chase-still-894945.jpg?v=1691647195"
+   ],
+   "url": "https://www.popcollectibles.ca/products/goku-with-wings-chase-bundle",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1430-flocked",
+   "number": 1430,
+   "itemNo": null,
+   "name": "Goku with Wings",
+   "series": "Z",
+   "line": "Pop",
+   "finish": "Flocked",
+   "exclusive": "Funko Shop",
+   "year": 2025,
+   "images": [],
+   "url": null,
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1430-standard",
+   "number": 1430,
+   "itemNo": null,
+   "name": "Goku with Wings",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "PX Previews",
+   "year": 2023,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/products/goku-with-wings-still-690487.jpg?v=1691647193"
+   ],
+   "url": "https://www.popcollectibles.ca/products/goku-with-wings",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1464-chase",
+   "number": 1464,
+   "itemNo": null,
+   "name": "Super Buu with Ghost",
+   "series": "Z",
+   "line": "Pop",
+   "finish": "Chase",
+   "exclusive": "Chalice Collectibles",
+   "year": 2023,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/products/super-buu-common-still-414221.jpg?v=1691647420",
+    "https://cdn.shopify.com/s/files/1/2783/6586/files/buu_CH2.jpg?v=1731441904"
+   ],
+   "url": "https://www.popcollectibles.ca/products/super-buu-with-ghost-chalice-collectibles-chase-bundle",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1464-standard",
+   "number": 1464,
+   "itemNo": null,
+   "name": "Super Buu with Ghost",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "Chalice Collectibles",
+   "year": 2023,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/products/super-buu-ghost-common-still-568974.jpg?v=1691647420",
+    "https://cdn.shopify.com/s/files/1/2783/6586/files/buu_C2.jpg?v=1731441998"
+   ],
+   "url": "https://www.popcollectibles.ca/products/super-buu-with-ghost-chalice-collectibles",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1485-glow",
+   "number": 1485,
+   "itemNo": null,
+   "name": "Fused Zamasu",
+   "series": "Super",
+   "line": "Pop",
+   "finish": "Glow",
+   "exclusive": "Funko Shop",
+   "year": 2023,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/products/fused-zamasu-still-440865.jpg?v=1698524823"
+   ],
+   "url": "https://www.popcollectibles.ca/products/fused-zamasu-funko-shop",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1491-glow",
+   "number": 1491,
+   "itemNo": null,
+   "name": "Guldo",
+   "series": "Z",
+   "line": "Pop",
+   "finish": "Glow",
+   "exclusive": "Entertainment Earth",
+   "year": 2023,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/products/guldo-still-691896.jpg?v=1700750970"
+   ],
+   "url": "https://www.popcollectibles.ca/products/guldo",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1491-standard",
+   "number": 1491,
+   "itemNo": null,
+   "name": "Guldo",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2023,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1113/5514/files/funko-pop-dragon-ball-z-guldo-1491-box.jpg?v=1707958329"
+   ],
+   "url": "https://www.fugitivetoys.com/products/dragon-ball-z-pop-vinyl-figure-guldo-1491",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1492-glow",
+   "number": 1492,
+   "itemNo": null,
+   "name": "Recoome",
+   "series": "Z",
+   "line": "Pop",
+   "finish": "Glow",
+   "exclusive": "Entertainment Earth",
+   "year": 2023,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/products/recoome-still-324758.jpg?v=1700751286",
+    "https://cdn.shopify.com/s/files/1/1661/9981/files/1492Recoomeglowee.png?v=1705087862"
+   ],
+   "url": "https://www.popcollectibles.ca/products/recoome",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1492-standard",
+   "number": 1492,
+   "itemNo": null,
+   "name": "Recoome",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2023,
+   "images": [],
+   "url": null,
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1493-glow",
+   "number": 1493,
+   "itemNo": null,
+   "name": "Ginyu",
+   "series": "Z",
+   "line": "Pop",
+   "finish": "Glow",
+   "exclusive": "Entertainment Earth",
+   "year": 2023,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/products/captain-ginyu-still-544466.jpg?v=1700750827"
+   ],
+   "url": "https://www.popcollectibles.ca/products/ginyu",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1493-standard",
+   "number": 1493,
+   "itemNo": null,
+   "name": "Ginyu",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2023,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1113/5514/files/funko-pop-dragon-ball-z-ginyu-1493-box.jpg?v=1707958918"
+   ],
+   "url": "https://www.fugitivetoys.com/products/dragon-ball-z-pop-vinyl-figure-ginyu-1493",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1494-glow",
+   "number": 1494,
+   "itemNo": null,
+   "name": "Burter",
+   "series": "Z",
+   "line": "Pop",
+   "finish": "Glow",
+   "exclusive": "Entertainment Earth",
+   "year": 2023,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/products/burter-still-559559.jpg?v=1700750827"
+   ],
+   "url": "https://www.popcollectibles.ca/products/burter",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1494-standard",
+   "number": 1494,
+   "itemNo": null,
+   "name": "Burter",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2023,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1113/5514/files/funko-pop-dragon-ball-z-burter-1494-box.jpg?v=1708648955",
+    "https://cdn.shopify.com/s/files/1/1661/9981/files/1494burter.jpg?v=1705084304"
+   ],
+   "url": "https://www.fugitivetoys.com/products/dragon-ball-z-pop-vinyl-figure-burter-1494",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1495-glow",
+   "number": 1495,
+   "itemNo": null,
+   "name": "Jeice",
+   "series": "Z",
+   "line": "Pop",
+   "finish": "Glow",
+   "exclusive": "Entertainment Earth",
+   "year": 2023,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/products/jeice-2-still-239896.jpg?v=1700751020",
+    "https://cdn.shopify.com/s/files/1/1661/9981/files/1495jieceglowee.jpg?v=1705087783"
+   ],
+   "url": "https://www.popcollectibles.ca/products/jeice",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1495-standard",
+   "number": 1495,
+   "itemNo": null,
+   "name": "Jeice",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2023,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1113/5514/files/funko-pop-dragon-ball-z-jiece-1495-box.jpg?v=1708649069",
+    "https://cdn.shopify.com/s/files/1/1661/9981/files/1495Jiece.jpg?v=1705086048"
+   ],
+   "url": "https://www.fugitivetoys.com/products/dragon-ball-z-pop-vinyl-figure-jiece-1495",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1513-standard",
+   "number": 1513,
+   "itemNo": null,
+   "name": "Yajirobe & Karin",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "Convention",
+   "year": 2024,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/yajirobe-with-korin-still.jpg?v=1783290700",
+    "https://cdn.shopify.com/s/files/1/1113/5514/files/yajirobe.jpg?v=1716945292"
+   ],
+   "url": "https://www.popcollectibles.ca/products/yajirobe-with-korin",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1516-glow",
+   "number": 1516,
+   "itemNo": null,
+   "name": "Super Saiyan Rosé Goku Black",
+   "series": "Super",
+   "line": "Pop",
+   "finish": "Glow",
+   "exclusive": "Hot Topic",
+   "year": 2023,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/goku-black-arms-out-hot-topic-still-941573.jpg?v=1735449166"
+   ],
+   "url": "https://www.popcollectibles.ca/products/rose-goku-black-hot-topic",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1626-standard",
+   "number": 1626,
+   "itemNo": null,
+   "name": "Goku",
+   "series": "GT",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2024,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/kid-goku-gt-still-449065.jpg?v=1735448570",
+    "https://cdn.shopify.com/s/files/1/1113/5514/files/goku_080217a3-efcc-41c2-ba8a-ba1bcee51ddb.jpg?v=1726098329"
+   ],
+   "url": "https://www.popcollectibles.ca/products/kid-goku-gt",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1627-standard",
+   "number": 1627,
+   "itemNo": null,
+   "name": "Vegeta",
+   "series": "GT",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2024,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/vegeta-short-gt-still-303205.jpg?v=1735449298",
+    "https://cdn.shopify.com/s/files/1/1113/5514/files/vegetashort.jpg?v=1726098095"
+   ],
+   "url": "https://www.popcollectibles.ca/products/vegeta-gt",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1628-standard",
+   "number": 1628,
+   "itemNo": null,
+   "name": "Bulla",
+   "series": "GT",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2024,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1113/5514/files/bulla_f648153c-e745-4d85-9c2d-815e2667b3c3.jpg?v=1726097837",
+    "https://cdn.shopify.com/s/files/1/1661/9981/files/1628bulla.webp?v=1759822246"
+   ],
+   "url": "https://www.fugitivetoys.com/products/dragon-ball-gt-pop-vinyl-figure-bulla-1628",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1629-standard",
+   "number": 1629,
+   "itemNo": null,
+   "name": "Pan",
+   "series": "GT",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2024,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/pan-still-574642.jpg?v=1735448917",
+    "https://cdn.shopify.com/s/files/1/1113/5514/files/pan_811b288c-bace-4c74-8ef3-88966322f022.jpg?v=1726098240",
+    "https://cdn.shopify.com/s/files/1/1661/9981/files/1629pan.png?v=1759822247"
+   ],
+   "url": "https://www.popcollectibles.ca/products/pan-gt",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1630-standard",
+   "number": 1630,
+   "itemNo": null,
+   "name": "Trunks & Gill",
+   "series": "GT",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2024,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/trunks-gt-still-555816.jpg?v=1735449293",
+    "https://cdn.shopify.com/s/files/1/1113/5514/files/trunks_b4038385-8c33-46c6-b507-071eab2876ac.jpg?v=1726098173"
+   ],
+   "url": "https://www.popcollectibles.ca/products/trunks-gill-gt",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1631-standard",
+   "number": 1631,
+   "itemNo": null,
+   "name": "Gohan",
+   "series": "GT",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2024,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/gohan-gt-still-623259.jpg?v=1735448377",
+    "https://cdn.shopify.com/s/files/1/1113/5514/files/gohan.jpg?v=1726098026"
+   ],
+   "url": "https://www.popcollectibles.ca/products/gohan-gt",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1632-standard",
+   "number": 1632,
+   "itemNo": null,
+   "name": "Goten",
+   "series": "GT",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2024,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/goten-still-813470.jpg?v=1735448387",
+    "https://cdn.shopify.com/s/files/1/1113/5514/files/goten.jpg?v=1726097700",
+    "https://cdn.shopify.com/s/files/1/1661/9981/files/1632goten.webp?v=1731688446"
+   ],
+   "url": "https://www.popcollectibles.ca/products/goten-gt",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1633-standard",
+   "number": 1633,
+   "itemNo": null,
+   "name": "Super Saiyan 3 Goku",
+   "series": "GT",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "Entertainment Earth",
+   "year": 2024,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/goku-ss3-still-123874.jpg?v=1735449168"
+   ],
+   "url": "https://www.popcollectibles.ca/products/super-saiyan-3-goku-entertainment-earth-exclusive",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1634-standard",
+   "number": 1634,
+   "itemNo": null,
+   "name": "Goku with Kamehameha",
+   "series": "GT",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "GameStop",
+   "year": 2024,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/goku-kamehameha-gs-still-824018.jpg?v=1735448379"
+   ],
+   "url": "https://www.popcollectibles.ca/products/goku-gt-with-kamehameha",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1635-standard",
+   "number": 1635,
+   "itemNo": null,
+   "name": "Super Baby 2",
+   "series": "GT",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "Entertainment Earth",
+   "year": 2024,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/super-baby-2-still-504941.jpg?v=1735449163"
+   ],
+   "url": "https://www.popcollectibles.ca/products/super-baby-2-entertainment-earth-exclusive",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1636-standard",
+   "number": 1636,
+   "itemNo": null,
+   "name": "Baby",
+   "series": "GT",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "Funko Shop",
+   "year": 2024,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/baby-gt-still-979788.jpg?v=1735448015",
+    "https://cdn.shopify.com/s/files/1/1661/9981/files/1636babyfs.png?v=1731686844"
+   ],
+   "url": "https://www.popcollectibles.ca/products/baby-funko-shop-exclusive",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1694-glow",
+   "number": 1694,
+   "itemNo": null,
+   "name": "Goku (Ultra Instinct)",
+   "series": "Super",
+   "line": "Pop",
+   "finish": "Glow",
+   "exclusive": "Hot Topic",
+   "year": 2024,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/goku-ui-hot-topic-still-889272.jpg?v=1735448378"
+   ],
+   "url": "https://www.popcollectibles.ca/products/goku-ultra-instinct-hot-topic-exclusive",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1701-standard",
+   "number": 1701,
+   "itemNo": null,
+   "name": "Gamma 1",
+   "series": "Super",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2024,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/gamma-1-dragon-ball-still-744144.jpg?v=1735448324"
+   ],
+   "url": "https://www.popcollectibles.ca/products/gamma-1",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1702-standard",
+   "number": 1702,
+   "itemNo": null,
+   "name": "Gamma 2",
+   "series": "Super",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2024,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/gamma-2-dragon-ball-still-239808.jpg?v=1735448315"
+   ],
+   "url": "https://www.popcollectibles.ca/products/gamma-2",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1703-chase",
+   "number": 1703,
+   "itemNo": null,
+   "name": "Son Gohan (Beast) (Powering Up)",
+   "series": "Super",
+   "line": "Pop",
+   "finish": "Chase",
+   "exclusive": null,
+   "year": 2024,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/son-gohan-beast-chase-still-836021.jpg?v=1735449071",
+    "https://cdn.shopify.com/s/files/1/2783/6586/files/beast_c105b9a5-9c27-45e0-a043-619af8215933.jpg?v=1756255039"
+   ],
+   "url": "https://www.popcollectibles.ca/products/son-gohan-beast-chase-bundle",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1703-standard",
+   "number": 1703,
+   "itemNo": null,
+   "name": "Son Gohan (Beast) (Powering Up)",
+   "series": "Super",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2024,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/son-gohan-common-still-160964.jpg?v=1735449063"
+   ],
+   "url": "https://www.popcollectibles.ca/products/son-gohan-beast-common",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1704-standard",
+   "number": 1704,
+   "itemNo": null,
+   "name": "Orange Piccolo (Battle Damaged)",
+   "series": "Super",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2024,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/orange-piccolo-888213.jpg?v=1735448924"
+   ],
+   "url": "https://www.popcollectibles.ca/products/orange-piccolo",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1705-standard",
+   "number": 1705,
+   "itemNo": null,
+   "name": "Cell Max",
+   "series": "Super",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2024,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/cell-max-still-639717.jpg?v=1735448011"
+   ],
+   "url": "https://www.popcollectibles.ca/products/cell-max",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1706-standard",
+   "number": 1706,
+   "itemNo": null,
+   "name": "Son Gohan (Beast)",
+   "series": "Super",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "Funko Shop",
+   "year": 2024,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/gohan-beast-dragon-ball-funko-shop-still_2c23659c-4ab7-45a1-bac6-7fb72b1baaf5-317570.jpg?v=1735448020"
+   ],
+   "url": "https://www.popcollectibles.ca/products/beast-gohan-funko-shop-exclusive",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1707-chase",
+   "number": 1707,
+   "itemNo": null,
+   "name": "Orange Piccolo",
+   "series": "Super",
+   "line": "Pop",
+   "finish": "Chase",
+   "exclusive": "Chalice Collectibles",
+   "year": null,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/orange-piccolo-chalice-collectibles-chase-still-506242.jpg?v=1735448931",
+    "https://cdn.shopify.com/s/files/1/2783/6586/files/P_C2.jpg?v=1749767305"
+   ],
+   "url": "https://www.popcollectibles.ca/products/orange-piccolo-chalice-collectibles-exclusive-chase-bundle-with-pr-sticker",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1707-standard",
+   "number": 1707,
+   "itemNo": null,
+   "name": "Orange Piccolo",
+   "series": "Super",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "Chalice Collectibles",
+   "year": 2024,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/orange-piccolo-chalice-collectibles-common-still-229635.jpg?v=1735448928",
+    "https://cdn.shopify.com/s/files/1/2783/6586/files/p15.jpg?v=1749767170",
+    "https://cdn.shopify.com/s/files/1/1661/9981/files/1707orangepiccolocc_a642ce64-d6ba-4c56-9760-6d4f3f94c45a.jpg?v=1777558182"
+   ],
+   "url": "https://www.popcollectibles.ca/products/orange-piccolo-chalice-collectibles-exclusive-common-with-pr-sticker",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1708-chase",
+   "number": 1708,
+   "itemNo": null,
+   "name": "Gohan in Cape",
+   "series": "Super",
+   "line": "Pop",
+   "finish": "Chase",
+   "exclusive": "Chalice Collectibles",
+   "year": 2024,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/super-saiyan-gohan-in-cape-cc-still-403705.jpg?v=1735449168",
+    "https://cdn.shopify.com/s/files/1/2783/6586/files/G2_263799ac-a936-463e-a8dd-16a8f05df20a.jpg?v=1749768046"
+   ],
+   "url": "https://www.popcollectibles.ca/products/super-saiyan-gohan-in-cape-chalice-collectibles-exclusive-chase-bundle-with-pr-sticker-copy",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1708-standard",
+   "number": 1708,
+   "itemNo": null,
+   "name": "Gohan in Cape",
+   "series": "Super",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "Chalice Collectibles",
+   "year": 2024,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/gohan-in-cape-cc-still-669113.jpg?v=1735448376",
+    "https://cdn.shopify.com/s/files/1/2783/6586/files/gohan_1.jpg?v=1749767977"
+   ],
+   "url": "https://www.popcollectibles.ca/products/gohan-in-cape-chalice-collectibles-exclusive-common-with-pr-sticker",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1712-standard",
+   "number": 1712,
+   "itemNo": null,
+   "name": "Dabura",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "Convention",
+   "year": 2024,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-1780-standard",
+   "number": 1780,
+   "itemNo": null,
+   "name": "Goku with Tail (Kamehameha)",
+   "series": "Dragon Ball",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2024,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/kid-goku-still-476549.jpg?v=1735448387",
+    "https://cdn.shopify.com/s/files/1/1113/5514/files/goku_fdb21de0-7d00-450e-9572-c79b278394cb.jpg?v=1735338135"
+   ],
+   "url": "https://www.popcollectibles.ca/products/goku-with-tail-kamehameha",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1816-metallic",
+   "number": 1816,
+   "itemNo": null,
+   "name": "Golden Frieza (Floating)",
+   "series": "Z",
+   "line": "Pop",
+   "finish": "Metallic",
+   "exclusive": "Chalice Collectibles",
+   "year": 2024,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/golden-frieza-still-509033.jpg?v=1735448391",
+    "https://cdn.shopify.com/s/files/1/2783/6586/files/GF_71429b67-3840-415d-8f60-f36221a7e682.jpg?v=1781805540"
+   ],
+   "url": "https://www.popcollectibles.ca/products/golden-frieza-chalice",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1860-standard",
+   "number": 1860,
+   "itemNo": null,
+   "name": "Kid Goku in Saiyan Armor",
+   "series": "Super",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2025,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/kidgokusaiyanattirestill-665208.jpg?v=1735448585",
+    "https://cdn.shopify.com/s/files/1/1113/5514/files/goku_b8e4a892-d3b2-4543-9935-7cee87b38d3e.jpg?v=1741141851"
+   ],
+   "url": "https://www.popcollectibles.ca/products/kid-goku-in-saiyan-attire",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1861-standard",
+   "number": 1861,
+   "itemNo": null,
+   "name": "Broly",
+   "series": "Super",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2025,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/brolybasestill-630117.jpg?v=1735448018",
+    "https://cdn.shopify.com/s/files/1/1113/5514/files/broly.jpg?v=1741141780"
+   ],
+   "url": "https://www.popcollectibles.ca/products/broly-base",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1862-standard",
+   "number": 1862,
+   "itemNo": null,
+   "name": "Super Saiyan God Vegeta (Punching)",
+   "series": "Super",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2025,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/supersaiyangodvegetastill-507581.jpg?v=1735449172",
+    "https://cdn.shopify.com/s/files/1/1113/5514/files/vegeta.jpg?v=1741141491"
+   ],
+   "url": "https://www.popcollectibles.ca/products/super-saiyan-god-vegeta",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1863-chase",
+   "number": 1863,
+   "itemNo": null,
+   "name": "Gogeta",
+   "series": "Super",
+   "line": "Pop",
+   "finish": "Chase",
+   "exclusive": null,
+   "year": 2025,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/gogetasupersaiyanchasestill-189909.jpg?v=1735449174",
+    "https://cdn.shopify.com/s/files/1/1113/5514/files/ssgogeta.jpg?v=1741142084"
+   ],
+   "url": "https://www.popcollectibles.ca/products/super-saiyan-gogeta-chase-bundle",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1863-standard",
+   "number": 1863,
+   "itemNo": null,
+   "name": "Gogeta",
+   "series": "Super",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2025,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/gogetabasecommonstill-939450.jpg?v=1735448365",
+    "https://cdn.shopify.com/s/files/1/1113/5514/files/gogeta.jpg?v=1741141952"
+   ],
+   "url": "https://www.popcollectibles.ca/products/gogeta-base-common",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1864-standard",
+   "number": 1864,
+   "itemNo": null,
+   "name": "Cheelai",
+   "series": "Super",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2025,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/cheelaistill-497060.jpg?v=1735448097",
+    "https://cdn.shopify.com/s/files/1/1113/5514/files/cheelai.jpg?v=1741141703"
+   ],
+   "url": "https://www.popcollectibles.ca/products/cheelai",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1865-standard",
+   "number": 1865,
+   "itemNo": null,
+   "name": "Super Saiyan Broly 6\"",
+   "series": "Super",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2025,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/legendarysupersaiyanbroly6-inchstill-537457.jpg?v=1735448017"
+   ],
+   "url": "https://www.popcollectibles.ca/products/super-saiyan-broly-6-inch",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1866-chase",
+   "number": 1866,
+   "itemNo": null,
+   "name": "SSGSS Gogeta",
+   "series": "Super",
+   "line": "Pop",
+   "finish": "Chase",
+   "exclusive": "Funko Shop",
+   "year": 2025,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/gogetabluewithspiritswordchasestill-264981.jpg?v=1735449171"
+   ],
+   "url": "https://www.popcollectibles.ca/products/super-saiyan-blue-vegeta-funko-shop-exclusive-chase-bundle",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1866-standard",
+   "number": 1866,
+   "itemNo": null,
+   "name": "SSGSS Gogeta",
+   "series": "Super",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "Funko Shop",
+   "year": 2025,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/gogetabluewithspiritswordstill_12463c96-477c-4771-ba56-1f0fa4378274-652638.jpg?v=1735449173"
+   ],
+   "url": "https://www.popcollectibles.ca/products/super-saiyan-blue-vegeta-funko-shop-exclusive-common",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1867-standard",
+   "number": 1867,
+   "itemNo": null,
+   "name": "Broly (Enraged)",
+   "series": "Super",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "Funko Shop",
+   "year": 2025,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/enragedbrolywithenergystill-171931.jpg?v=1735448120"
+   ],
+   "url": "https://www.popcollectibles.ca/products/enraged-broly-with-energy-funko-shop-exclusive",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1868-chase",
+   "number": 1868,
+   "itemNo": null,
+   "name": "Super Saiyan God Vegeta with Aura",
+   "series": "Super",
+   "line": "Pop",
+   "finish": "Chase",
+   "exclusive": "Chalice Collectibles",
+   "year": 2025,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/supersaiyangodvegetastill_45676e6f-06eb-458a-8284-7c75f505561f-655615.jpg?v=1735449166"
+   ],
+   "url": "https://www.popcollectibles.ca/products/super-saiyan-god-vegeta-chalice-collectibles-exclusive-chase-bundle",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1868-standard",
+   "number": 1868,
+   "itemNo": null,
+   "name": "Super Saiyan God Vegeta with Aura",
+   "series": "Super",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "Chalice Collectibles",
+   "year": 2025,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/supersaiyangodvegetachalicecollectiblesstill-867174.jpg?v=1735449173"
+   ],
+   "url": "https://www.popcollectibles.ca/products/super-saiyan-god-vegeta-chalice-collectibles-exclusive-pr-sticker",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1922-glow",
+   "number": 1922,
+   "itemNo": null,
+   "name": "Goku with Nyoibo",
+   "series": "Dragon Ball",
+   "line": "Pop",
+   "finish": "Glow",
+   "exclusive": "Alliance Entertainment",
+   "year": 2025,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/gokubluegiaxexclusivestill.jpg?v=1745244939"
+   ],
+   "url": "https://www.popcollectibles.ca/products/kid-goku-blue-gi-anime-expo-exclusive",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1922-standard",
+   "number": 1922,
+   "itemNo": null,
+   "name": "Goku with Nyoibo",
+   "series": "Dragon Ball",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2025,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1661/9981/files/1922gokuwithnyoibo_0f7d3244-1d74-43b5-b932-ce61d34cc86b.png?v=1772570475"
+   ],
+   "url": "https://7bucksapop.com/products/goku-with-nyoiba-dragon-ball-1922",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1923-standard",
+   "number": 1923,
+   "itemNo": null,
+   "name": "Bulma (Teen)",
+   "series": "Dragon Ball",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2025,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1661/9981/files/1923Bulma.png?v=1772559602"
+   ],
+   "url": "https://7bucksapop.com/products/bulma-dragon-ball-1923",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1924-standard",
+   "number": 1924,
+   "itemNo": null,
+   "name": "Oolong",
+   "series": "Dragon Ball",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2025,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/oolongdragonballstill.jpg?v=1745244938"
+   ],
+   "url": "https://www.popcollectibles.ca/products/oolong-dragon-ball",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1925-standard",
+   "number": 1925,
+   "itemNo": null,
+   "name": "Chi-Chi (Kid)",
+   "series": "Dragon Ball",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2025,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/chichi-dragon-ballstill.jpg?v=1745244939"
+   ],
+   "url": "https://www.popcollectibles.ca/products/chi-chi-dragon-ball",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1926-standard",
+   "number": 1926,
+   "itemNo": null,
+   "name": "Krillin (Kid)",
+   "series": "Dragon Ball",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2025,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/krillindragonballstill.jpg?v=1745244939",
+    "https://cdn.shopify.com/s/files/1/1661/9981/files/1926Krillin_78f41077-1133-4b48-a7aa-657f9914e9ca.png?v=1772225679"
+   ],
+   "url": "https://www.popcollectibles.ca/products/krillin-young",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1927-standard",
+   "number": 1927,
+   "itemNo": null,
+   "name": "Yamcha & Puar",
+   "series": "Dragon Ball",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "Target",
+   "year": 2025,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/yamchatargetexclusivedragonballstill.jpg?v=1745244939"
+   ],
+   "url": "https://www.popcollectibles.ca/products/yamcha-puar",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1998-chase",
+   "number": 1998,
+   "itemNo": null,
+   "name": "Lunch",
+   "series": "Dragon Ball",
+   "line": "Pop",
+   "finish": "Chase",
+   "exclusive": "BoxLunch",
+   "year": 2025,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/lunch-chase-boxlunch-still.jpg?v=1749422608"
+   ],
+   "url": "https://www.popcollectibles.ca/products/lunch-boxlunch-exclusive-chase-bundle",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1998-standard",
+   "number": 1998,
+   "itemNo": null,
+   "name": "Lunch",
+   "series": "Dragon Ball",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "BoxLunch",
+   "year": 2025,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/lunch-common-boxlunch-still.jpg?v=1749422608"
+   ],
+   "url": "https://www.popcollectibles.ca/products/lunch-boxlunch-exclusive-common",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-1999-standard",
+   "number": 1999,
+   "itemNo": null,
+   "name": "Super Saiyan Goku",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "eVend",
+   "year": 2025,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-2072-standard",
+   "number": 2072,
+   "itemNo": null,
+   "name": "Super Saiyan 4 Goku",
+   "series": "GT",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2025,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/SuperSaiyan4Gokustill.jpg?v=1750913032"
+   ],
+   "url": "https://www.popcollectibles.ca/products/super-saiyan-4-goku",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-2073-standard",
+   "number": 2073,
+   "itemNo": null,
+   "name": "Super Saiyan 4 Vegeta",
+   "series": "GT",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "Chalice Collectibles",
+   "year": 2025,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/SuperSaiyan4Vegeta_FlockedChaliceCollectiblesExclusive_-PRSticker_Common_still.jpg?v=1750913031",
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/SuperSaiyan4_SSJ4_Vegetastill.jpg?v=1750913031"
+   ],
+   "url": "https://www.popcollectibles.ca/products/super-saiyan-4-vegeta-flocked-chalice-collectibles-exclusive-pr-sticker-common",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-2074-chase",
+   "number": 2074,
+   "itemNo": null,
+   "name": "Super Saiyan 4 Gogeta",
+   "series": "GT",
+   "line": "Pop",
+   "finish": "Chase",
+   "exclusive": null,
+   "year": 2025,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/SuperSaiyan4Gogeta-ChaseBundlestill.jpg?v=1750913032",
+    "https://cdn.shopify.com/s/files/1/0035/0253/8870/files/TT---WebProduct-2048x2048-3205.jpg?v=1760568161",
+    "https://cdn.shopify.com/s/files/1/0035/0253/8870/files/TT---SM-Products---1080x1080---496.jpg?v=1760568161"
+   ],
+   "url": "https://www.popcollectibles.ca/products/super-saiyan-4-gogeta-chase-bundle",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-2074-standard",
+   "number": 2074,
+   "itemNo": null,
+   "name": "Super Saiyan 4 Gogeta",
+   "series": "GT",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2025,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/SuperSaiyan4Gogeta-Commonstill.jpg?v=1750913031",
+    "https://cdn.shopify.com/s/files/1/0035/0253/8870/files/TT---WebProduct-2048x2048-3207.jpg?v=1760568161",
+    "https://cdn.shopify.com/s/files/1/1661/9981/files/2074SuperSaiyan4Gogeta.png?v=1775574691"
+   ],
+   "url": "https://www.popcollectibles.ca/products/super-saiyan-4-gogeta-common",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-2075-standard",
+   "number": 2075,
+   "itemNo": null,
+   "name": "Super Android 17",
+   "series": "GT",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2025,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/SuperAndroid17still.jpg?v=1750913032"
+   ],
+   "url": "https://www.popcollectibles.ca/products/super-android-17",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-2076-standard",
+   "number": 2076,
+   "itemNo": null,
+   "name": "Super Yi-Shinron (Omega Shenron) 6\"",
+   "series": "GT",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2025,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/SuperYi-Shinronstill.jpg?v=1750913031"
+   ],
+   "url": "https://www.popcollectibles.ca/products/super-yi-shinron",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-2077-standard",
+   "number": 2077,
+   "itemNo": null,
+   "name": "Super Saiyan 4 Goku (Dragon Fist)",
+   "series": "GT",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "Funko Shop",
+   "year": 2025,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/SuperSaiyan4Goku_DragonFist_FunkoShopExclusive_Plus_still.jpg?v=1750913002"
+   ],
+   "url": "https://www.popcollectibles.ca/products/super-saiyan-4-goku-dragon-fist-funko-shop-exclusive",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-2078-chase",
+   "number": 2078,
+   "itemNo": null,
+   "name": "Super Saiyan 4 Vegeta (Final Shine)",
+   "series": "GT",
+   "line": "Pop",
+   "finish": "Chase",
+   "exclusive": "Chalice Collectibles",
+   "year": 2025,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/SuperSaiyan4Vegeta_FlockedChaliceCollectiblesExclusive_-PRSticker_Common_still_81651804-841f-485d-a10c-9e347d6f52c9.jpg?v=1750913002"
+   ],
+   "url": "https://www.popcollectibles.ca/products/super-saiyan-4-vegeta-flocked-chalice-collectibles-exclusive-pr-sticker-chase-bundle",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-2078-flocked",
+   "number": 2078,
+   "itemNo": null,
+   "name": "Super Saiyan 4 Vegeta (Final Shine)",
+   "series": "GT",
+   "line": "Pop",
+   "finish": "Flocked",
+   "exclusive": "Chalice Collectibles",
+   "year": 2025,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1661/9981/files/2078SuperSaiyan4Vegetaflockedfse.png?v=1776273472"
+   ],
+   "url": "https://7bucksapop.com/products/super-saiyan-4-vegeta-flocked-dragon-ball-gt-2078",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-2106-chase",
+   "number": 2106,
+   "itemNo": null,
+   "name": "Goku (Yardrat)",
+   "series": "Z",
+   "line": "Pop",
+   "finish": "Chase",
+   "exclusive": "Toy Temple",
+   "year": 2025,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/Goku_Yardrat_ToyTempleExclusive-PRSticker_Chase_still.jpg?v=1757002275",
+    "https://cdn.shopify.com/s/files/1/0035/0253/8870/files/TT---WebProduct-2048x2048-3951.jpg?v=1762285531"
+   ],
+   "url": "https://www.popcollectibles.ca/products/super-saiyan-goku-yardrat-toy-temple-exclusive-pr-sticker-chase-bundle",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-2106-standard",
+   "number": 2106,
+   "itemNo": null,
+   "name": "Goku (Yardrat)",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "Toy Temple",
+   "year": 2025,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/Goku_Yardrat_ToyTempleExclusive-PRSticker_Common_still.jpg?v=1757002275",
+    "https://cdn.shopify.com/s/files/1/0035/0253/8870/files/TT---SM-Products---1080x1080---503.jpg?v=1762285460",
+    "https://cdn.shopify.com/s/files/1/1661/9981/files/2106GokuYardratfse.png?v=1776449123"
+   ],
+   "url": "https://www.popcollectibles.ca/products/goku-yardrat-toy-temple-exclusive-pr-sticker-common",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-2198-chase",
+   "number": 2198,
+   "itemNo": null,
+   "name": "Super Saiyan Trunks",
+   "series": "Super",
+   "line": "Pop",
+   "finish": "Chase",
+   "exclusive": "VRare",
+   "year": 2025,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/SuperSaiyanTrunks_VRareExclusive_-Chasestill.jpg?v=1765444145"
+   ],
+   "url": "https://www.popcollectibles.ca/products/super-saiyan-trunks-vrare-exclusive-chase-bundle",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-2198-standard",
+   "number": 2198,
+   "itemNo": null,
+   "name": "Super Saiyan Trunks",
+   "series": "Super",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "VRare",
+   "year": 2025,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/SuperSaiyanTrunks_VRareExclusive_-Commonstill.jpg?v=1765444145",
+    "https://cdn.shopify.com/s/files/1/1661/9981/files/2198supersaiyantrunksfs.png?v=1780323206"
+   ],
+   "url": "https://www.popcollectibles.ca/products/super-saiyan-trunks-vrare-exclusive-common",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-2218-chase",
+   "number": 2218,
+   "itemNo": null,
+   "name": "Vegito",
+   "series": "Z",
+   "line": "Pop",
+   "finish": "Chase",
+   "exclusive": "Chalice Collectibles",
+   "year": 2026,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/supersaiyanvegitochalicechasestill.jpg?v=1764226505"
+   ],
+   "url": "https://www.popcollectibles.ca/products/super-saiyan-vegito-chalice-collectibles-exclusive-pr-sticker-chase-bundle",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-2218-standard",
+   "number": 2218,
+   "itemNo": null,
+   "name": "Vegito",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "Chalice Collectibles",
+   "year": 2026,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/vegitochalicecommonstill.jpg?v=1764226505"
+   ],
+   "url": "https://www.popcollectibles.ca/products/vegito-chalice-collectibles-exclusive-pr-sticker-common",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-2222-standard",
+   "number": 2222,
+   "itemNo": null,
+   "name": "Perfect Cell",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2025,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-2223-standard",
+   "number": 2223,
+   "itemNo": null,
+   "name": "Gohan (Father-Son Kamehameha)",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2025,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-2261-glow",
+   "number": 2261,
+   "itemNo": null,
+   "name": "Vegeta (Galick Gun)",
+   "series": "Z",
+   "line": "Pop",
+   "finish": "Glow",
+   "exclusive": "GameStop",
+   "year": 2026,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/vegeta-galick-gun-gitd-gamestop-exclusive-still.jpg?v=1773539645"
+   ],
+   "url": "https://www.popcollectibles.ca/products/vegeta-galick-gun-glow-in-the-dark-gamestop-exclusive",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-2305-chase",
+   "number": 2305,
+   "itemNo": null,
+   "name": "Super Saiyan Son Goku (Mini)",
+   "series": "Daima",
+   "line": "Pop",
+   "finish": "Chase",
+   "exclusive": null,
+   "year": 2026,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/super-saiyan-son-goku-mini-chase-bundle-still.jpg?v=1773539646"
+   ],
+   "url": "https://www.popcollectibles.ca/products/super-saiyan-son-goku-mini-chase-bundle",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-2305-standard",
+   "number": 2305,
+   "itemNo": "91857",
+   "name": "Super Saiyan Son Goku (Mini)",
+   "series": "Daima",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2026,
+   "images": [
+    "https://funko.com/dw/image/v2/BGTS_PRD/on/demandware.static/-/Sites-funko-master-catalog/default/dwd9e519c0/images/funko/upload/1/91857a_DBDaima_SSSGokuMini_POP_GLAM-WEB.png?sw=346&sh=346",
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/super-saiyan-son-goku-mini-still.jpg?v=1773539645"
+   ],
+   "url": "https://funko.com/pop-super-saiyan-son-goku-mini/91857.html",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-2306-standard",
+   "number": 2306,
+   "itemNo": "91856",
+   "name": "Glorio",
+   "series": "Daima",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2026,
+   "images": [
+    "https://funko.com/dw/image/v2/BGTS_PRD/on/demandware.static/-/Sites-funko-master-catalog/default/dw1d82212c/images/funko/upload/1/91856_DBDaima_Glorio_POP_GLAM-WEB.png?sw=346&sh=346",
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/glorio-still.jpg?v=1773539644"
+   ],
+   "url": "https://funko.com/pop-glorio/91856.html",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-2307-standard",
+   "number": 2307,
+   "itemNo": "91859",
+   "name": "Panzy",
+   "series": "Daima",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2026,
+   "images": [
+    "https://funko.com/dw/image/v2/BGTS_PRD/on/demandware.static/-/Sites-funko-master-catalog/default/dw9d11d682/images/funko/upload/1/91859_DBDaima_Panzy_POP_GLAM-WEB.png?sw=346&sh=346",
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/panzy-still.jpg?v=1773539645"
+   ],
+   "url": "https://funko.com/pop-panzy/91859.html",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-2308-standard",
+   "number": 2308,
+   "itemNo": "91858",
+   "name": "King Gomah",
+   "series": "Daima",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2026,
+   "images": [
+    "https://funko.com/dw/image/v2/BGTS_PRD/on/demandware.static/-/Sites-funko-master-catalog/default/dw2784ee09/images/funko/upload/1/91858_DBDaima_Gomah_POP_GLAM-WEB.png?sw=346&sh=346",
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/king-gomah-still.jpg?v=1773539645"
+   ],
+   "url": "https://funko.com/pop-king-gomah/91858.html",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-2309-standard",
+   "number": 2309,
+   "itemNo": "91855",
+   "name": "Dr. Arinsu",
+   "series": "Daima",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2026,
+   "images": [
+    "https://funko.com/dw/image/v2/BGTS_PRD/on/demandware.static/-/Sites-funko-master-catalog/default/dw587a074e/images/funko/upload/1/91855_DBDaima_DrArinsu_POP_GLAM-WEB.png?sw=346&sh=346",
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/dr-arinsu-still.jpg?v=1773539645"
+   ],
+   "url": "https://funko.com/pop-dr.-arinsu/91855.html",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-2310-standard",
+   "number": 2310,
+   "itemNo": "91860",
+   "name": "Supreme Kai (Mini)",
+   "series": "Daima",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2026,
+   "images": [
+    "https://funko.com/dw/image/v2/BGTS_PRD/on/demandware.static/-/Sites-funko-master-catalog/default/dw3ede4294/images/funko/upload/1/91860_DBDaima_SupremeKaiMini_POP_GLAM-WEB.png?sw=346&sh=346",
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/supreme-kai-mini-still.jpg?v=1773539646"
+   ],
+   "url": "https://funko.com/pop-supreme-kai-mini/91860.html",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-2311-standard",
+   "number": 2311,
+   "itemNo": "91929",
+   "name": "Super Saiyan 3 Vegeta (Mini)",
+   "series": "Daima",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "Funko Shop",
+   "year": 2026,
+   "images": [
+    "https://funko.com/dw/image/v2/BGTS_PRD/on/demandware.static/-/Sites-funko-master-catalog/default/dw6028e6f7/images/funko/upload/1/91929_DBDaima_SS3Vegeta_POP_GLAM-FW-WEB.png?sw=346&sh=346",
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/super-saiyan-3-vegeta-mini-funko-shop-exclusive-still.jpg?v=1773539647"
+   ],
+   "url": "https://funko.com/pop-super-saiyan-3-vegeta-mini/91929.html",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-2473-standard",
+   "number": 2473,
+   "itemNo": "93326",
+   "name": "Son Goku (Frieza Saga)",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2026,
+   "images": [
+    "https://funko.com/dw/image/v2/BGTS_PRD/on/demandware.static/-/Sites-funko-master-catalog/default/dw562fa201/images/funko/upload/1/93326_DBZ_S12_GokuRefresh_POP_GLAM-WEB.png?sw=346&sh=346",
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/son-goku-frieza-saga-1.jpg?v=1785455402"
+   ],
+   "url": "https://funko.com/pop-son-goku-frieza-saga/93326.html",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-2474-standard",
+   "number": 2474,
+   "itemNo": "93328",
+   "name": "Vegeta (Frieza Saga)",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2026,
+   "images": [
+    "https://funko.com/dw/image/v2/BGTS_PRD/on/demandware.static/-/Sites-funko-master-catalog/default/dwbf1470aa/images/funko/upload/1/93328_DBZ_S12_VegetaRefresh_POP_GLAM-WEB.png?sw=346&sh=346",
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/vegeta-frieza-saga-1.jpg?v=1785455403"
+   ],
+   "url": "https://funko.com/pop-vegeta-frieza-saga/93328.html",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-2475-standard",
+   "number": 2475,
+   "itemNo": "93325",
+   "name": "Son Gohan (Frieza Saga)",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2026,
+   "images": [
+    "https://funko.com/dw/image/v2/BGTS_PRD/on/demandware.static/-/Sites-funko-master-catalog/default/dw6a929373/images/funko/upload/1/93325_DBZ_S12_GohanRefresh_POP_GLAM-WEB.png?sw=346&sh=346",
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/son-gohan-frieza-saga-1.jpg?v=1785455406"
+   ],
+   "url": "https://funko.com/pop-son-gohan-frieza-saga/93325.html",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-2476-standard",
+   "number": 2476,
+   "itemNo": "93324",
+   "name": "Frieza (Frieza Saga)",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2026,
+   "images": [
+    "https://funko.com/dw/image/v2/BGTS_PRD/on/demandware.static/-/Sites-funko-master-catalog/default/dw4bdc2afc/images/funko/upload/1/93324_DBZ_S12_FriezaRefresh_POP_GLAM-WEB.png?sw=346&sh=346",
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/frieza-frieza-saga-1.jpg?v=1785455405"
+   ],
+   "url": "https://funko.com/pop-frieza-frieza-saga/93324.html",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-2477-standard",
+   "number": 2477,
+   "itemNo": "93327",
+   "name": "Krillin (Frieza Saga)",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2026,
+   "images": [
+    "https://funko.com/dw/image/v2/BGTS_PRD/on/demandware.static/-/Sites-funko-master-catalog/default/dwf90ac9d3/images/funko/upload/1/93327_DBZ_S12_KrillinRefresh_POP_GLAM-WEB.png?sw=346&sh=346",
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/krillin-frieza-saga-1.jpg?v=1785455407"
+   ],
+   "url": "https://funko.com/pop-krillin-frieza-saga/93327.html",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-2491-chase",
+   "number": 2491,
+   "itemNo": null,
+   "name": "Super Saiyan God Goku (Kamehameha)",
+   "series": "Z",
+   "line": "Pop",
+   "finish": "Chase",
+   "exclusive": "Chalice Collectibles",
+   "year": 2026,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/ssg-goku-kamehameha-chase-1.jpg?v=1785457324"
+   ],
+   "url": "https://www.popcollectibles.ca/products/super-saiyan-god-goku-kamehameha-chalice-collectibles-exclusive-chase-bundle-pr-sticker",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-2491-standard",
+   "number": 2491,
+   "itemNo": "94745",
+   "name": "Super Saiyan God Goku (Kamehameha)",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "Chalice Collectibles",
+   "year": 2026,
+   "images": [
+    "https://funko.com/dw/image/v2/BGTS_PRD/on/demandware.static/-/Sites-funko-master-catalog/default/dw8a9df354/images/funko/upload/1/94745a_POPAnim_DBS_GokuSSGRed_Render_rev040126_frontview_glam-WEB.png?sw=346&sh=346",
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/ssg-goku-kamehameha-common-1.jpg?v=1785457323"
+   ],
+   "url": "https://funko.com/pop-super-saiyan-god-goku-kamehameha/94745.html",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-2492-standard",
+   "number": 2492,
+   "itemNo": "94746",
+   "name": "Super Saiyan God Goku (Punching)",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2026,
+   "images": [
+    "https://funko.com/dw/image/v2/BGTS_PRD/on/demandware.static/-/Sites-funko-master-catalog/default/dwe6d21b3a/images/funko/upload/1/94746a_POPAnim_DBS_GokuRed_Render_frontview_glam-WEB.png?sw=346&sh=346",
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/ssg-goku-punching-1.jpg?v=1785455408"
+   ],
+   "url": "https://funko.com/pop-super-saiyan-god-goku-punching/94746.html",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-2500-standard",
+   "number": 2500,
+   "itemNo": null,
+   "name": "Lounging Beerus",
+   "series": "Super",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": 2026,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pop-2588-chase",
+   "number": 2588,
+   "itemNo": null,
+   "name": "Super Trunks",
+   "series": "Z",
+   "line": "Pop",
+   "finish": "Chase",
+   "exclusive": "Toy Temple",
+   "year": 2026,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/chase-still.jpg?v=1790795470"
+   ],
+   "url": "https://www.popcollectibles.ca/products/super-trunks-toy-temple-exclusive-chase-bundle-pr-sticker",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-2588-standard",
+   "number": 2588,
+   "itemNo": null,
+   "name": "Super Trunks",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "Toy Temple",
+   "year": 2026,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/common-still.jpg?v=1790795032",
+    "https://cdn.shopify.com/s/files/1/0035/0253/8870/files/TT---WebProduct-2048x2048-6163.jpg?v=1790724767"
+   ],
+   "url": "https://www.popcollectibles.ca/products/super-trunks-toy-temple-exclusive-common-pr-sticker",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-2614-glow",
+   "number": 2614,
+   "itemNo": null,
+   "name": "SSGSS Vegito",
+   "series": "Super",
+   "line": "Pop",
+   "finish": "Glow",
+   "exclusive": "BoxLunch",
+   "year": 2026,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/ssgss-vegito-still.jpg?v=1791657723"
+   ],
+   "url": "https://www.popcollectibles.ca/products/ssgss-vegito-glow-boxlunch-exclusive-premium",
+   "added": null,
+   "preorder": true
+  },
+  {
+   "id": "pop-2615-chase",
+   "number": 2615,
+   "itemNo": "96705",
+   "name": "SSGSS Vegeta (Final Flash)",
+   "series": "Super",
+   "line": "Pop",
+   "finish": "Chase",
+   "exclusive": "Chalice Collectibles",
+   "year": 2026,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/vegeta-chase-still.jpg?v=1794017066"
+   ],
+   "url": "https://www.popcollectibles.ca/products/ssgss-vegeta-final-flash-chalice-collectibles-exclusive-chase-bundle",
+   "added": null,
+   "preorder": true
+  },
+  {
+   "id": "pop-2615-glow",
+   "number": 2615,
+   "itemNo": "96705",
+   "name": "SSGSS Vegeta (Final Flash)",
+   "series": "Super",
+   "line": "Pop",
+   "finish": "Glow",
+   "exclusive": "Chalice Collectibles",
+   "year": 2026,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/vegeta-still.jpg?v=1794017062"
+   ],
+   "url": "https://www.popcollectibles.ca/products/ssgss-vegeta-final-flash-chalice-collectibles-exclusive-common",
+   "added": null,
+   "preorder": true
+  },
+  {
+   "id": "pop-goku-genki-dama",
+   "number": 2638,
+   "itemNo": "93405",
+   "name": "Goku Genki-Dama",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": null,
+   "images": [
+    "https://funko.com/dw/image/v2/BGTS_PRD/on/demandware.static/-/Sites-funko-master-catalog/default/dw4f9940c4/images/funko/upload/1/93405_Anime_DBZ_GokuSpiritBomb_POPDisplayCase_Glam-WEB.png?sw=346&sh=346",
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/a.jpg?v=1794016338",
+    "https://cdn.shopify.com/s/files/1/0035/0253/8870/files/TT---WebProduct-2048x2048-6386.jpg?v=1793760997"
+   ],
+   "url": "https://funko.com/pop-art-covers-goku-genki-dama/93405.html",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pop-2639-standard",
+   "number": 2639,
+   "itemNo": "94820",
+   "name": "Kid Gohan (Masenko)",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "Special Edition",
+   "year": 2026,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/kid-gohan-masenko-still.jpg?v=1794026209",
+    "https://cdn.shopify.com/s/files/1/0035/0253/8870/files/TT---WebProduct-2048x2048-6360.jpg?v=1793167170"
+   ],
+   "url": "https://www.popcollectibles.ca/products/kid-gohan-masenko-special-edition-exclusive",
+   "added": null,
+   "preorder": true
+  },
+  {
+   "id": "pop-2646-chase",
+   "number": 2646,
+   "itemNo": null,
+   "name": "Super Vegeta",
+   "series": "Z",
+   "line": "Pop",
+   "finish": "Chase",
+   "exclusive": null,
+   "year": null,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0035/0253/8870/files/TT---SM-Products---1080x1080---708.jpg?v=1796781902"
+   ],
+   "url": "https://www.thetoytemple.com/products/funko-pop-super-vegeta-dragon-ball-z-2646-common-and-chase-bundle-pre-order",
+   "added": null,
+   "preorder": true
+  },
+  {
+   "id": "pop-2646-standard",
+   "number": 2646,
+   "itemNo": null,
+   "name": "Super Vegeta",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": null,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0035/0253/8870/files/TT---WebProduct-2048x2048-6592.jpg?v=1796781892"
+   ],
+   "url": "https://www.thetoytemple.com/products/funko-pop-super-vegeta-dragon-ball-z-2646-non-chase-pre-order",
+   "added": null,
+   "preorder": true
+  },
+  {
+   "id": "pop-2659-chase",
+   "number": 2659,
+   "itemNo": "96836",
+   "name": "Super Saiyan 3 Goku",
+   "series": "Z",
+   "line": "Pop",
+   "finish": "Chase",
+   "exclusive": "Special Edition",
+   "year": null,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/ss3-goku-chase-still.jpg?v=1794016746"
+   ],
+   "url": "https://www.popcollectibles.ca/products/super-saiyan-3-goku-special-edition-exclusive-chase-bundle",
+   "added": null,
+   "preorder": true
+  },
+  {
+   "id": "pop-2659-standard",
+   "number": 2659,
+   "itemNo": "96836",
+   "name": "Super Saiyan 3 Goku",
+   "series": "Z",
+   "line": "Pop",
+   "finish": null,
+   "exclusive": "Special Edition",
+   "year": null,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/ss3-goku-box.jpg?v=1794016745"
+   ],
+   "url": "https://www.popcollectibles.ca/products/super-saiyan-3-goku-special-edition-exclusive-common",
+   "added": null,
+   "preorder": true
+  },
+  {
+   "id": "bitty-pop-gohan-piccolo-2-pack",
+   "number": null,
+   "itemNo": "88926",
+   "name": "Gohan & Piccolo 2-Pack",
+   "series": null,
+   "line": "Bitty Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": null,
+   "images": [
+    "https://funko.com/dw/image/v2/BGTS_PRD/on/demandware.static/-/Sites-funko-master-catalog/default/dw164dcd16/images/funko/upload/1/88926_DBZ_GohanPiccolo_2PK_GLAM-1-WEB.png?sw=346&sh=346"
+   ],
+   "url": "https://funko.com/bitty-pop-gohan-piccolo-2-pack/88926.html",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "bitty-pop-goku-with-keychain",
+   "number": null,
+   "itemNo": "97598",
+   "name": "Goku with keychain",
+   "series": null,
+   "line": "Bitty Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": null,
+   "images": [
+    "https://funko.com/dw/image/v2/BGTS_PRD/on/demandware.static/-/Sites-funko-master-catalog/default/dw0d47ce84/images/funko/upload/1/97598_BittyPOPandKeychain_DBZ_PKG_Glam-WEB.png?sw=346&sh=346"
+   ],
+   "url": "https://funko.com/bitty-pop-accessories-goku-keychain/97598.html",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "bitty-pop-ss-goku-frieza-2-pack",
+   "number": null,
+   "itemNo": "88927",
+   "name": "SS Goku & Frieza 2-Pack",
+   "series": null,
+   "line": "Bitty Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": null,
+   "images": [
+    "https://funko.com/dw/image/v2/BGTS_PRD/on/demandware.static/-/Sites-funko-master-catalog/default/dw08e14b11/images/funko/upload/1/88927_DBZ_GokuFrieza_2PK_GLAM-1-WEB.png?sw=346&sh=346"
+   ],
+   "url": "https://funko.com/bitty-pop-ss-goku-frieza-2-pack/88927.html",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "bitty-pop-super-saiyan-goku-with-keychain",
+   "number": null,
+   "itemNo": "97599",
+   "name": "Super Saiyan Goku with keychain",
+   "series": null,
+   "line": "Bitty Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": null,
+   "images": [
+    "https://funko.com/dw/image/v2/BGTS_PRD/on/demandware.static/-/Sites-funko-master-catalog/default/dw0c6b5278/images/funko/upload/1/97599_BittyPOPandKeychain_DBZ_PKG_Glam-WEB.png?sw=346&sh=346"
+   ],
+   "url": "https://funko.com/bitty-pop-accessories-super-saiyan-goku-keychain/97599.html",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "keychain-gt-bulla",
+   "number": null,
+   "itemNo": null,
+   "name": "Bulla",
+   "series": "GT",
+   "line": "Keychain",
+   "finish": null,
+   "exclusive": null,
+   "year": null,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1113/5514/files/bulla.jpg?v=1726017495"
+   ],
+   "url": "https://www.fugitivetoys.com/products/dragon-ball-gt-pocket-pop-keychain-bulla",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "keychain-gt-goku",
+   "number": null,
+   "itemNo": null,
+   "name": "Goku",
+   "series": "GT",
+   "line": "Keychain",
+   "finish": null,
+   "exclusive": null,
+   "year": null,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1113/5514/files/goku.jpg?v=1726017388"
+   ],
+   "url": "https://www.fugitivetoys.com/products/dragon-ball-gt-pocket-pop-keychain-goku",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "keychain-gt-pan",
+   "number": null,
+   "itemNo": null,
+   "name": "Pan",
+   "series": "GT",
+   "line": "Keychain",
+   "finish": null,
+   "exclusive": null,
+   "year": null,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1113/5514/files/pan.jpg?v=1726017225"
+   ],
+   "url": "https://www.fugitivetoys.com/products/dragon-ball-gt-pocket-pop-keychain-pan",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "keychain-gt-super-saiyan-4-ssj4-goku",
+   "number": null,
+   "itemNo": null,
+   "name": "Super Saiyan 4 (SSJ4) Goku",
+   "series": "GT",
+   "line": "Keychain",
+   "finish": null,
+   "exclusive": null,
+   "year": null,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/gokuss4keychain.jpg?v=1750913031"
+   ],
+   "url": "https://www.popcollectibles.ca/products/super-saiyan-4-ssj4-goku-pocket-keychain",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "keychain-gt-trunks",
+   "number": null,
+   "itemNo": null,
+   "name": "Trunks",
+   "series": "GT",
+   "line": "Keychain",
+   "finish": null,
+   "exclusive": null,
+   "year": null,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1113/5514/files/trunks.jpg?v=1726017299"
+   ],
+   "url": "https://www.fugitivetoys.com/products/dragon-ball-gt-pocket-pop-keychain-trunks",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "keychain-lunch",
+   "number": null,
+   "itemNo": "84920",
+   "name": "Lunch",
+   "series": null,
+   "line": "Keychain",
+   "finish": null,
+   "exclusive": null,
+   "year": null,
+   "images": [
+    "https://funko.com/dw/image/v2/BGTS_PRD/on/demandware.static/-/Sites-funko-master-catalog/default/dwf22b6eeb/images/funko/upload/84920_DB_Lunch_POCKET_POP_KEYCHAIN_GLAM-WEB.png?sw=346&sh=346"
+   ],
+   "url": "https://funko.com/pop-keychain-lunch/84920.html",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "keychain-super-orange-piccolo",
+   "number": null,
+   "itemNo": null,
+   "name": "Orange Piccolo",
+   "series": "Super",
+   "line": "Keychain",
+   "finish": null,
+   "exclusive": null,
+   "year": null,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/orange-piccolo-pocket-keychain-still-874113.jpg?v=1735448934"
+   ],
+   "url": "https://www.popcollectibles.ca/products/orange-piccolo-pocket-keychain",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "keychain-super-son-gohan-beast",
+   "number": null,
+   "itemNo": null,
+   "name": "Son Gohan (Beast)",
+   "series": "Super",
+   "line": "Keychain",
+   "finish": null,
+   "exclusive": null,
+   "year": null,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/son-gohan-beast-pocket-keychain-still-218130.jpg?v=1735449061"
+   ],
+   "url": "https://www.popcollectibles.ca/products/son-gohan-beast-pocket-keychain",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "keychain-super-super-saiyan-rose-goku-black-glow",
+   "number": null,
+   "itemNo": null,
+   "name": "Super Saiyan Rose Goku Black",
+   "series": "Super",
+   "line": "Keychain",
+   "finish": "Glow",
+   "exclusive": "BoxLunch",
+   "year": null,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/super-saiyan-rose-goku-black-boxlunch-keychain-still-980652.jpg?v=1735449168"
+   ],
+   "url": "https://www.popcollectibles.ca/products/super-saiyan-rose-goku-black-keychain",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "keychain-z-4th-form-frieza",
+   "number": null,
+   "itemNo": null,
+   "name": "4th Form Frieza",
+   "series": "Z",
+   "line": "Keychain",
+   "finish": null,
+   "exclusive": null,
+   "year": null,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1113/5514/products/4thformfrieza.jpg?v=1614666281"
+   ],
+   "url": "https://www.fugitivetoys.com/products/dragon-ball-z-pocket-pop-keychain-4th-form-frieza",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "keychain-z-4th-form-frieza-glow",
+   "number": null,
+   "itemNo": null,
+   "name": "4th Form Frieza",
+   "series": "Z",
+   "line": "Keychain",
+   "finish": "Glow",
+   "exclusive": null,
+   "year": null,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1113/5514/products/Untitled-1.jpg?v=1614666281"
+   ],
+   "url": "https://www.fugitivetoys.com/products/dragon-ball-z-pocket-pop-keychain-4th-form-frieza-glow",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "keychain-z-gohan-with-sword",
+   "number": null,
+   "itemNo": null,
+   "name": "Gohan with Sword",
+   "series": "Z",
+   "line": "Keychain",
+   "finish": null,
+   "exclusive": null,
+   "year": null,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1113/5514/products/891b91bdb00540a189b91a2f4f70ed9alg.jpg?v=1638744315"
+   ],
+   "url": "https://www.fugitivetoys.com/products/dragon-ball-z-pocket-pop-keychain-gohan-with-sword",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "keychain-z-goku-with-kamehameha",
+   "number": null,
+   "itemNo": null,
+   "name": "Goku with Kamehameha",
+   "series": "Z",
+   "line": "Keychain",
+   "finish": null,
+   "exclusive": null,
+   "year": null,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1113/5514/products/42713571dc3b4478a94ad7ebd5b678f2lg.jpg?v=1638744251"
+   ],
+   "url": "https://www.fugitivetoys.com/products/dragon-ball-z-pocket-pop-keychain-goku-with-kamehameha",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "keychain-z-master-roshi-peace-sign",
+   "number": null,
+   "itemNo": null,
+   "name": "Master Roshi (Peace Sign)",
+   "series": "Z",
+   "line": "Keychain",
+   "finish": null,
+   "exclusive": null,
+   "year": null,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1113/5514/products/93a77a15465f47529857aafc71ce8038lg.jpg?v=1638744183"
+   ],
+   "url": "https://www.fugitivetoys.com/products/dragon-ball-z-pocket-pop-keychain-master-roshi-peace-sign",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "keychain-z-perfect-cell",
+   "number": null,
+   "itemNo": null,
+   "name": "Perfect Cell",
+   "series": "Z",
+   "line": "Keychain",
+   "finish": null,
+   "exclusive": null,
+   "year": null,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1113/5514/products/perfect_cell_sq.jpg?v=1614666280"
+   ],
+   "url": "https://www.fugitivetoys.com/products/dragon-ball-z-pocket-pop-keychain-perfect-cell",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "keychain-z-perfect-cell-metallic",
+   "number": null,
+   "itemNo": null,
+   "name": "Perfect Cell",
+   "series": "Z",
+   "line": "Keychain",
+   "finish": "Metallic",
+   "exclusive": null,
+   "year": null,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1113/5514/products/perfect-cell.jpg?v=1614666280"
+   ],
+   "url": "https://www.fugitivetoys.com/products/dragon-ball-z-pocket-pop-keychain-perfect-cell-metallic",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "keychain-z-vegeta-action-pose",
+   "number": null,
+   "itemNo": null,
+   "name": "Vegeta (Action Pose)",
+   "series": "Z",
+   "line": "Keychain",
+   "finish": null,
+   "exclusive": null,
+   "year": null,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1113/5514/products/37beffd0090440d2973296546e74201elg.jpg?v=1638743962"
+   ],
+   "url": "https://www.fugitivetoys.com/products/dragon-ball-z-pocket-pop-keychain-vegeta-action-pose",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "multi-pack-super-goku-and-vegeta-baseball",
+   "number": null,
+   "itemNo": null,
+   "name": "Goku and Vegeta (Baseball)",
+   "series": "Super",
+   "line": "Multi-pack",
+   "finish": null,
+   "exclusive": "BoxLunch",
+   "year": 2019,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "multi-pack-super-goku-vs-jiren",
+   "number": null,
+   "itemNo": null,
+   "name": "Goku vs. Jiren",
+   "series": "Super",
+   "line": "Multi-pack",
+   "finish": null,
+   "exclusive": "Funko Shop",
+   "year": null,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/goku-jiren-two-pack-fs-still-547385.jpg?v=1735448400"
+   ],
+   "url": "https://www.popcollectibles.ca/products/goku-vs-jiren",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "multi-pack-super-ss-kale-and-ss-caulifla",
+   "number": null,
+   "itemNo": null,
+   "name": "SS Kale and SS Caulifla",
+   "series": "Super",
+   "line": "Multi-pack",
+   "finish": null,
+   "exclusive": "Funimation",
+   "year": 2020,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "multi-pack-z-android-16-android-17-android-18-dr-gero",
+   "number": null,
+   "itemNo": null,
+   "name": "Android 16 / Android 17 / Android 18 / Dr. Gero",
+   "series": "Z",
+   "line": "Multi-pack",
+   "finish": null,
+   "exclusive": "Special Edition",
+   "year": 2022,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "multi-pack-z-bulma-and-goku-with-flying-nimbus",
+   "number": null,
+   "itemNo": null,
+   "name": "Bulma and Goku with Flying Nimbus",
+   "series": "Z",
+   "line": "Multi-pack",
+   "finish": null,
+   "exclusive": "BAM!",
+   "year": 2016,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "multi-pack-z-gohan-and-piccolo",
+   "number": null,
+   "itemNo": null,
+   "name": "Gohan and Piccolo",
+   "series": "Z",
+   "line": "Multi-pack",
+   "finish": null,
+   "exclusive": "Funimation",
+   "year": 2017,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "multi-pack-z-goten-and-trunks",
+   "number": null,
+   "itemNo": null,
+   "name": "Goten and Trunks",
+   "series": "Z",
+   "line": "Multi-pack",
+   "finish": null,
+   "exclusive": "BoxLunch",
+   "year": 2018,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1113/5514/files/trunks_257c58c1-81e4-401b-9c13-cb81db270ee8.jpg?v=1726875328"
+   ],
+   "url": "https://www.fugitivetoys.com/products/dragon-ball-z-pop-vinyl-figure-goten-trunks-funimation-exclsuive-2-pack",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "multi-pack-z-skinny-gotenks-and-fat-gotenks",
+   "number": null,
+   "itemNo": null,
+   "name": "Skinny Gotenks and Fat Gotenks",
+   "series": "Z",
+   "line": "Multi-pack",
+   "finish": null,
+   "exclusive": "BoxLunch",
+   "year": 2019,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "pocket-pop-z-chi-chi",
+   "number": null,
+   "itemNo": null,
+   "name": "Chi-Chi",
+   "series": "Z",
+   "line": "Pocket Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": null,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1661/9981/products/pintchichi.jpg?v=1671646855"
+   ],
+   "url": "https://7bucksapop.com/products/advent-pint-size-heroes-dragon-ball-z-chi-chi",
+   "added": null,
+   "preorder": false
+  },
+  {
+   "id": "pocket-pop-z-vegeta",
+   "number": null,
+   "itemNo": null,
+   "name": "Vegeta",
+   "series": "Z",
+   "line": "Pocket Pop",
+   "finish": null,
+   "exclusive": null,
+   "year": null,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1661/9981/products/pintvegeta.jpg?v=1671640543"
+   ],
+   "url": "https://7bucksapop.com/products/advent-pint-size-heroes-dragon-ball-z-vegeta",
+   "added": null,
+   "preorder": false
+  }
+ ]
+}

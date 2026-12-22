@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Rodrigo's shelf</title>
+  <meta name="description" content="Dragon Ball Funko Pops, anime and manga, all in one place.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#d5ebdf" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f2229" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+2:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <a class="brand" href="#pops">Rodrigo's shelf</a>
+    <nav class="tabs" aria-label="Sections">
+      <a href="#pops" data-tab="pops"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 15h16M8 8h8v7H8z"/></svg>Pops</a>
+      <a href="#anime" data-tab="anime"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v12H3zM8 21h8M10.500 8.500v5l4-2.500z"/></svg>Anime</a>
+      <a href="#manga" data-tab="manga"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v14M12 6c-2-2-5-2-9-2v14c4 0 7 0 9 2 2-2 5-2 9-2V4c-4 0-7 0-9 2z"/></svg>Manga</a>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section id="view-pops" hidden>
+      <h1 class="sr">Dragon Ball Funko Pops</h1>
+      <div class="progress">
+        <ol class="balls" id="balls" aria-hidden="true"></ol>
+        <p class="tally" id="tally" aria-live="polite"></p>
+      </div>
+
+      <form class="filters" id="filters" role="search" onsubmit="return false">
+        <label class="search"><span class="sr">Search Pops</span>
+          <input type="search" id="q" placeholder="Search name, number or shop" autocomplete="off" enterkeyhint="search">
+        </label>
+        <div class="segments" role="radiogroup" aria-label="Show">
+          <label><input type="radio" name="status" value="all" checked><span>All</span></label>
+          <label><input type="radio" name="status" value="have"><span>Have</span></label>
+          <label><input type="radio" name="status" value="want"><span>Want</span></label>
+          <label><input type="radio" name="status" value="none"><span>Unmarked</span></label>
+        </div>
+        <div class="selects">
+          <label><span class="sr">Series</span><select id="series">
+            <option value="">Every series</option><option>Dragon Ball</option><option value="Z">Dragon Ball Z</option><option value="GT">Dragon Ball GT</option><option value="Super">Dragon Ball Super</option><option value="Daima">Dragon Ball Daima</option>
+          </select></label>
+          <label><span class="sr">Type</span><select id="kind">
+            <option value="">Every type</option><option value="regular">Regular Pops</option><option value="chase">Chases</option><option value="finish">Glow, metallic and other versions</option><option value="preorder">Pre-orders</option><option value="packs">Multi-packs</option><option value="small">Keychains and Bitty Pops</option>
+          </select></label>
+          <label><span class="sr">Sort by</span><select id="sort">
+            <option value="new">Newest</option><option value="number">Box number</option><option value="name">Name</option>
+          </select></label>
+        </div>
+      </form>
+
+      <p class="count" id="count" role="status"></p>
+      <ul class="grid" id="grid"></ul>
+      <div class="empty" id="empty" hidden></div>
+      <footer class="foot">
+        <button type="button" class="plain" id="transfer">Copy to another device</button>
+        <p id="checked"></p>
+        <p>Details from the <a href="https://funko.fandom.com/wiki/Pop!_Animation">Funko Wiki</a> (CC BY-SA). Photos from Funko and the shops linked on each Pop.</p>
+      </footer>
+    </section>
+
+    <section id="view-list" hidden>
+      <div class="list-head">
+        <h1 id="list-title"></h1>
+        <p id="list-user"></p>
+      </div>
+      <form class="connect" id="connect" hidden>
+        <label for="user">AniList username</label>
+        <div><input id="user" name="user" autocomplete="off" autocapitalize="none" spellcheck="false" required maxlength="40"><button class="solid">Show my list</button></div>
+        <p id="connect-note">Your AniList profile needs to be public. Nothing on it gets changed.</p>
+      </form>
+      <div class="segments wide" id="list-status" role="radiogroup" aria-label="Show"></div>
+      <ul class="covers" id="covers"></ul>
+      <div class="empty" id="list-empty" hidden></div>
+    </section>
+  </main>
+
+  <dialog id="detail" aria-labelledby="detail-name">
+    <form method="dialog"><button class="close" aria-label="Close">&times;</button></form>
+    <div id="detail-body"></div>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <noscript>This page needs JavaScript to show the collection.</noscript>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
