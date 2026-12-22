@@ -2,6 +2,8 @@
 
 A personal hub: every Dragon Ball Funko Pop with Have and Want buttons, plus an AniList anime and manga list.
 
+Live at https://shelf-eight-lac.vercel.app
+
 Plain HTML, CSS and JavaScript. There is no build step.
 
 ## How the Pop list stays current
