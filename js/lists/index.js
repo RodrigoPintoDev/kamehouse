@@ -4,9 +4,11 @@ import { KEYS, load, save } from '../lib/storage.js';
 import { fetchLists, ProfileNotFound, usernameFrom } from './anilist.js';
 import { cover, MEDIA } from './cover.js';
 
+const OWNER = 'Corsby'; // shown until someone picks another profile on this device
 const FRESH_MS = 5 * 60 * 1000;
 const LOADING = '<p>Loading your list from AniList.</p>';
 const NO_ANSWER = '<p>AniList did not answer. Wait a minute, then try again.</p><button type="button" class="solid" id="retry">Try again</button>';
+const currentUser = () => load(KEYS.user, OWNER);
 let type = 'anime';
 let latest = null;
 const chosen = {}; // the status picked on each tab
@@ -32,7 +34,7 @@ function draw(data) {
 
 function askUser(note) {
   $('connect').hidden = false;
-  $('user').value = load(KEYS.user, '');
+  $('user').value = currentUser();
   if (note) $('connect-note').textContent = note;
   $('list-user').textContent = '';
   clearList();
@@ -46,8 +48,7 @@ function cachedLists(user) {
 export async function showList(next = type) {
   type = next;
   $('list-title').textContent = MEDIA[type].title;
-  const user = load(KEYS.user);
-  if (!user) return askUser();
+  const user = currentUser();
   $('connect').hidden = true;
   const cached = cachedLists(user);
   if (cached) draw(cached); else clearList(LOADING);
@@ -55,7 +56,7 @@ export async function showList(next = type) {
   try {
     const data = { ...(await fetchLists(user)), for: user, at: Date.now() };
     save(KEYS.lists, data);
-    if (load(KEYS.user) === user) draw(data);
+    if (currentUser() === user) draw(data);
   } catch (err) {
     if (err instanceof ProfileNotFound) return askUser(`AniList has no public profile called ${user}. Check the spelling, or make the profile public.`);
     if (!cached) setMessage('list-empty', NO_ANSWER);
