@@ -4,9 +4,10 @@ import { plural, toast } from '../lib/dom.js';
 import { KEYS, load, save } from '../lib/storage.js';
 import { addCollection, customCollections } from '../pops/collections.js';
 import { collectionsChanged } from '../pops/index.js';
+import { addDetails, ownedDetails } from '../pops/owned.js';
 import { addMarks, cleanMarks, idsMarked } from '../pops/marks.js';
 
-export const snapshot = () => ({ have: idsMarked('have'), want: idsMarked('want'), user: load(KEYS.user), suggestions: load(KEYS.suggestions, []), collections: customCollections().map((c) => c.name), games: allGames() });
+export const snapshot = () => ({ have: idsMarked('have'), want: idsMarked('want'), user: load(KEYS.user), suggestions: load(KEYS.suggestions, []), collections: customCollections().map((c) => c.name), games: allGames(), owned: ownedDetails() });
 
 const isSuggestion = (s) => Number.isInteger(s?.id) && typeof s.title === 'string' && /^https:\/\/anilist\.co\//.test(s.url) && /^https:\/\//.test(s.cover);
 
@@ -24,6 +25,7 @@ export function restore(data) {
   if (!confirm(`Add ${have.length} Have and ${want.length} Want marks${games.length ? ` and ${plural(games.length, 'game')}` : ''} to this device?`)) return;
   addMarks({ have, want });
   addGames(games);
+  addDetails(data.owned);
   if (typeof data.user === 'string' && !load(KEYS.user)) save(KEYS.user, data.user.slice(0, 40));
   const mine = load(KEYS.suggestions, []);
   const others = (Array.isArray(data.suggestions) ? data.suggestions : []).filter((s) => isSuggestion(s) && !mine.some((m) => m.id === s.id));

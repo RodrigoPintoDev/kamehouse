@@ -8,6 +8,7 @@ import { initDetail, openDetail } from './detail.js';
 import { applyFilters, clearFilters, drawFilters, initFilters } from './filters.js';
 import { ALL, drawDots, drawFranchises, initFranchises } from './franchises.js';
 import { onMarksChange, toggleMark } from './marks.js';
+import { drawShare, initShare } from './share.js';
 import { replaceBrokenPhotos } from './photo.js';
 import { drawProgress } from './progress.js';
 
@@ -21,6 +22,7 @@ const NO_MATCHES = '<p>No Pops match these filters.</p><button type="button" cla
 function drawGrid() {
   const { shown, status, narrowed } = applyFilters(currentPops());
   $('grid').innerHTML = shown.map(card).join('');
+  drawShare(status === 'want' && shown.length > 0);
   $('count').textContent = plural(shown.length, 'Pop');
   setMessage('empty', shown.length ? '' : narrowed ? NO_MATCHES : `<p>${NOTHING_MARKED[status]}</p>`);
 }
@@ -51,6 +53,7 @@ export async function initPops(onLoaded) {
   initFranchises(showPops);
   initAddCollection(collectionsChanged);
   initDetail();
+  initShare();
   onMarksChange(() => { refreshMarks(); drawProgress(); });
   initFilters(drawGrid);
   replaceBrokenPhotos();

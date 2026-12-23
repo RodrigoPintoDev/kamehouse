@@ -6,6 +6,7 @@ import { customCollections, removeCollection } from '../pops/collections.js';
 import { collectionsChanged } from '../pops/index.js';
 import { loadFile, saveFile } from './backup.js';
 import { initInstall } from './install.js';
+import { isShared, stopSharing } from '../pops/share.js';
 import { drawSync } from './sync.js';
 
 export function showSettings() {
@@ -13,6 +14,7 @@ export function showSettings() {
   $('user').value = load(KEYS.user, OWNER);
   $('collections-block').hidden = !added.length;
   $('added-collections').innerHTML = added.map((c) => `<li><span>${esc(c.name)} <small>${plural(c.items.length, 'Pop')}</small></span><button type="button" class="quiet" data-drop="${esc(c.name)}">Remove</button></li>`).join('');
+  $('stop-sharing').hidden = !isShared();
   drawSync();
 }
 
@@ -20,6 +22,7 @@ export function initSettings() {
   initInstall();
   // The wiki and Wikipedia let anyone use their texts as long as they are named.
   $('sources').textContent = 'Data: Funko Wiki and Wikipedia (CC BY-SA), Funko, shops, Steam, AniList, libretro.';
+  $('stop-sharing').addEventListener('click', async () => { await stopSharing(); showSettings(); });
   $('save-backup').addEventListener('click', saveFile);
   $('load-backup').addEventListener('click', () => $('backup-file').click());
   $('backup-file').addEventListener('change', async (e) => {

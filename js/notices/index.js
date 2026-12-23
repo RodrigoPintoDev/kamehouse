@@ -4,7 +4,7 @@ import { KEYS, load, save } from '../lib/storage.js';
 import { coverAddress } from '../games/card.js';
 import { ask, sendNow } from '../menu/sync.js';
 import { PUSH_PUBLIC_KEY } from './key.js';
-import { firstState, gameNews, nextState, popNews } from './news.js';
+import { firstState, gameNews, nextState, popNews, releaseNews, waitingFor } from './news.js';
 
 const KEEP = 150;
 const today = () => new Date().toISOString().slice(0, 10);
@@ -28,11 +28,12 @@ function add(news, state = stored().state) {
 }
 
 /** Compares Pops and games with the last visit. */
-export function checkNews(pops, games) {
+export function checkNews(pops, games, isWanted) {
   if (!pops.length) return;
   const { state } = stored();
-  if (!state) return add([], firstState(pops, games, today()));
-  add([...popNews(pops, state), ...gameNews(games, state, today())], nextState(pops, games, state, today()));
+  const waiting = waitingFor(pops, isWanted);
+  if (!state) return add([], firstState(pops, games, today(), waiting));
+  add([...releaseNews(pops, isWanted, state, today()), ...popNews(pops, state), ...gameNews(games, state, today())], nextState(pops, games, state, today(), waiting));
 }
 
 /** Episodes of what is being watched that came out since AniList was last read. */

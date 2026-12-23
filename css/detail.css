@@ -19,6 +19,13 @@ dialog textarea.field { height: auto; padding: 10px 14px; margin-top: 10px; resi
 dialog .text p { color: var(--soft); }
 dialog .marks { padding: 0 18px 20px; }
 
+/* Your copy */
+.own { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 0 18px 20px; }
+[data-mark]:not([data-mark=have]) > .own { display: none; }
+.own label { font-size: .875rem; font-weight: 500; }
+.own .field { display: block; margin-top: 4px; font-size: 1rem; }
+.own p { grid-column: 1 / -1; }
+
 /* Keeps titles clear of the close button. */
 dialog h2 { padding-right: 48px; }
 

@@ -25,6 +25,14 @@ export async function copyText(text, done) {
   catch { prompt('Copy this', text); return false; }
 }
 
+/** Opens the phone's share sheet, or copies the link on a computer. */
+export async function sendLink(title, url, copied) {
+  if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+    try { await navigator.share({ title, url }); return; } catch (e) { if (e.name === 'AbortError') return; }
+  }
+  copyText(url, copied);
+}
+
 /** Dialogs close with their button, with Back, or by tapping outside. */
 export const closeOnOutsideTap = (id) => $(id).addEventListener('click', (e) => { if (e.target === $(id)) $(id).close(); });
 

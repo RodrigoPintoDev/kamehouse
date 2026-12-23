@@ -2,6 +2,7 @@
 import { esc } from '../lib/dom.js';
 import { standIn } from '../lib/images.js';
 import { getPop } from './catalog.js';
+import { markOf } from './marks.js';
 
 export const MAX_SWIPES = 5; // photos on a card, the dialog has them all
 const isWiki = (src) => src.includes('static.wikia.nocookie.net');
@@ -14,6 +15,8 @@ function sized(src, width) {
 }
 // The wiki only serves photos to pages that say who is asking. Shops do not need to know.
 const policy = (src) => (isWiki(src) ? 'origin' : 'no-referrer');
+/** The site keeps a copy of the cover of every Pop you have. */
+export const keptPhoto = (p) => `/api/photo?pop=${encodeURIComponent(p.id)}`;
 const placeholder = (p) => `<span class="none"><b>${p.number ?? 'Pop'}</b>No photo yet</span>`;
 
 // Shows only part of a photo: percentages cut off the top, right, bottom and left.
@@ -60,6 +63,9 @@ export function replaceBrokenPhotos() {
       target.removeAttribute('style');
       target.referrerPolicy = policy(p.photos[next]);
       target.src = sized(p.photos[next], target.dataset.width);
+    } else if (markOf(p.id) === 'have' && !target.dataset.kept) {
+      target.dataset.kept = 'yes';
+      target.src = keptPhoto(p);
     } else standIn(target, placeholder(p), { src: sized(p.photos[0], target.dataset.width), policy: policy(p.photos[0]), dataset: { try: 0 } });
   }, true);
 }

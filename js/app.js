@@ -8,11 +8,12 @@ import { KEYS } from './lib/storage.js';
 import { checkLists, initList, showList } from './lists/index.js';
 import { reloadSuggestions } from './lists/suggestions.js';
 import { initSettings, showSettings } from './menu/settings.js';
+import { showStats } from './menu/stats.js';
 import { initSync, receiveSync } from './menu/sync.js';
 import { checkNews, drawUnread, initNotices, showNotices } from './notices/index.js';
 import { allPops } from './pops/catalog.js';
 import { collectionsChanged, initPops, showPops, showWanted } from './pops/index.js';
-import { reloadMarks } from './pops/marks.js';
+import { markOf, reloadMarks } from './pops/marks.js';
 import { initTimer, showTimer } from './timer/index.js';
 
 const VIEWS = {
@@ -23,6 +24,7 @@ const VIEWS = {
   menu: { view: 'view-menu', tab: 'menu', show() {} },
   notices: { view: 'view-notices', tab: 'menu', show: showNotices },
   timer: { view: 'view-timer', tab: 'menu', show: showTimer },
+  stats: { view: 'view-stats', tab: 'menu', show: showStats },
   manga: { view: 'view-list', tab: 'menu', show: () => showList('manga') },
   settings: { view: 'view-settings', tab: 'menu', show: showSettings },
 };
@@ -47,7 +49,7 @@ function route(event) {
 /** What to draw again when another device changed something. */
 const RELOAD = { [KEYS.marks]: reloadMarks, [KEYS.games]: reloadGames, [KEYS.collections]: () => collectionsChanged(), [KEYS.suggestions]: reloadSuggestions, [KEYS.notices]: drawUnread };
 
-const news = () => checkNews(allPops(), allGames());
+const news = () => checkNews(allPops(), allGames(), (id) => markOf(id) === 'want');
 
 initSearchFields();
 initRecommend();
@@ -61,6 +63,6 @@ const ready = initPops(news);
 addEventListener('hashchange', route);
 route();
 await ready;
-if (['pops', 'wants'].includes(current)) VIEWS[current].show();
+if (['pops', 'wants', 'stats'].includes(current)) VIEWS[current].show();
 await Promise.allSettled([refreshGames(), checkLists()]);
 news();

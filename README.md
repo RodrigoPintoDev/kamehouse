@@ -10,7 +10,7 @@ Plain HTML, CSS and JavaScript. There is no build step.
 
 `.github/workflows/update-catalog.yml` runs `npm run update` every morning. It reads the Funko Wiki tables, the pages for each series on funko.com and the public product feeds of five shops, merges them into `data/pops.json` and commits any change. The site reads the list from this repo, so changes show up without a new deploy; the copy deployed with the site is the backup. If a source is down, the entries it supplied stay as they were.
 
-`scripts/photos.mjs` then looks at the pixels of every new photo to tell figures from boxes, picks the cover, crops boxes away and searches one more shop for missing and glow-in-the-dark photos.
+`scripts/photos.mjs` then looks at the pixels of every new photo to tell figures from boxes, picks the cover, crops boxes away and searches three shops for missing and glow-in-the-dark photos.
 
 Entries are never deleted and ids never change, so saved marks keep working.
 
@@ -21,6 +21,8 @@ Everything is kept in the browser and copied to a private Vercel Blob store thro
 The page compares Pops, games and episodes with the last visit and keeps the news under Notifications (`js/notices`). `api/daily.js` runs every morning after the list update and sends new Dragon Ball Pops and game releases to phones that turned notifications on.
 
 Vercel holds the settings: `BLOB_READ_WRITE_TOKEN`, `PUSH_PUBLIC_KEY`, `PUSH_PRIVATE_KEY` and `CRON_SECRET`.
+
+A shared want list (`wants.html`) has its own random code, which only gives the wanted Pops. `api/daily.js` also copies the cover of every owned Pop into the store, for when a shop takes it down.
 
 ## Where things are
 
@@ -34,10 +36,11 @@ Vercel holds the settings: `BLOB_READ_WRITE_TOKEN`, `PUSH_PUBLIC_KEY`, `PUSH_PRI
 | `voice` | The recorded English numbers |
 | `js/notices` | What is new, the history and phone notifications |
 | `js/menu` | Settings, installing, online backup and backup files |
+| `art` | The house and the sea in the header |
 | `css` | One file per part of the page. Shared pieces are in `components.css` |
 | `catalog` | Cleans titles, recognises versions and merges records. Used by the daily update, the site and the API |
 | `sources` | One reader per kind of source. Add a Shopify shop with one line in `index.mjs` |
-| `api` | `anime.js` is the readable list at `/anime-list`, `collection.js` finds a collection by name, `games.js` searches Steam and older console games, `shelf.js` is the online backup, `push.js` and `daily.js` send notifications |
+| `api` | `anime.js` is the readable list at `/anime-list`, `collection.js` finds a collection by name, `games.js` searches Steam and older console games, `shelf.js` is the online backup, `wants.js` is the shared want list, `photo.js` the kept photos, `push.js` and `daily.js` send notifications |
 | `server` | What the API files share |
 | `data` | `pops.json` is updated daily. `consoles.json` is made by `scripts/update-consoles.mjs`, by hand when needed |
 | `sw.js` | Lets the installed app open without a connection |

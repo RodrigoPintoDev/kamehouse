@@ -12,12 +12,15 @@ export function shelfOf(req) {
   return key ? createHash('sha256').update(key).digest('hex') : null;
 }
 
-export async function read(id, file) {
-  const found = await get(pathOf(id, file), { access: 'private', useCache: false });
+export async function readFile(path) {
+  const found = await get(path, { access: 'private', useCache: false });
   return found?.stream ? new Response(found.stream).json() : null;
 }
 
-export const write = (id, file, value) => put(pathOf(id, file), JSON.stringify(value), { access: 'private', allowOverwrite: true, contentType: 'application/json' });
+export const writeFile = (path, value) => put(path, JSON.stringify(value), { access: 'private', allowOverwrite: true, contentType: 'application/json' });
+
+export const read = (id, file) => readFile(pathOf(id, file));
+export const write = (id, file, value) => writeFile(pathOf(id, file), value);
 
 /** Ids of the shelves that have this file. */
 export async function shelvesWith(file) {

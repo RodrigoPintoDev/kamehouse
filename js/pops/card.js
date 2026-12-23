@@ -14,10 +14,11 @@ export const paragraph = (text) => when(text, (t) => `<p>${t}</p>`);
 export const markButtons = (p) => `<div class="marks">${Object.entries(MARKS).map(([mark, word]) =>
   `<button type="button" data-set="${mark}" aria-pressed="${markOf(p.id) === mark}" aria-label="${word} ${esc(labelOf(p))}">${word}</button>`).join('')}</div>`;
 
-export const card = (p) => `<li class="pop" data-id="${esc(p.id)}" data-mark="${markOf(p.id)}">
-  <button type="button" class="photo" aria-label="Details for ${esc(labelOf(p))}">${strip(p, WIDTH)}${when(p.number, (n) => `<span class="no">${n}</span>`)}${when(flagOf(p), (f) => `<span class="flag">${f}</span>`)}${dots(slidesOf(p).length)}</button>
+/** Without `marks` it is only a picture with text, for a list that belongs to someone else. */
+export const card = (p, { marks = true } = {}) => `<li class="pop" data-id="${esc(p.id)}" data-mark="${marks ? markOf(p.id) : ''}">
+  ${marks ? `<button type="button" class="photo" aria-label="Details for ${esc(labelOf(p))}">` : '<div class="photo">'}${strip(p, WIDTH)}${when(p.number, (n) => `<span class="no">${n}</span>`)}${when(flagOf(p), (f) => `<span class="flag">${f}</span>`)}${dots(slidesOf(p).length)}</${marks ? 'button' : 'div'}>
   <div class="info"><h2>${esc(p.name)}</h2>${when(versionOf(p), (v) => `<p class="version">${v}</p>`)}<p>${esc(seriesAndYear(p))}</p>${paragraph(exclusiveText(p))}</div>
-  ${markButtons(p)}</li>`;
+  ${marks ? markButtons(p) : ''}</li>`;
 
 /** Lets the photos on the cards be swiped. */
 export function initSwipes(grid, getPop) {

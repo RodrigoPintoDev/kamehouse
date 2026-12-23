@@ -1,10 +1,10 @@
 // Backs everything up online by itself, and keeps devices with the same key alike.
 // Each part (marks, games, ...) carries the time it last changed, and the latest one wins.
-import { $, copyText, toast } from '../lib/dom.js';
+import { $, sendLink, toast } from '../lib/dom.js';
 import { KEYS, load, onSave, save } from '../lib/storage.js';
 
 const LINK = '#sync=';
-const PARTS = ['marks', 'collections', 'user', 'suggestions', 'games', 'timer', 'notices'];
+const PARTS = ['marks', 'collections', 'user', 'suggestions', 'games', 'timer', 'notices', 'owned', 'shared'];
 const partOf = (key) => PARTS.find((p) => KEYS[p] === key);
 const WAIT_MS = 30_000; // several changes in a row are sent together
 const BACK_AFTER_MS = 5 * 60_000;
@@ -67,11 +67,7 @@ export function drawSync() {
 
 async function shareLink() {
   try { await sendNow(); } catch { return toast('No connection. Try again in a moment.'); }
-  const url = `${location.origin}/${LINK}${sync.key}`;
-  if (navigator.share && matchMedia('(pointer: coarse)').matches) {
-    try { await navigator.share({ title: 'Kame House', url }); return; } catch (e) { if (e.name === 'AbortError') return; }
-  }
-  copyText(url, 'Link copied. Open it on your other device, and keep it private.');
+  sendLink('Kame House', `${location.origin}/${LINK}${sync.key}`, 'Link copied. Open it on your other device, and keep it private.');
 }
 
 const HOME = 'https://mykamehouse.vercel.app';

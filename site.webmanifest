@@ -7,8 +7,8 @@
   "scope": "/",
   "display": "standalone",
   "launch_handler": { "client_mode": "navigate-existing" },
-  "background_color": "#0f2229",
-  "theme_color": "#0f2229",
+  "background_color": "#0a2036",
+  "theme_color": "#0a2036",
   "icons": [
     { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" },
     { "src": "icons/192.png", "sizes": "192x192", "type": "image/png" },
@@ -19,6 +19,7 @@
     { "name": "Pops", "url": "/#pops", "icons": [{ "src": "icons/192.png", "sizes": "192x192" }] },
     { "name": "Anime", "url": "/#anime", "icons": [{ "src": "icons/192.png", "sizes": "192x192" }] },
     { "name": "Games", "url": "/#games", "icons": [{ "src": "icons/192.png", "sizes": "192x192" }] },
+    { "name": "Want list", "url": "/#wants", "icons": [{ "src": "icons/192.png", "sizes": "192x192" }] },
     { "name": "Voice timer", "url": "/#timer", "icons": [{ "src": "icons/192.png", "sizes": "192x192" }] }
   ],
   "screenshots": [

@@ -1,10 +1,17 @@
 // Works out what is new since last time. Used on the page for the history, and on the server for phone notifications.
-// `state` remembers the last look: { ran, since, seen, dates }.
+// `state` remembers the last look: { ran, since, seen, dates, waiting }.
 const isDay = (date) => date?.length === 10;
 const longDate = (day) => new Date(`${day}T12:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 const plain = (p) => [p.name, p.finish, p.chaseFinish?.toLowerCase()].filter(Boolean).join(', ');
 
-export const firstState = (pops, games, today) => ({ ran: today, since: today, seen: pops.filter((p) => p.added === today).map((p) => p.id), dates: datesOf(games) });
+/** Wanted Pops that can only be pre-ordered so far. */
+export const waitingFor = (pops, isWanted) => pops.filter((p) => p.preorder && isWanted(p.id)).map((p) => p.id);
+
+/** Wanted Pops that could only be pre-ordered last time, and are out now. */
+export const releaseNews = (pops, isWanted, { waiting = [] }, today) => pops.filter((p) => p.preorder === false && waiting.includes(p.id) && isWanted(p.id))
+  .map((p) => ({ id: `released:${p.id}`, at: today, title: `${p.name} is out`, text: `${p.franchise} Pop${p.number ? ` #${p.number}` : ''}, on your want list`, image: p.images[0] ?? null, link: '#wants', pop: p.id }));
+
+export const firstState = (pops, games, today, waiting = []) => ({ waiting, ran: today, since: today, seen: pops.filter((p) => p.added === today).map((p) => p.id), dates: datesOf(games) });
 const datesOf = (games) => Object.fromEntries(games.filter((g) => g.checked).map((g) => [g.id, g.released ?? '']));
 
 export function popNews(pops, { since, seen }) {
@@ -23,9 +30,9 @@ export function gameNews(games, { ran, dates }, today) {
   });
 }
 
-export function nextState(pops, games, state, today) {
+export function nextState(pops, games, state, today, waiting = []) {
   const since = pops.reduce((last, p) => (p.added > last ? p.added : last), state.since);
-  return { ran: today, since, seen: pops.filter((p) => p.added === since).map((p) => p.id), dates: datesOf(games) };
+  return { waiting, ran: today, since, seen: pops.filter((p) => p.added === since).map((p) => p.id), dates: datesOf(games) };
 }
 
 /** Phones get one notification for many Pops, not one each. */

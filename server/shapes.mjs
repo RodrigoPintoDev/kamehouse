@@ -6,17 +6,21 @@ const SIZE = 160;
 const AT_ONCE = 4; // the wiki turns away anyone who asks for hundreds at once
 const SITE = 'https://mykamehouse.vercel.app/'; // the wiki only serves photos to pages that say who is asking
 
-function small(src) {
-  if (src.includes('nocookie.net')) return src.replace('/revision/latest', `/revision/latest/scale-to-width-down/${SIZE}`);
+function sized(src, width) {
+  if (src.includes('nocookie.net')) return src.replace('/revision/latest', `/revision/latest/scale-to-width-down/${width}`);
   const url = new URL(src);
-  if (url.host === 'cdn.shopify.com') url.searchParams.set('width', SIZE);
+  if (url.host === 'cdn.shopify.com') url.searchParams.set('width', width);
   return url.href;
 }
 
-async function shapeAt(src) {
-  const res = await fetch(small(src), { headers: src.includes('nocookie.net') ? { referer: SITE } : {}, signal: AbortSignal.timeout(10_000) });
+export async function download(src, width) {
+  const res = await fetch(sized(src, width), { headers: src.includes('nocookie.net') ? { referer: SITE } : {}, signal: AbortSignal.timeout(10_000) });
   if (!res.ok) throw new Error(res.status);
-  const { data, info } = await sharp(Buffer.from(await res.arrayBuffer())).resize(SIZE, SIZE, { fit: 'inside', withoutEnlargement: true })
+  return Buffer.from(await res.arrayBuffer());
+}
+
+async function shapeAt(src) {
+  const { data, info } = await sharp(await download(src, SIZE)).resize(SIZE, SIZE, { fit: 'inside', withoutEnlargement: true })
     .flatten({ background: '#fff' }).toColourspace('srgb').removeAlpha().raw().toBuffer({ resolveWithObject: true });
   return shapeOf(data, info.width, info.height);
 }

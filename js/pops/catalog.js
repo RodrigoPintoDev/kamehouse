@@ -72,10 +72,10 @@ export function prepareCatalog() {
   byId = new Map(pops.map((p) => [p.id, p]));
 }
 
-/** Returns the date the list was last checked. */
-export async function loadCatalog() {
+/** `more` are Pops from someone else's added collections. Returns the date the list was last checked. */
+export async function loadCatalog(more = []) {
   const { items, checked } = await fetchList(LISTS);
-  listed = items;
+  listed = [...items, ...more];
   prepareCatalog();
   return checked;
 }

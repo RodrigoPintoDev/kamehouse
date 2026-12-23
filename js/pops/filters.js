@@ -9,7 +9,7 @@ const isLine = (line) => (p) => p.line === line;
 const isSize = (size) => (p) => p.size === size || sizeOf(p.name) === size;
 
 // Every group is [value, label, test] rows. Ticking more in one group shows more, and the groups narrow each other.
-const FINISHES = [
+export const FINISHES = [
   ['chase', 'Chase', looks(/chase/i)],
   ['glow', 'Glow', looks(/glow/i)],
   ['flocked', 'Flocked', looks(/flocked/i)],

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { firstState, gameNews, grouped, nextState, popNews } from '../js/notices/news.js';
+import { firstState, gameNews, grouped, nextState, popNews, releaseNews, waitingFor } from '../js/notices/news.js';
 
 const pop = (id, added) => ({ id, added, name: id, franchise: 'Dragon Ball', images: [] });
 const game = (id, released) => ({ id, title: id, released, checked: 'x' });
@@ -26,4 +26,14 @@ test('a game is news when it comes out and when its date changes', () => {
 test('many Pops make one phone notification', () => {
   const news = popNews(['a', 'b', 'c', 'd'].map((id) => pop(id, '2026-12-23')), { since: '2026-12-22', seen: [] });
   assert.deepEqual(grouped(news).map((n) => n.title), ['4 new Dragon Ball Pops']);
+});
+
+test('a wanted Pop is news when its pre-order ends', () => {
+  const isWanted = (id) => id !== 'other';
+  const before = ['a', 'b', 'other'].map((id) => ({ ...pop(id, null), preorder: true }));
+  const state = nextState(before, [], firstState(before, [], '2026-12-22'), '2026-12-22', waitingFor(before, isWanted));
+  const now = [{ ...before[0], preorder: false }, before[1], { ...before[2], preorder: false }];
+  assert.deepEqual(releaseNews(now, isWanted, state, '2026-12-23').map((n) => n.pop), ['a']);
+  assert.deepEqual(releaseNews(now, isWanted, nextState(now, [], state, '2026-12-23', waitingFor(now, isWanted)), '2026-12-24'), []);
+  assert.deepEqual(releaseNews(now, isWanted, { ran: 'x' }, '2026-12-23'), []); // a state from before this existed
 });

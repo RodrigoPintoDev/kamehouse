@@ -3,7 +3,8 @@ import { $, closeOnOutsideTap, esc, externalLink, joined } from '../lib/dom.js';
 import { markButtons, paragraph } from './card.js';
 import { exclusiveText, getPop, seriesAndYear, versionOf } from './catalog.js';
 import { markOf } from './marks.js';
-import { gallery, placeholder } from './photo.js';
+import { initOwnForm, ownForm } from './own-form.js';
+import { gallery, keptPhoto, placeholder } from './photo.js';
 
 const WIKI = 'https://funko.fandom.com/wiki/Pop!_Animation';
 const sourceLink = ({ url }) => externalLink(url ?? WIKI, esc(new URL(url ?? WIKI).host.replace(/^www\./, '')));
@@ -31,7 +32,7 @@ export function openDetail(p) {
     ${paragraph(exclusiveText(p))}
     ${paragraph(p.borrowedPhoto && 'Photo of another version')}
     <p>${sourceLink(p)}</p></div>
-    ${markButtons(p)}`;
+    ${markButtons(p)}${ownForm(p)}`;
   $('detail').showModal();
   drawPosition();
   slides()?.addEventListener('scroll', drawPosition, { passive: true });
@@ -39,6 +40,7 @@ export function openDetail(p) {
 
 export function initDetail() {
   closeOnOutsideTap('detail');
+  initOwnForm($('detail'));
   $('detail').addEventListener('click', ({ target }) => {
     const by = target.closest('[data-move]')?.dataset.move;
     if (by) move(Number(by));
@@ -55,8 +57,15 @@ export function initDetail() {
     }
     const all = slides();
     if (!all?.contains(target)) return;
+    const pop = getPop($('detail-body').dataset.id);
+    if (all.children.length === 1 && markOf(pop.id) === 'have' && !target.dataset.kept) {
+      target.dataset.kept = 'yes';
+      target.removeAttribute('style');
+      target.src = keptPhoto(pop);
+      return;
+    }
     target.remove();
-    if (!all.children.length) all.outerHTML = placeholder(getPop($('detail-body').dataset.id));
+    if (!all.children.length) all.outerHTML = placeholder(pop);
     drawPosition();
   }, true);
 }
