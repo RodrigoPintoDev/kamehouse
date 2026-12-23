@@ -1,4 +1,5 @@
 import { findMatch, idFor, IGNORE } from './match.mjs';
+import { applyPrices } from './prices.mjs';
 import { ANY_EXCLUSIVE } from './traits.mjs';
 
 const MAX_PHOTOS = 10;
@@ -54,13 +55,14 @@ function applyPreorders(items, listings) {
  * ids never change, because saved Have/Want marks point at them.
  * `prefix` keeps the ids of a separate catalogue apart from this one.
  */
-export function merge(saved, incoming, today, prefix = '') {
+export function merge(saved, incoming, today, prefix = '', rates = {}) {
   const items = saved.map((i) => ({ ...i, images: [...i.images] }));
   const known = new Set(saved.map((i) => i.franchise)); // nothing is "new" the first time a franchise is read
   // A figure from an earlier year is new to this list, not a new release.
   const addedOn = (p) => (known.has(p.franchise) && !(p.year && p.year < Number(today.slice(0, 4))) ? today : null);
   const taken = new Set(items.map((i) => i.id));
   const listings = [];
+  const offers = [];
   const ignored = [];
 
   for (let p of incoming) {
@@ -78,9 +80,11 @@ export function merge(saved, incoming, today, prefix = '') {
       if (sibling) p = { ...p, name: sibling.name };
       items.push(entry = createEntry(p, uniqueId(p, taken, prefix), addedOn(p)));
     }
+    if (p.price) offers.push([entry, p.price]);
     if (p.preorder != null) listings.push([entry, p.preorder]);
   }
   applyPreorders(items, listings);
+  applyPrices(items, offers, rates);
   orderPhotos(items);
   items.sort((a, b) => (a.number ?? 1e6) - (b.number ?? 1e6) || a.id.localeCompare(b.id));
   return { items, ignored };

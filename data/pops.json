@@ -22,7 +22,8 @@
    "chaseFinish": null,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 23
   },
   {
    "id": "pop-10-metallic",
@@ -58,7 +59,8 @@
     2.6,
     52
    ],
-   "glow": null
+   "glow": null,
+   "price": 42
   },
   {
    "id": "pop-10-planet-arlia",
@@ -456,7 +458,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 14
   },
   {
    "id": "pop-72-standard",
@@ -483,7 +486,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 16
   },
   {
    "id": "pop-73-flocked",
@@ -561,7 +565,8 @@
    "preorder": false,
    "size": "Super sized",
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 59
   },
   {
    "id": "pop-97-glow",
@@ -610,7 +615,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 16
   },
   {
    "id": "pop-99-flocked",
@@ -639,7 +645,8 @@
     15.6,
     50.1
    ],
-   "glow": null
+   "glow": null,
+   "price": 26
   },
   {
    "id": "pop-99-standard",
@@ -692,7 +699,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 20
   },
   {
    "id": "pop-101-standard",
@@ -1213,7 +1221,8 @@
     9,
     52.6
    ],
-   "glow": null
+   "glow": null,
+   "price": 61
   },
   {
    "id": "ride-129-standard",
@@ -1238,7 +1247,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 29
   },
   {
    "id": "ride-132-standard",
@@ -1263,7 +1273,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 29
   },
   {
    "id": "ride-141-standard",
@@ -1314,7 +1325,8 @@
    "preorder": false,
    "size": "Deluxe",
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 23
   },
   {
    "id": "ride-144-standard",
@@ -1339,7 +1351,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 47
   },
   {
    "id": "ride-148-standard",
@@ -1363,7 +1376,8 @@
    "preorder": false,
    "size": "Deluxe",
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 39
   },
   {
    "id": "ride-153-standard",
@@ -1389,7 +1403,8 @@
    "preorder": false,
    "size": "Deluxe",
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 20
   },
   {
    "id": "pop-154-blue-chrome",
@@ -1472,7 +1487,8 @@
     0,
     50.1
    ],
-   "glow": null
+   "glow": null,
+   "price": 14
   },
   {
    "id": "pop-154-standard",
@@ -1574,7 +1590,8 @@
     12,
     49.5
    ],
-   "glow": null
+   "glow": null,
+   "price": 47
   },
   {
    "id": "ride-156-standard",
@@ -1600,7 +1617,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 25
   },
   {
    "id": "pop-157-standard",
@@ -1699,7 +1717,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 11
   },
   {
    "id": "pop-182-standard",
@@ -1830,7 +1849,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 57
   },
   {
    "id": "pop-260-standard",
@@ -2034,7 +2054,8 @@
     4.5,
     45.8
    ],
-   "glow": null
+   "glow": null,
+   "price": 14
   },
   {
    "id": "pop-316-standard",
@@ -2131,7 +2152,8 @@
     5.1,
     50.8
    ],
-   "glow": null
+   "glow": null,
+   "price": 140
   },
   {
    "id": "pop-317-standard",
@@ -2245,7 +2267,8 @@
      5.1,
      67.1
     ]
-   }
+   },
+   "price": 24
   },
   {
    "id": "pop-327-standard",
@@ -2275,7 +2298,8 @@
     5.9,
     53.9
    ],
-   "glow": null
+   "glow": null,
+   "price": 17
   },
   {
    "id": "pop-328-standard",
@@ -2300,7 +2324,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 21
   },
   {
    "id": "pop-329-standard",
@@ -2325,7 +2350,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 16
   },
   {
    "id": "pop-330-standard",
@@ -2538,7 +2564,8 @@
     5.1,
     50.1
    ],
-   "glow": null
+   "glow": null,
+   "price": 14
   },
   {
    "id": "pop-386-standard",
@@ -2614,7 +2641,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 20
   },
   {
    "id": "pop-399-standard",
@@ -2689,7 +2717,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 17
   },
   {
    "id": "pop-402-standard",
@@ -2792,7 +2821,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 42
   },
   {
    "id": "pop-491-standard",
@@ -3132,7 +3162,8 @@
     5.1,
     47
    ],
-   "glow": null
+   "glow": null,
+   "price": 11
   },
   {
    "id": "pop-529-standard",
@@ -3747,7 +3778,8 @@
     20.8,
     53.9
    ],
-   "glow": null
+   "glow": null,
+   "price": 28
   },
   {
    "id": "pop-639-chase",
@@ -3947,7 +3979,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 11
   },
   {
    "id": "pop-672-standard",
@@ -3972,7 +4005,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 11
   },
   {
    "id": "pop-673-standard",
@@ -3997,7 +4031,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 11
   },
   {
    "id": "pop-676-standard",
@@ -4330,7 +4365,8 @@
     0,
     47.6
    ],
-   "glow": null
+   "glow": null,
+   "price": 14
   },
   {
    "id": "pop-709-chase",
@@ -4392,7 +4428,8 @@
     0,
     42.6
    ],
-   "glow": null
+   "glow": null,
+   "price": 16
   },
   {
    "id": "pop-710-standard",
@@ -4532,7 +4569,8 @@
     0,
     50.1
    ],
-   "glow": null
+   "glow": null,
+   "price": 53
   },
   {
    "id": "pop-713-glow",
@@ -4624,7 +4662,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 19
   },
   {
    "id": "pop-724-chase",
@@ -4654,7 +4693,8 @@
     0,
     45.8
    ],
-   "glow": null
+   "glow": null,
+   "price": 37
   },
   {
    "id": "pop-724-standard",
@@ -4685,7 +4725,8 @@
     0,
     48.3
    ],
-   "glow": null
+   "glow": null,
+   "price": 16
   },
   {
    "id": "pop-725-standard",
@@ -4733,7 +4774,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 26
   },
   {
    "id": "pop-726-standard",
@@ -4762,7 +4804,8 @@
     17.6,
     45.1
    ],
-   "glow": null
+   "glow": null,
+   "price": 33
   },
   {
    "id": "pop-727-standard",
@@ -4878,7 +4921,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 11
   },
   {
    "id": "pop-730-standard",
@@ -4903,7 +4947,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 14
   },
   {
    "id": "pop-732-standard",
@@ -5200,7 +5245,8 @@
     4.3,
     48.9
    ],
-   "glow": null
+   "glow": null,
+   "price": 14
   },
   {
    "id": "pop-815-standard",
@@ -5282,7 +5328,8 @@
     6.4,
     52
    ],
-   "glow": null
+   "glow": null,
+   "price": 11
   },
   {
    "id": "pop-818-glow",
@@ -5344,7 +5391,8 @@
     5.1,
     0
    ],
-   "glow": null
+   "glow": null,
+   "price": 56
   },
   {
    "id": "pop-819-standard",
@@ -5374,7 +5422,8 @@
     10.1,
     48.3
    ],
-   "glow": null
+   "glow": null,
+   "price": 14
   },
   {
    "id": "pop-822-standard",
@@ -5427,7 +5476,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 28
   },
   {
    "id": "pop-824-diamond",
@@ -5507,7 +5557,8 @@
     1.4,
     42.6
    ],
-   "glow": null
+   "glow": null,
+   "price": 13
   },
   {
    "id": "pop-827-standard",
@@ -5695,7 +5746,8 @@
     0.5,
     54.5
    ],
-   "glow": null
+   "glow": null,
+   "price": 22
   },
   {
    "id": "pop-849-standard",
@@ -6009,7 +6061,8 @@
     0.5,
     55.1
    ],
-   "glow": null
+   "glow": null,
+   "price": 14
   },
   {
    "id": "pop-864-metallic",
@@ -6113,7 +6166,8 @@
    "chaseFinish": null,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 13
   },
   {
    "id": "pop-878-chase",
@@ -6351,7 +6405,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 16
   },
   {
    "id": "pop-923-glow",
@@ -6389,7 +6444,8 @@
      5.1,
      67.1
     ]
-   }
+   },
+   "price": 26
   },
   {
    "id": "pop-923-standard",
@@ -6421,7 +6477,8 @@
     5.9,
     51.4
    ],
-   "glow": null
+   "glow": null,
+   "price": 14
   },
   {
    "id": "pop-924-standard",
@@ -6446,7 +6503,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 14
   },
   {
    "id": "pop-925-standard",
@@ -6471,7 +6529,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 16
   },
   {
    "id": "pop-926-metallic",
@@ -6498,7 +6557,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 26
   },
   {
    "id": "pop-932-glow",
@@ -6566,7 +6626,8 @@
     1.4,
     57.6
    ],
-   "glow": null
+   "glow": null,
+   "price": 13
   },
   {
    "id": "pop-933-standard",
@@ -6711,7 +6772,8 @@
     0,
     51.4
    ],
-   "glow": null
+   "glow": null,
+   "price": 17
   },
   {
    "id": "pop-936-standard",
@@ -6736,7 +6798,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 11
   },
   {
    "id": "pop-939-chase",
@@ -6824,7 +6887,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 14
   },
   {
    "id": "pop-947-glow",
@@ -7078,7 +7142,8 @@
     5.8,
     52.6
    ],
-   "glow": null
+   "glow": null,
+   "price": 13
   },
   {
    "id": "pop-970-standard",
@@ -7174,7 +7239,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 31
   },
   {
    "id": "pop-994-chase",
@@ -7227,7 +7293,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 16
   },
   {
    "id": "pop-1015-standard",
@@ -7306,7 +7373,8 @@
     3.7,
     44.5
    ],
-   "glow": null
+   "glow": null,
+   "price": 13
   },
   {
    "id": "pop-1017-standard",
@@ -7569,7 +7637,8 @@
     7.8,
     50.8
    ],
-   "glow": null
+   "glow": null,
+   "price": 15
   },
   {
    "id": "pop-1023-standard-2",
@@ -7652,7 +7721,8 @@
     5.9,
     51.4
    ],
-   "glow": null
+   "glow": null,
+   "price": 55
   },
   {
    "id": "pop-1027-standard",
@@ -7681,7 +7751,8 @@
     5.9,
     50.1
    ],
-   "glow": null
+   "glow": null,
+   "price": 26
   },
   {
    "id": "pop-1035-glow",
@@ -7711,7 +7782,8 @@
     8.7,
     49.5
    ],
-   "glow": null
+   "glow": null,
+   "price": 13
   },
   {
    "id": "pop-1035-standard",
@@ -7741,7 +7813,8 @@
     5.3,
     48.9
    ],
-   "glow": null
+   "glow": null,
+   "price": 13
   },
   {
    "id": "pop-1036-glow",
@@ -7770,7 +7843,8 @@
     0,
     55.1
    ],
-   "glow": null
+   "glow": null,
+   "price": 29
   },
   {
    "id": "pop-1036-standard",
@@ -7800,7 +7874,8 @@
     6.2,
     52.6
    ],
-   "glow": null
+   "glow": null,
+   "price": 13
   },
   {
    "id": "pop-1037-standard",
@@ -7827,7 +7902,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 12
   },
   {
    "id": "pop-1038-standard",
@@ -7854,7 +7930,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 12
   },
   {
    "id": "pop-1039-standard",
@@ -7882,7 +7959,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 12
   },
   {
    "id": "pop-1040-chase",
@@ -7905,7 +7983,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 37
   },
   {
    "id": "pop-1040-standard",
@@ -7929,7 +8008,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 23
   },
   {
    "id": "pop-1043-standard",
@@ -8078,7 +8158,8 @@
    "chaseFinish": null,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 19
   },
   {
    "id": "pop-1129-chase",
@@ -8134,7 +8215,8 @@
     5.9,
     52.6
    ],
-   "glow": null
+   "glow": null,
+   "price": 26
   },
   {
    "id": "pop-1131-chase",
@@ -8190,7 +8272,8 @@
     5.9,
     47.6
    ],
-   "glow": null
+   "glow": null,
+   "price": 39
   },
   {
    "id": "pop-1138-standard",
@@ -8241,7 +8324,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 12
   },
   {
    "id": "pop-1162-standard",
@@ -8318,7 +8402,8 @@
     0,
     56.4
    ],
-   "glow": null
+   "glow": null,
+   "price": 33
   },
   {
    "id": "pop-1185-standard",
@@ -8438,7 +8523,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 33
   },
   {
    "id": "pop-1194-standard",
@@ -8464,7 +8550,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 13
   },
   {
    "id": "pop-1195-standard",
@@ -8490,7 +8577,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 13
   },
   {
    "id": "pop-1196-glow",
@@ -8520,7 +8608,8 @@
     9.6,
     59.5
    ],
-   "glow": null
+   "glow": null,
+   "price": 21
   },
   {
    "id": "pop-1196-standard",
@@ -8551,7 +8640,8 @@
     3.7,
     49.5
    ],
-   "glow": null
+   "glow": null,
+   "price": 13
   },
   {
    "id": "pop-1197-standard",
@@ -8578,7 +8668,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 13
   },
   {
    "id": "pop-1198-standard",
@@ -8605,7 +8696,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 13
   },
   {
    "id": "pop-1199-chase",
@@ -8659,7 +8751,8 @@
      52.7,
      51.1
     ]
-   }
+   },
+   "price": 13
   },
   {
    "id": "pop-1200-chase",
@@ -8710,7 +8803,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 13
   },
   {
    "id": "pop-1211-standard",
@@ -8735,7 +8829,8 @@
    "chaseFinish": null,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 14
   },
   {
    "id": "pop-1227-standard",
@@ -8814,7 +8909,8 @@
     11.9,
     47.6
    ],
-   "glow": null
+   "glow": null,
+   "price": 59
   },
   {
    "id": "pop-1256-glow",
@@ -8866,7 +8962,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 16
   },
   {
    "id": "pop-1262-chase",
@@ -8922,7 +9019,8 @@
     5.9,
     50.1
    ],
-   "glow": null
+   "glow": null,
+   "price": 18
   },
   {
    "id": "pop-1265-chase",
@@ -9003,7 +9101,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 20
   },
   {
    "id": "pop-1266-standard",
@@ -9059,7 +9158,8 @@
    "preorder": false,
    "size": "Super sized",
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 22
   },
   {
    "id": "pop-1268-standard",
@@ -9085,7 +9185,8 @@
    "preorder": false,
    "size": "Deluxe",
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 23
   },
   {
    "id": "pop-1269-chase",
@@ -9137,7 +9238,8 @@
     0,
     45.4
    ],
-   "glow": null
+   "glow": null,
+   "price": 23
   },
   {
    "id": "pop-1270-chase",
@@ -9191,7 +9293,8 @@
     0,
     47
    ],
-   "glow": null
+   "glow": null,
+   "price": 16
   },
   {
    "id": "pop-1271-chase",
@@ -9245,7 +9348,8 @@
     2,
     7
    ],
-   "glow": null
+   "glow": null,
+   "price": 20
   },
   {
    "id": "pop-1272-standard",
@@ -9269,7 +9373,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 26
   },
   {
    "id": "pop-1273-chase",
@@ -9316,7 +9421,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 16
   },
   {
    "id": "pop-1274-chase",
@@ -9370,7 +9476,8 @@
     0,
     47
    ],
-   "glow": null
+   "glow": null,
+   "price": 36
   },
   {
    "id": "pop-1275-standard",
@@ -9394,7 +9501,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 29
   },
   {
    "id": "pop-1276-standard",
@@ -9418,7 +9526,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 33
   },
   {
    "id": "pop-1277-chase",
@@ -9442,7 +9551,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 37
   },
   {
    "id": "pop-1277-standard",
@@ -9474,7 +9584,8 @@
     0,
     53.7
    ],
-   "glow": null
+   "glow": null,
+   "price": 15
   },
   {
    "id": "pop-1278-standard",
@@ -9566,7 +9677,8 @@
     1.4,
     42.6
    ],
-   "glow": null
+   "glow": null,
+   "price": 19
   },
   {
    "id": "pop-1280-standard",
@@ -9594,7 +9706,8 @@
     4,
     53.9
    ],
-   "glow": null
+   "glow": null,
+   "price": 13
   },
   {
    "id": "pop-1281-glow",
@@ -9650,7 +9763,8 @@
     1.4,
     42
    ],
-   "glow": null
+   "glow": null,
+   "price": 16
   },
   {
    "id": "pop-1282-standard",
@@ -9678,7 +9792,8 @@
     0,
     54.5
    ],
-   "glow": null
+   "glow": null,
+   "price": 13
   },
   {
    "id": "pop-1283-standard",
@@ -9706,7 +9821,8 @@
     1.4,
     56.4
    ],
-   "glow": null
+   "glow": null,
+   "price": 22
   },
   {
    "id": "pop-1284-standard",
@@ -9760,7 +9876,8 @@
    "glow": {
     "src": "https://cdn.shopify.com/s/files/1/0293/1857/8251/files/jiren.webp?v=1685296982",
     "crop": []
-   }
+   },
+   "price": 23
   },
   {
    "id": "pop-1286-standard",
@@ -9785,7 +9902,8 @@
    "chaseFinish": null,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 23
   },
   {
    "id": "pop-1287-standard",
@@ -9813,7 +9931,8 @@
     5.7,
     49.5
    ],
-   "glow": null
+   "glow": null,
+   "price": 51
   },
   {
    "id": "pop-1288-glow",
@@ -9848,7 +9967,8 @@
      5.1,
      67.7
     ]
-   }
+   },
+   "price": 26
   },
   {
    "id": "pop-1291-standard",
@@ -9896,7 +10016,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 39
   },
   {
    "id": "pop-1310-standard",
@@ -9920,7 +10041,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 26
   },
   {
    "id": "pop-1316-chase",
@@ -9971,7 +10093,8 @@
     1.4,
     56.4
    ],
-   "glow": null
+   "glow": null,
+   "price": 33
   },
   {
    "id": "pop-1318-glow",
@@ -9998,7 +10121,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 20
   },
   {
    "id": "pop-1338-standard",
@@ -10074,7 +10198,8 @@
     0.1,
     50.9
    ],
-   "glow": null
+   "glow": null,
+   "price": 13
   },
   {
    "id": "pop-1356-glow",
@@ -10100,7 +10225,8 @@
    "glow": {
     "src": "https://cdn.shopify.com/s/files/1/1113/5514/files/Fugitive-Toys-Funko-boruto-rasengan-1356-1.jpg?v=1715292964",
     "crop": []
-   }
+   },
+   "price": 14
   },
   {
    "id": "pop-1356-standard",
@@ -10129,7 +10255,8 @@
     0,
     54.8
    ],
-   "glow": null
+   "glow": null,
+   "price": 11
   },
   {
    "id": "pop-1357-standard",
@@ -10154,7 +10281,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 11
   },
   {
    "id": "pop-1358-glow",
@@ -10182,7 +10310,8 @@
    "glow": {
     "src": "https://cdn.shopify.com/s/files/1/1113/5514/files/Fugitive-Toys-Funko-sarada-1358-2.jpg?v=1715296813",
     "crop": []
-   }
+   },
+   "price": 16
   },
   {
    "id": "pop-1358-standard",
@@ -10211,7 +10340,8 @@
     0.1,
     48.5
    ],
-   "glow": null
+   "glow": null,
+   "price": 11
   },
   {
    "id": "pop-1359-standard",
@@ -10235,7 +10365,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 11
   },
   {
    "id": "pop-1360-standard",
@@ -10259,7 +10390,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 11
   },
   {
    "id": "pop-1361-glow",
@@ -10283,7 +10415,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 28
   },
   {
    "id": "pop-1361-standard",
@@ -10312,7 +10445,8 @@
     3.9,
     47.7
    ],
-   "glow": null
+   "glow": null,
+   "price": 20
   },
   {
    "id": "pop-1370-metallic",
@@ -10387,7 +10521,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 14
   },
   {
    "id": "pop-1382-chase",
@@ -10512,7 +10647,8 @@
     5.9,
     53.9
    ],
-   "glow": null
+   "glow": null,
+   "price": 12
   },
   {
    "id": "pop-1384-glow",
@@ -10544,7 +10680,8 @@
      3.7,
      67.1
     ]
-   }
+   },
+   "price": 17
   },
   {
    "id": "pop-1385-standard",
@@ -10617,7 +10754,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 91
   },
   {
    "id": "pop-1412-standard",
@@ -10691,7 +10829,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 26
   },
   {
    "id": "pop-1428-chase",
@@ -10749,7 +10888,8 @@
     5.9,
     51.4
    ],
-   "glow": null
+   "glow": null,
+   "price": 10
   },
   {
    "id": "pop-1429-standard",
@@ -10852,7 +10992,8 @@
     5.9,
     53.9
    ],
-   "glow": null
+   "glow": null,
+   "price": 7
   },
   {
    "id": "pop-1433-standard",
@@ -10902,7 +11043,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 11
   },
   {
    "id": "pop-1435-metallic",
@@ -10931,7 +11073,8 @@
     5.9,
     49.5
    ],
-   "glow": null
+   "glow": null,
+   "price": 26
   },
   {
    "id": "pop-1435-standard",
@@ -10960,7 +11103,8 @@
     5.9,
     49.5
    ],
-   "glow": null
+   "glow": null,
+   "price": 11
   },
   {
    "id": "pop-1436-glow",
@@ -11021,7 +11165,8 @@
     4.9,
     53.3
    ],
-   "glow": null
+   "glow": null,
+   "price": 11
   },
   {
    "id": "pop-1437-standard",
@@ -11129,7 +11274,8 @@
      4.8,
      51.4
     ]
-   }
+   },
+   "price": 47
   },
   {
    "id": "pop-1464-standard",
@@ -11159,7 +11305,8 @@
     5.9,
     53.3
    ],
-   "glow": null
+   "glow": null,
+   "price": 14
   },
   {
    "id": "pop-1465-chase",
@@ -11220,7 +11367,8 @@
     5.9,
     57.6
    ],
-   "glow": null
+   "glow": null,
+   "price": 12
   },
   {
    "id": "pop-1471-flocked",
@@ -11275,7 +11423,8 @@
     23.7,
     48.9
    ],
-   "glow": null
+   "glow": null,
+   "price": 13
   },
   {
    "id": "pop-1472-standard",
@@ -11299,7 +11448,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 11
   },
   {
    "id": "pop-1473-standard",
@@ -11323,7 +11473,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 11
   },
   {
    "id": "pop-1474-standard",
@@ -11347,7 +11498,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 11
   },
   {
    "id": "pop-1475-standard",
@@ -11371,7 +11523,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 11
   },
   {
    "id": "pop-1476-standard",
@@ -11395,7 +11548,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 23
   },
   {
    "id": "pop-1477-standard",
@@ -11421,7 +11575,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 23
   },
   {
    "id": "pop-1481-glow",
@@ -11446,7 +11601,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 21
   },
   {
    "id": "pop-1485-glow",
@@ -11470,7 +11626,8 @@
    "chaseFinish": null,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 23
   },
   {
    "id": "pop-1487-chase",
@@ -11522,7 +11679,8 @@
     0,
     0
    ],
-   "glow": null
+   "glow": null,
+   "price": 20
   },
   {
    "id": "pop-1491-glow",
@@ -11554,7 +11712,8 @@
      4.8,
      51.4
     ]
-   }
+   },
+   "price": 15
   },
   {
    "id": "pop-1491-standard",
@@ -11616,7 +11775,8 @@
      5.8,
      52.1
     ]
-   }
+   },
+   "price": 14
   },
   {
    "id": "pop-1492-standard",
@@ -11675,7 +11835,8 @@
      7.7,
      50.2
     ]
-   }
+   },
+   "price": 15
   },
   {
    "id": "pop-1493-standard",
@@ -11736,7 +11897,8 @@
      3.8,
      50.8
     ]
-   }
+   },
+   "price": 15
   },
   {
    "id": "pop-1494-standard",
@@ -11766,7 +11928,8 @@
     5.9,
     49.5
    ],
-   "glow": null
+   "glow": null,
+   "price": 13
   },
   {
    "id": "pop-1495-glow",
@@ -11799,7 +11962,8 @@
      3.8,
      52.1
     ]
-   }
+   },
+   "price": 13
   },
   {
    "id": "pop-1495-standard",
@@ -11829,7 +11993,8 @@
     5.9,
     49.5
    ],
-   "glow": null
+   "glow": null,
+   "price": 12
   },
   {
    "id": "pop-1496-standard",
@@ -11879,7 +12044,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 11
   },
   {
    "id": "pop-1505-chase",
@@ -11937,7 +12103,8 @@
     5.9,
     53.9
    ],
-   "glow": null
+   "glow": null,
+   "price": 6
   },
   {
    "id": "pop-1506-standard",
@@ -11961,7 +12128,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 11
   },
   {
    "id": "pop-1507-standard",
@@ -11985,7 +12153,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 8
   },
   {
    "id": "pop-1508-standard",
@@ -12033,7 +12202,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 8
   },
   {
    "id": "pop-1510-standard",
@@ -12057,7 +12227,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 8
   },
   {
    "id": "pop-1513-standard",
@@ -12082,7 +12253,8 @@
    "chaseFinish": null,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 26
   },
   {
    "id": "pop-1514-chase",
@@ -12136,7 +12308,8 @@
     0.7,
     47.6
    ],
-   "glow": null
+   "glow": null,
+   "price": 15
   },
   {
    "id": "pop-1516-glow",
@@ -12194,7 +12367,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 25
   },
   {
    "id": "pop-1549-standard",
@@ -12243,7 +12417,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 23
   },
   {
    "id": "pop-1575-standard",
@@ -12291,7 +12466,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 20
   },
   {
    "id": "pop-1583-standard",
@@ -12315,7 +12491,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 29
   },
   {
    "id": "pop-1584-standard",
@@ -12340,7 +12517,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 26
   },
   {
    "id": "pop-1588-standard",
@@ -12366,7 +12544,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 13
   },
   {
    "id": "pop-1596-glow",
@@ -12391,7 +12570,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 26
   },
   {
    "id": "pop-1596-standard",
@@ -12421,7 +12601,8 @@
     7.9,
     53.3
    ],
-   "glow": null
+   "glow": null,
+   "price": 23
   },
   {
    "id": "pop-1606-standard",
@@ -12481,7 +12662,8 @@
      5.8,
      52.1
     ]
-   }
+   },
+   "price": 36
   },
   {
    "id": "pop-1607-pearlescent",
@@ -12539,7 +12721,8 @@
     5.9,
     55.1
    ],
-   "glow": null
+   "glow": null,
+   "price": 9
   },
   {
    "id": "pop-1618-standard",
@@ -12589,7 +12772,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 23
   },
   {
    "id": "pop-1621-standard",
@@ -12614,7 +12798,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 26
   },
   {
    "id": "pop-1622-scented",
@@ -12642,7 +12827,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 31
   },
   {
    "id": "pop-1623-standard",
@@ -12715,7 +12901,8 @@
    "chaseFinish": null,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 11
   },
   {
    "id": "pop-1627-standard",
@@ -12740,7 +12927,8 @@
    "chaseFinish": null,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 11
   },
   {
    "id": "pop-1628-standard",
@@ -12769,7 +12957,8 @@
     15.7,
     52
    ],
-   "glow": null
+   "glow": null,
+   "price": 20
   },
   {
    "id": "pop-1629-standard",
@@ -12795,7 +12984,8 @@
    "chaseFinish": null,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 12
   },
   {
    "id": "pop-1630-standard",
@@ -12820,7 +13010,8 @@
    "chaseFinish": null,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 11
   },
   {
    "id": "pop-1631-standard",
@@ -12845,7 +13036,8 @@
    "chaseFinish": null,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 11
   },
   {
    "id": "pop-1632-standard",
@@ -12871,7 +13063,8 @@
    "chaseFinish": null,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 12
   },
   {
    "id": "pop-1633-standard",
@@ -12895,7 +13088,8 @@
    "chaseFinish": null,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 15
   },
   {
    "id": "pop-1634-standard",
@@ -12919,7 +13113,8 @@
    "chaseFinish": null,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 23
   },
   {
    "id": "pop-1635-standard",
@@ -12943,7 +13138,8 @@
    "chaseFinish": null,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 15
   },
   {
    "id": "pop-1636-standard",
@@ -12968,7 +13164,8 @@
    "chaseFinish": null,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 20
   },
   {
    "id": "pop-1637-standard",
@@ -13021,7 +13218,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 47
   },
   {
    "id": "pop-1650-standard",
@@ -13046,7 +13244,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 10
   },
   {
    "id": "pop-1651-standard",
@@ -13071,7 +13270,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 10
   },
   {
    "id": "pop-1652-standard",
@@ -13123,7 +13323,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 10
   },
   {
    "id": "pop-1654-chase",
@@ -13184,7 +13385,8 @@
     5.9,
     51.4
    ],
-   "glow": null
+   "glow": null,
+   "price": 9
   },
   {
    "id": "pop-1655-glow",
@@ -13216,7 +13418,8 @@
      3.7,
      66.4
     ]
-   }
+   },
+   "price": 23
   },
   {
    "id": "pop-1656-standard",
@@ -13241,7 +13444,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 8
   },
   {
    "id": "pop-1657-standard",
@@ -13294,7 +13498,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 10
   },
   {
    "id": "pop-1659-glow",
@@ -13326,7 +13531,8 @@
      5.8,
      52.7
     ]
-   }
+   },
+   "price": 20
   },
   {
    "id": "pop-1659-standard",
@@ -13356,7 +13562,8 @@
     5.9,
     55.1
    ],
-   "glow": null
+   "glow": null,
+   "price": 8
   },
   {
    "id": "pop-1660-standard",
@@ -13381,7 +13588,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 10
   },
   {
    "id": "pop-1661-standard",
@@ -13406,7 +13614,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 10
   },
   {
    "id": "pop-1662-standard",
@@ -13430,7 +13639,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 20
   },
   {
    "id": "pop-1664-standard",
@@ -13454,7 +13664,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 23
   },
   {
    "id": "pop-1693-standard",
@@ -13478,7 +13689,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 23
   },
   {
    "id": "pop-1694-glow",
@@ -13510,7 +13722,8 @@
      5.1,
      67.7
     ]
-   }
+   },
+   "price": 20
   },
   {
    "id": "pop-1701-standard",
@@ -13534,7 +13747,8 @@
    "chaseFinish": null,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 11
   },
   {
    "id": "pop-1702-standard",
@@ -13558,7 +13772,8 @@
    "chaseFinish": null,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 11
   },
   {
    "id": "pop-1703-chase",
@@ -13591,7 +13806,8 @@
      2.8,
      51.4
     ]
-   }
+   },
+   "price": 33
   },
   {
    "id": "pop-1703-standard",
@@ -13644,7 +13860,8 @@
    "chaseFinish": null,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 11
   },
   {
    "id": "pop-1705-standard",
@@ -13668,7 +13885,8 @@
    "chaseFinish": null,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 11
   },
   {
    "id": "pop-1706-standard",
@@ -13715,7 +13933,8 @@
    "chaseFinish": null,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 47
   },
   {
    "id": "pop-1707-standard",
@@ -13746,7 +13965,8 @@
     5.9,
     50.8
    ],
-   "glow": null
+   "glow": null,
+   "price": 18
   },
   {
    "id": "pop-1708-chase",
@@ -13774,7 +13994,8 @@
     5.9,
     51.4
    ],
-   "glow": null
+   "glow": null,
+   "price": 47
   },
   {
    "id": "pop-1708-standard",
@@ -13804,7 +14025,8 @@
     5.9,
     51.4
    ],
-   "glow": null
+   "glow": null,
+   "price": 16
   },
   {
    "id": "pop-1709-standard",
@@ -13832,7 +14054,8 @@
     15.7,
     53.3
    ],
-   "glow": null
+   "glow": null,
+   "price": 75
   },
   {
    "id": "pop-1712-standard",
@@ -13895,7 +14118,8 @@
      3.7,
      67.1
     ]
-   }
+   },
+   "price": 70
   },
   {
    "id": "pop-1740-standard",
@@ -14053,7 +14277,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 11
   },
   {
    "id": "pop-1773-standard",
@@ -14078,7 +14303,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 8
   },
   {
    "id": "pop-1774-standard",
@@ -14103,7 +14329,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 8
   },
   {
    "id": "pop-1775-chase",
@@ -14164,7 +14391,8 @@
     5.9,
     50.8
    ],
-   "glow": null
+   "glow": null,
+   "price": 9
   },
   {
    "id": "pop-1776-chase",
@@ -14226,7 +14454,8 @@
     5.9,
     50.1
    ],
-   "glow": null
+   "glow": null,
+   "price": 15
   },
   {
    "id": "pop-1777-standard",
@@ -14277,7 +14506,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 20
   },
   {
    "id": "pop-1779-standard",
@@ -14301,7 +14531,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 16
   },
   {
    "id": "pop-1780-standard",
@@ -14326,7 +14557,8 @@
    "chaseFinish": null,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 11
   },
   {
    "id": "pop-1786-standard",
@@ -14351,7 +14583,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 23
   },
   {
    "id": "pop-1816-metallic",
@@ -14376,7 +14609,8 @@
    "chaseFinish": null,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 18
   },
   {
    "id": "pop-1818-standard",
@@ -14401,7 +14635,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 25
   },
   {
    "id": "pop-1842-standard",
@@ -14485,7 +14720,8 @@
     5.9,
     51.4
    ],
-   "glow": null
+   "glow": null,
+   "price": 7
   },
   {
    "id": "pop-1844-standard",
@@ -14510,7 +14746,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 8
   },
   {
    "id": "pop-1845-standard",
@@ -14536,7 +14773,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 14
   },
   {
    "id": "pop-1846-standard",
@@ -14560,7 +14798,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 10
   },
   {
    "id": "pop-1847-standard",
@@ -14608,7 +14847,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 23
   },
   {
    "id": "pop-1849-chase",
@@ -14633,7 +14873,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 37
   },
   {
    "id": "pop-1849-standard",
@@ -14657,7 +14898,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 14
   },
   {
    "id": "pop-1850-standard",
@@ -14681,7 +14923,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 26
   },
   {
    "id": "pop-1860-standard",
@@ -14706,7 +14949,8 @@
    "chaseFinish": null,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 11
   },
   {
    "id": "pop-1861-standard",
@@ -14731,7 +14975,8 @@
    "chaseFinish": null,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 11
   },
   {
    "id": "pop-1862-standard",
@@ -14756,7 +15001,8 @@
    "chaseFinish": null,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 11
   },
   {
    "id": "pop-1863-chase",
@@ -14817,7 +15063,8 @@
     5.9,
     55.8
    ],
-   "glow": null
+   "glow": null,
+   "price": 7
   },
   {
    "id": "pop-1864-standard",
@@ -14842,7 +15089,8 @@
    "chaseFinish": null,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 11
   },
   {
    "id": "pop-1865-standard",
@@ -14927,7 +15175,8 @@
     5.9,
     55.8
    ],
-   "glow": null
+   "glow": null,
+   "price": 16
   },
   {
    "id": "pop-1867-standard",
@@ -14951,7 +15200,8 @@
    "chaseFinish": null,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 23
   },
   {
    "id": "pop-1868-chase",
@@ -15044,7 +15294,8 @@
     16.4,
     50.8
    ],
-   "glow": null
+   "glow": null,
+   "price": 94
   },
   {
    "id": "pop-1877-standard",
@@ -15068,7 +15319,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 23
   },
   {
    "id": "pop-1878-standard",
@@ -15116,7 +15368,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 12
   },
   {
    "id": "pop-1879-standard",
@@ -15164,7 +15417,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 12
   },
   {
    "id": "pop-1880-standard",
@@ -15215,7 +15469,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 12
   },
   {
    "id": "tv-1881-standard",
@@ -15239,7 +15494,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 12
   },
   {
    "id": "tv-1882-standard",
@@ -15263,7 +15519,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 12
   },
   {
    "id": "tv-1883-flocked",
@@ -15287,7 +15544,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 12
   },
   {
    "id": "tv-1884-standard",
@@ -15311,7 +15569,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 23
   },
   {
    "id": "tv-1885-standard",
@@ -15338,7 +15597,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 22
   },
   {
    "id": "pop-1893-standard",
@@ -15363,7 +15623,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 13
   },
   {
    "id": "pop-1894-glow",
@@ -15396,7 +15657,8 @@
      3.8,
      50.8
     ]
-   }
+   },
+   "price": 23
   },
   {
    "id": "pop-1894-standard",
@@ -15426,7 +15688,8 @@
     5.9,
     53.3
    ],
-   "glow": null
+   "glow": null,
+   "price": 11
   },
   {
    "id": "pop-1895-standard",
@@ -15451,7 +15714,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 28
   },
   {
    "id": "pop-1896-flocked",
@@ -15475,7 +15739,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 18
   },
   {
    "id": "pop-1900-standard",
@@ -15547,7 +15812,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 26
   },
   {
    "id": "pop-1906-chase",
@@ -15605,7 +15871,8 @@
     5.9,
     53.9
    ],
-   "glow": null
+   "glow": null,
+   "price": 16
   },
   {
    "id": "pop-1913-standard",
@@ -15629,7 +15896,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 23
   },
   {
    "id": "pop-1914-chase",
@@ -15667,7 +15935,8 @@
      4.8,
      51.4
     ]
-   }
+   },
+   "price": 47
   },
   {
    "id": "pop-1914-standard",
@@ -15697,7 +15966,8 @@
     5.9,
     48.9
    ],
-   "glow": null
+   "glow": null,
+   "price": 17
   },
   {
    "id": "pop-1915-chase",
@@ -15756,7 +16026,8 @@
     4.9,
     52.6
    ],
-   "glow": null
+   "glow": null,
+   "price": 23
   },
   {
    "id": "pop-1916-standard",
@@ -15780,7 +16051,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 12
   },
   {
    "id": "pop-1917-standard",
@@ -15804,7 +16076,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 11
   },
   {
    "id": "pop-1918-standard",
@@ -15828,7 +16101,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 11
   },
   {
    "id": "pop-1919-standard",
@@ -15852,7 +16126,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 11
   },
   {
    "id": "pop-1920-standard",
@@ -15876,7 +16151,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 11
   },
   {
    "id": "pop-1921-chase",
@@ -15935,7 +16211,8 @@
     5.9,
     52
    ],
-   "glow": null
+   "glow": null,
+   "price": 14
   },
   {
    "id": "pop-1922-glow",
@@ -15962,7 +16239,8 @@
    "glow": {
     "src": "https://static.wikia.nocookie.net/funko/images/0/08/Goku_with_Nyoibo_%28Glow%29_pop.png/revision/latest?cb=20260615031130",
     "crop": []
-   }
+   },
+   "price": 26
   },
   {
    "id": "pop-1922-standard",
@@ -15990,7 +16268,8 @@
     6.9,
     48.9
    ],
-   "glow": null
+   "glow": null,
+   "price": 14
   },
   {
    "id": "pop-1923-standard",
@@ -16018,7 +16297,8 @@
     1.4,
     53.3
    ],
-   "glow": null
+   "glow": null,
+   "price": 14
   },
   {
    "id": "pop-1924-standard",
@@ -16042,7 +16322,8 @@
    "chaseFinish": null,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 11
   },
   {
    "id": "pop-1925-standard",
@@ -16066,7 +16347,8 @@
    "chaseFinish": null,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 11
   },
   {
    "id": "pop-1926-standard",
@@ -16091,7 +16373,8 @@
    "chaseFinish": null,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 14
   },
   {
    "id": "pop-1927-standard",
@@ -16115,7 +16398,8 @@
    "chaseFinish": null,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 26
   },
   {
    "id": "pop-1932-standard",
@@ -16140,7 +16424,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 11
   },
   {
    "id": "pop-1940-standard",
@@ -16165,7 +16450,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 46
   },
   {
    "id": "pop-1943-standard",
@@ -16189,7 +16475,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 26
   },
   {
    "id": "pop-1945-standard",
@@ -16213,7 +16500,8 @@
    "preorder": false,
    "size": "Jumbo",
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 42
   },
   {
    "id": "pop-1946-standard",
@@ -16262,7 +16550,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 16
   },
   {
    "id": "pop-1954-standard",
@@ -16313,7 +16602,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 14
   },
   {
    "id": "pop-1964-standard",
@@ -16341,7 +16631,8 @@
     2.4,
     51.4
    ],
-   "glow": null
+   "glow": null,
+   "price": 14
   },
   {
    "id": "pop-1965-standard",
@@ -16395,7 +16686,8 @@
     0,
     53.9
    ],
-   "glow": null
+   "glow": null,
+   "price": 14
   },
   {
    "id": "pop-1967-standard",
@@ -16444,7 +16736,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 88
   },
   {
    "id": "pop-1969-glow",
@@ -16477,7 +16770,8 @@
      3.7,
      67.1
     ]
-   }
+   },
+   "price": 16
   },
   {
    "id": "pop-1970-standard",
@@ -16527,7 +16821,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 25
   },
   {
    "id": "pop-1997-chase",
@@ -16559,7 +16854,8 @@
     5.9,
     50.1
    ],
-   "glow": null
+   "glow": null,
+   "price": 47
   },
   {
    "id": "pop-1997-standard",
@@ -16592,7 +16888,8 @@
     5.9,
     50.1
    ],
-   "glow": null
+   "glow": null,
+   "price": 16
   },
   {
    "id": "pop-1998-chase",
@@ -16650,7 +16947,8 @@
     5.9,
     49.5
    ],
-   "glow": null
+   "glow": null,
+   "price": 12
   },
   {
    "id": "pop-1999-standard",
@@ -16693,7 +16991,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 14
   },
   {
    "id": "pop-2015-standard",
@@ -16717,7 +17016,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 72
   },
   {
    "id": "pop-2016-standard",
@@ -16741,7 +17041,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 72
   },
   {
    "id": "pop-2017-standard",
@@ -16813,7 +17114,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 26
   },
   {
    "id": "pop-2049-standard",
@@ -16837,7 +17139,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 12
   },
   {
    "id": "pop-2050-standard",
@@ -16889,7 +17192,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 32
   },
   {
    "id": "pop-2054-standard",
@@ -16939,7 +17243,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 26
   },
   {
    "id": "pop-2063-standard",
@@ -16962,7 +17267,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 29
   },
   {
    "id": "pop-2072-standard",
@@ -17010,7 +17316,8 @@
    "chaseFinish": null,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 12
   },
   {
    "id": "pop-2074-chase",
@@ -17050,7 +17357,8 @@
      5.1,
      67.7
     ]
-   }
+   },
+   "price": 37
   },
   {
    "id": "pop-2074-standard",
@@ -17082,7 +17390,8 @@
     5.9,
     53.3
    ],
-   "glow": null
+   "glow": null,
+   "price": 15
   },
   {
    "id": "pop-2075-standard",
@@ -17106,7 +17415,8 @@
    "chaseFinish": null,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 12
   },
   {
    "id": "pop-2076-standard",
@@ -17130,7 +17440,8 @@
    "chaseFinish": null,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 26
   },
   {
    "id": "pop-2077-standard",
@@ -17218,7 +17529,8 @@
     5.9,
     53.9
    ],
-   "glow": null
+   "glow": null,
+   "price": 19
   },
   {
    "id": "pop-2087-standard",
@@ -17302,7 +17614,8 @@
     5.9,
     48.3
    ],
-   "glow": null
+   "glow": null,
+   "price": 13
   },
   {
    "id": "pop-2103-standard",
@@ -17349,7 +17662,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 16
   },
   {
    "id": "pop-2105-standard",
@@ -17417,7 +17731,8 @@
      3.7,
      67.7
     ]
-   }
+   },
+   "price": 56
   },
   {
    "id": "pop-2106-standard",
@@ -17450,7 +17765,8 @@
     5.9,
     52.6
    ],
-   "glow": null
+   "glow": null,
+   "price": 16
   },
   {
    "id": "pop-2107-standard",
@@ -17475,7 +17791,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 30
   },
   {
    "id": "pop-2108-standard",
@@ -17502,7 +17819,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 18
   },
   {
    "id": "pop-2110-standard",
@@ -17527,7 +17845,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 23
   },
   {
    "id": "pop-2118-glow",
@@ -17560,7 +17879,8 @@
      5.1,
      67.7
     ]
-   }
+   },
+   "price": 26
   },
   {
    "id": "pop-2120-standard",
@@ -17633,7 +17953,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 23
   },
   {
    "id": "pop-2135-standard",
@@ -17658,7 +17979,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 21
   },
   {
    "id": "pop-2136-standard",
@@ -17682,7 +18004,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 94
   },
   {
    "id": "pop-2137-standard",
@@ -17708,7 +18031,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 16
   },
   {
    "id": "pop-2138-metallic",
@@ -17737,7 +18061,8 @@
     5.9,
     52.6
    ],
-   "glow": null
+   "glow": null,
+   "price": 26
   },
   {
    "id": "pop-2138-standard",
@@ -17768,7 +18093,8 @@
     5.9,
     52.6
    ],
-   "glow": null
+   "glow": null,
+   "price": 15
   },
   {
    "id": "pop-2139-standard",
@@ -17793,7 +18119,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 12
   },
   {
    "id": "pop-2140-standard",
@@ -17821,7 +18148,8 @@
     17.6,
     52.6
    ],
-   "glow": null
+   "glow": null,
+   "price": 196
   },
   {
    "id": "pop-2147-standard",
@@ -17847,7 +18175,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 16
   },
   {
    "id": "pop-2148-standard",
@@ -17872,7 +18201,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 12
   },
   {
    "id": "pop-2149-standard",
@@ -17896,7 +18226,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 26
   },
   {
    "id": "pop-2150-chase",
@@ -17926,7 +18257,8 @@
     5.9,
     51.4
    ],
-   "glow": null
+   "glow": null,
+   "price": 47
   },
   {
    "id": "pop-2150-standard",
@@ -17957,7 +18289,8 @@
     5.9,
     52.6
    ],
-   "glow": null
+   "glow": null,
+   "price": 14
   },
   {
    "id": "pop-2151-standard",
@@ -17981,7 +18314,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 39
   },
   {
    "id": "pop-2156-standard",
@@ -18005,7 +18339,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 29
   },
   {
    "id": "pop-2166-standard",
@@ -18032,7 +18367,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 19
   },
   {
    "id": "pop-2167-standard",
@@ -18058,7 +18394,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 15
   },
   {
    "id": "pop-2172-chase",
@@ -18097,7 +18434,8 @@
      5.8,
      52.1
     ]
-   }
+   },
+   "price": 47
   },
   {
    "id": "pop-2172-standard",
@@ -18125,7 +18463,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 14
   },
   {
    "id": "pop-2173-standard",
@@ -18149,7 +18488,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 26
   },
   {
    "id": "pop-2177-glow",
@@ -18181,7 +18521,8 @@
      5.1,
      67.7
     ]
-   }
+   },
+   "price": 23
   },
   {
    "id": "pop-2178-standard",
@@ -18231,7 +18572,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 59
   },
   {
    "id": "pop-2180-standard",
@@ -18255,7 +18597,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 59
   },
   {
    "id": "pop-2198-chase",
@@ -18317,7 +18660,8 @@
     5.9,
     52
    ],
-   "glow": null
+   "glow": null,
+   "price": 23
   },
   {
    "id": "pop-2205-standard",
@@ -18341,7 +18685,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 12
   },
   {
    "id": "pop-2206-chase",
@@ -18402,7 +18747,8 @@
     5.9,
     52.6
    ],
-   "glow": null
+   "glow": null,
+   "price": 12
   },
   {
    "id": "pop-2207-standard",
@@ -18426,7 +18772,8 @@
    "preorder": false,
    "size": "Jumbo",
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 36
   },
   {
    "id": "pop-2214-standard",
@@ -18450,7 +18797,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 16
   },
   {
    "id": "pop-2215-standard",
@@ -18474,7 +18822,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 39
   },
   {
    "id": "pop-2216-standard",
@@ -18498,7 +18847,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 39
   },
   {
    "id": "pop-2217-standard",
@@ -18525,7 +18875,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 26
   },
   {
    "id": "pop-2218-chase",
@@ -18597,7 +18948,8 @@
     5.9,
     55.8
    ],
-   "glow": null
+   "glow": null,
+   "price": 14
   },
   {
    "id": "pop-2220-standard",
@@ -18695,7 +19047,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 23
   },
   {
    "id": "pop-2225-standard",
@@ -18719,7 +19072,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 12
   },
   {
    "id": "pop-2226-standard",
@@ -18743,7 +19097,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 12
   },
   {
    "id": "pop-2227-standard",
@@ -18794,7 +19149,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 12
   },
   {
    "id": "pop-2229-standard",
@@ -18818,7 +19174,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 12
   },
   {
    "id": "pop-2230-standard",
@@ -18842,7 +19199,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 12
   },
   {
    "id": "pop-2231-standard",
@@ -18867,7 +19225,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 14
   },
   {
    "id": "pop-2232-standard",
@@ -18892,7 +19251,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 13
   },
   {
    "id": "pop-2233-standard",
@@ -18916,7 +19276,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 12
   },
   {
    "id": "pop-2234-standard",
@@ -18940,7 +19301,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 26
   },
   {
    "id": "pop-2235-chase",
@@ -19003,7 +19365,8 @@
     5.9,
     49.5
    ],
-   "glow": null
+   "glow": null,
+   "price": 14
   },
   {
    "id": "pop-2236-chase",
@@ -19063,7 +19426,8 @@
     5.9,
     51.4
    ],
-   "glow": null
+   "glow": null,
+   "price": 13
   },
   {
    "id": "pop-2237-standard",
@@ -19087,7 +19451,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 11
   },
   {
    "id": "pop-2238-standard",
@@ -19112,7 +19477,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 23
   },
   {
    "id": "pop-2255-chase",
@@ -19176,7 +19542,8 @@
     5.9,
     52
    ],
-   "glow": null
+   "glow": null,
+   "price": 11
   },
   {
    "id": "pop-2261-glow",
@@ -19208,7 +19575,8 @@
      3.7,
      67.1
     ]
-   }
+   },
+   "price": 23
   },
   {
    "id": "pop-2305-chase",
@@ -19275,7 +19643,8 @@
     5.9,
     52.6
    ],
-   "glow": null
+   "glow": null,
+   "price": 8
   },
   {
    "id": "pop-2306-standard",
@@ -19300,7 +19669,8 @@
    "chaseFinish": null,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 11
   },
   {
    "id": "pop-2307-standard",
@@ -19325,7 +19695,8 @@
    "chaseFinish": null,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 11
   },
   {
    "id": "pop-2308-standard",
@@ -19350,7 +19721,8 @@
    "chaseFinish": null,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 11
   },
   {
    "id": "pop-2309-standard",
@@ -19375,7 +19747,8 @@
    "chaseFinish": null,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 11
   },
   {
    "id": "pop-2310-standard",
@@ -19400,7 +19773,8 @@
    "chaseFinish": null,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 11
   },
   {
    "id": "pop-2311-standard",
@@ -19425,7 +19799,8 @@
    "chaseFinish": null,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 23
   },
   {
    "id": "pop-2325-chase",
@@ -19459,7 +19834,8 @@
      6.7,
      52.7
     ]
-   }
+   },
+   "price": 47
   },
   {
    "id": "pop-2325-standard",
@@ -19492,7 +19868,8 @@
     5.9,
     54.5
    ],
-   "glow": null
+   "glow": null,
+   "price": 14
   },
   {
    "id": "pop-2327-diamond",
@@ -19548,7 +19925,8 @@
     5.9,
     55.1
    ],
-   "glow": null
+   "glow": null,
+   "price": 26
   },
   {
    "id": "tv-2328-standard",
@@ -19598,7 +19976,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 16
   },
   {
    "id": "pop-2332-flocked",
@@ -19622,7 +20001,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 16
   },
   {
    "id": "pop-2333-standard",
@@ -19651,7 +20031,8 @@
     29.7,
     53.3
    ],
-   "glow": null
+   "glow": null,
+   "price": 16
   },
   {
    "id": "pop-2334-standard",
@@ -19675,7 +20056,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 16
   },
   {
    "id": "pop-2335-standard",
@@ -19699,7 +20081,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 16
   },
   {
    "id": "pop-2336-standard",
@@ -19723,7 +20106,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 16
   },
   {
    "id": "pop-2338-standard",
@@ -19747,7 +20131,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 12
   },
   {
    "id": "pop-2339-standard",
@@ -19771,7 +20156,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 12
   },
   {
    "id": "pop-2340-chase",
@@ -19829,7 +20215,8 @@
     8.9,
     49.5
    ],
-   "glow": null
+   "glow": null,
+   "price": 11
   },
   {
    "id": "pop-2345-standard",
@@ -19853,7 +20240,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 26
   },
   {
    "id": "pop-2346-glow",
@@ -19885,7 +20273,8 @@
      5.1,
      67.7
     ]
-   }
+   },
+   "price": 23
   },
   {
    "id": "pop-2347-standard",
@@ -19933,7 +20322,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 108
   },
   {
    "id": "pop-2376-standard",
@@ -19982,7 +20372,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 39
   },
   {
    "id": "pop-2402-standard",
@@ -20006,7 +20397,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 18
   },
   {
    "id": "pop-2403-standard",
@@ -20031,7 +20423,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 23
   },
   {
    "id": "pop-2404-standard",
@@ -20056,7 +20449,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 23
   },
   {
    "id": "pop-2405-standard",
@@ -20080,7 +20474,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 27
   },
   {
    "id": "pop-2473-standard",
@@ -20105,7 +20500,8 @@
    "chaseFinish": null,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 12
   },
   {
    "id": "pop-2474-standard",
@@ -20130,7 +20526,8 @@
    "chaseFinish": null,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 12
   },
   {
    "id": "pop-2475-standard",
@@ -20155,7 +20552,8 @@
    "chaseFinish": null,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 12
   },
   {
    "id": "pop-2476-standard",
@@ -20180,7 +20578,8 @@
    "chaseFinish": null,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 12
   },
   {
    "id": "pop-2477-standard",
@@ -20205,7 +20604,8 @@
    "chaseFinish": null,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 12
   },
   {
    "id": "pop-2478-standard",
@@ -20230,7 +20630,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 26
   },
   {
    "id": "pop-2491-chase",
@@ -20297,7 +20698,8 @@
     5.9,
     53.3
    ],
-   "glow": null
+   "glow": null,
+   "price": 14
   },
   {
    "id": "pop-2492-standard",
@@ -20323,7 +20725,8 @@
    "chaseFinish": null,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 12
   },
   {
    "id": "pop-2500-standard",
@@ -20398,7 +20801,8 @@
      5.1,
      67.7
     ]
-   }
+   },
+   "price": 23
   },
   {
    "id": "pop-2560-standard",
@@ -20423,7 +20827,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 23
   },
   {
    "id": "pop-2565-standard",
@@ -20448,7 +20853,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 12
   },
   {
    "id": "pop-2566-standard",
@@ -20472,7 +20878,8 @@
    "preorder": true,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 12
   },
   {
    "id": "pop-2567-standard",
@@ -20496,7 +20903,8 @@
    "preorder": true,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 12
   },
   {
    "id": "pop-2568-standard",
@@ -20521,7 +20929,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 12
   },
   {
    "id": "pop-2569-chase",
@@ -20578,7 +20987,8 @@
     8.9,
     48.9
    ],
-   "glow": null
+   "glow": null,
+   "price": 10
   },
   {
    "id": "pop-2570-standard",
@@ -20603,7 +21013,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 23
   },
   {
    "id": "pop-2571-standard",
@@ -20628,7 +21039,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 39
   },
   {
    "id": "pop-2572-standard",
@@ -20653,7 +21065,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 16
   },
   {
    "id": "pop-2573-standard",
@@ -20678,7 +21091,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 36
   },
   {
    "id": "pop-2574-standard",
@@ -20703,7 +21117,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 26
   },
   {
    "id": "pop-2588-chase",
@@ -20752,7 +21167,8 @@
    "chaseFinish": null,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 12
   },
   {
    "id": "pop-2614-glow",
@@ -20803,7 +21219,8 @@
    "chaseFinish": "Metallic",
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 64
   },
   {
    "id": "pop-2615-glow",
@@ -20828,7 +21245,8 @@
    "chaseFinish": null,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 12
   },
   {
    "id": "pop-goku-genki-dama",
@@ -20854,7 +21272,8 @@
    "chaseFinish": null,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 24
   },
   {
    "id": "pop-2639-standard",
@@ -20879,7 +21298,8 @@
    "chaseFinish": null,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 13
   },
   {
    "id": "pop-2646-chase",
@@ -20927,7 +21347,8 @@
    "chaseFinish": null,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 14
   },
   {
    "id": "pop-2647-chase",
@@ -20951,7 +21372,8 @@
    "preorder": true,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 64
   },
   {
    "id": "pop-2647-standard",
@@ -20976,7 +21398,8 @@
    "preorder": true,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 12
   },
   {
    "id": "pop-2649-standard",
@@ -20999,7 +21422,8 @@
    "preorder": true,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 16
   },
   {
    "id": "pop-2659-chase",
@@ -21045,7 +21469,8 @@
    "chaseFinish": null,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 10
   },
   {
    "id": "pop-2703-standard",
@@ -21071,7 +21496,8 @@
    "preorder": false,
    "size": "Deluxe",
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 31
   },
   {
    "id": "pop-2704-standard",
@@ -21097,7 +21523,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 19
   },
   {
    "id": "pop-2705-standard",
@@ -21121,7 +21548,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 20
   },
   {
    "id": "bitty-pop-gohan-piccolo-2-pack",
@@ -21299,7 +21727,8 @@
    "preorder": true,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 19
   },
   {
    "id": "bitty-pop-one-piece-going-merry-bitty-pops-play-set",
@@ -21324,7 +21753,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 23
   },
   {
    "id": "bitty-pop-one-piece-monkey-d-luffy-going-merry-bitty",
@@ -21347,7 +21777,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 7
   },
   {
    "id": "bitty-pop-one-piece-monkey-d-luffy-thousand-sunny-bitty",
@@ -21370,7 +21801,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 7
   },
   {
    "id": "bitty-pop-one-piece-series-1-bitty-pops-4-pack",
@@ -21481,7 +21913,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 8
   },
   {
    "id": "bitty-pop-ss-goku-frieza-2-pack",
@@ -21629,7 +22062,8 @@
    "chaseFinish": null,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 5
   },
   {
    "id": "keychain-gt-trunks",
@@ -21727,7 +22161,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 9
   },
   {
    "id": "keychain-one-piece-luffytaro",
@@ -21867,7 +22302,8 @@
    "preorder": false,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 7
   },
   {
    "id": "keychain-shippuden-itachi-uchiha-moonlight",
@@ -21936,7 +22372,8 @@
    "chaseFinish": null,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 5
   },
   {
    "id": "keychain-super-son-gohan-beast",
@@ -21982,7 +22419,8 @@
    "chaseFinish": null,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 10
   },
   {
    "id": "keychain-z-4th-form-frieza",
@@ -22009,7 +22447,8 @@
     9.5,
     55.1
    ],
-   "glow": null
+   "glow": null,
+   "price": 7
   },
   {
    "id": "keychain-z-4th-form-frieza-glow",
@@ -22477,7 +22916,8 @@
    "chaseFinish": null,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 4
   },
   {
    "id": "pocket-pop-z-vegeta",
@@ -22499,7 +22939,8 @@
    "chaseFinish": null,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": null,
+   "price": 6
   },
   {
    "id": "pop-one-piece-monkey-d-luffy-eating-devil-fruit",

@@ -1,4 +1,5 @@
 import { arrangePhotos } from '../catalog/arrange.mjs';
+import { applyPrices, priceOf } from '../catalog/prices.mjs';
 import { shapeOf } from '../catalog/photo-shape.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -223,4 +224,17 @@ test('a listing without a box number does not change the photo of an older Pop w
   assert.deepEqual(merge(saved, [shop], '2026-12-23').items.map((i) => i.images), [['right']]);
   const premium = { ...shop, itemNo: '96703', from: 'funko', premium: true };
   assert.equal(merge(saved, [premium], '2026-12-23').items.length, 2);
+});
+
+test('prices are the middle of what shops ask today, in euros', () => {
+  const [a, b, c] = [{ price: 20 }, { price: 20 }, {}], usd = (amount) => ({ amount, currency: 'USD' });
+  applyPrices([a, b, c], [[a, usd(10)], [a, usd(30)], [a, usd(400)], [b, usd(21)], [c, { amount: 5, currency: 'XYZ' }]], { USD: 1 });
+  assert.deepEqual([a.price, b.price, c.price], [30, 20, undefined]);
+});
+
+test('bundles, signed and sold out listings have no price', () => {
+  const at = (title, available = true) => priceOf({ title, variants: [{ price: '12.50', available }] }, 'USD');
+  assert.deepEqual(at('Goku #9'), { amount: 12.5, currency: 'USD' });
+  for (const title of ['Goku (Chance at Chase)', 'Goku Bundle of 3', 'Goku signed by the actor', 'Goku 2-Pack']) assert.equal(at(title), null);
+  assert.equal(at('Goku #9', false), null);
 });

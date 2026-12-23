@@ -1,5 +1,6 @@
 // Reads any shop that runs on Shopify. Shops differ only by the options in index.mjs.
 import { franchiseOf } from '../catalog/franchises.mjs';
+import { priceOf } from '../catalog/prices.mjs';
 import { createRecord } from '../catalog/record.mjs';
 import { decode, plain } from '../catalog/text.mjs';
 import { figureName } from '../catalog/title.mjs';
@@ -76,6 +77,7 @@ export function parseProduct(product, shop, list) {
     chaseFinish: finish === CHASE ? chaseFinishOf(title) : null,
     exclusive: exclusiveOf(listing),
     preorder: /pre-?order/i.test(listing),
+    price: priceOf({ ...product, title }, shop.currency ?? 'USD'),
     images: photosOf(product, title, finish),
     url: `https://${shop.host}/products/${product.handle}`,
   });
@@ -83,8 +85,9 @@ export function parseProduct(product, shop, list) {
 
 async function readCollection(shop, path, list) {
   const records = [];
+  const country = shop.country ?? 'US'; // some shops change the currency to the visitor's
   for (let page = 1; page <= MAX_PAGES; page++) {
-    const { products } = await getJson(`https://${shop.host}${path}/products.json?limit=${PAGE_SIZE}&page=${page}`);
+    const { products } = await getJson(`https://${shop.host}${path}/products.json?limit=${PAGE_SIZE}&page=${page}&country=${country}`);
     records.push(...products.map((p) => parseProduct(p, shop, list)).filter(Boolean));
     if (products.length < PAGE_SIZE) break;
     await pause(400);

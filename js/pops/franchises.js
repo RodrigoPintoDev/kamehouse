@@ -22,6 +22,8 @@ let current = names().includes(load(KEYS.franchise)) ? load(KEYS.franchise) : bu
 
 export const currentFranchise = () => current;
 export const seriesName = (p) => FRANCHISES[p.franchise]?.[p.series]?.[0] ?? p.franchise;
+/** The name inside its own collection: "Z", or "Original" for the first one. */
+export const shortSeriesName = (p) => FRANCHISES[p.franchise]?.[p.series]?.[1] ?? 'Other';
 
 function drawSeries() {
   const series = Object.entries(FRANCHISES[current] ?? {});

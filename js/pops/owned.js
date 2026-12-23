@@ -1,16 +1,15 @@
-// What is written down about the Pops you have: what they cost, what they are worth, how many and in what state.
+// What is written down about the Pops you have: how many and in what state.
 import { currentId } from './renamed.js';
 import { KEYS, load, save } from '../lib/storage.js';
 
 export const CONDITIONS = { good: 'Good', damaged: 'Damaged', open: 'No box' };
-const MAX_PRICE = 100_000, MAX_COUNT = 99;
+const MAX_COUNT = 99;
 
-const price = (value) => { const n = Number(String(value ?? '').replace(',', '.')); return n > 0 && n <= MAX_PRICE ? Math.round(n * 100) / 100 : null; };
-const clean = ({ paid, worth, count, condition }) => ({
-  paid: price(paid), worth: price(worth), condition: Object.hasOwn(CONDITIONS, condition) ? condition : null,
+const clean = ({ count, condition }) => ({
+  condition: Object.hasOwn(CONDITIONS, condition) ? condition : null,
   count: Number.isInteger(Number(count)) && count > 1 && count <= MAX_COUNT ? Number(count) : 1,
 });
-const isBlank = (o) => !o.paid && !o.worth && !o.condition && o.count === 1;
+const isBlank = (o) => !o.condition && o.count === 1;
 
 const all = () => Object.fromEntries(Object.entries(load(KEYS.owned, {})).map(([id, o]) => [currentId(id), o]));
 export const ownedDetails = all;

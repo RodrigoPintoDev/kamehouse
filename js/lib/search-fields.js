@@ -13,7 +13,7 @@ export function initSearchFields() {
     box.lastElementChild.addEventListener('click', () => {
       field.value = '';
       field.dispatchEvent(new Event('input', { bubbles: true }));
-      field.focus();
+      field.blur(); // keeps the phone keyboard away
     });
   }
 }

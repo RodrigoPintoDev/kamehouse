@@ -12,6 +12,7 @@ export const createRecord = (known) => ({
   exclusive: null,
   year: null,
   preorder: null, // null means the source does not sell it, so cannot say
+  price: null, // { amount, currency }, when it can be bought today
   images: [],
   url: null,
   from: 'shop', // shop, funko or wiki: how far the merge trusts it

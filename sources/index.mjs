@@ -2,7 +2,7 @@ import { funko } from './funko.mjs';
 import { shopify } from './shopify.mjs';
 import { wiki } from './wiki.mjs';
 
-const popCollectibles = shopify({ host: 'www.popcollectibles.ca', sectionFor: (f) => f.slug, numberInBody: true });
+const popCollectibles = shopify({ host: 'www.popcollectibles.ca', sectionFor: (f) => f.slug, numberInBody: true, country: 'CA', currency: 'CAD' });
 
 /** Enough for a collection added on the site, where someone is waiting. */
 export const quickSources = [wiki, funko, popCollectibles];

@@ -20,13 +20,26 @@
 .notices img, .no-image { width: 52px; height: 52px; object-fit: contain; border-radius: 6px; background: var(--photo); }
 .notices time { color: var(--soft); font-size: .8rem; white-space: nowrap; }
 
-.figures { display: flex; flex-wrap: wrap; gap: 14px 32px; margin: 16px 0 0; }
+.figures { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0 0; }
+.figures div { padding: 12px 16px; border-radius: 10px; background: var(--card); }
 .figures dd { margin: 0; font: 400 1.7rem/1.2 var(--display); }
+.figures .price { font: inherit; font-weight: 500; }
 .figures dt { color: var(--soft); }
 .stat { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 7px 0; }
 .stat > span { min-width: 0; overflow-wrap: anywhere; }
 .stat > b { font-weight: 500; font-variant-numeric: tabular-nums; }
 .stat > i { grid-column: 1 / -1; height: 8px; border-radius: 4px; background: var(--card); overflow: hidden; }
 .stat > i > i { display: block; height: 100%; border-radius: 4px; background: var(--gi); }
-.stat.main { font-weight: 700; margin-top: 12px; }
-.stat.main > i { height: 12px; border-radius: 6px; }
+.collection { margin-top: 10px; padding: 0 16px; border-radius: 10px; background: var(--card); }
+.collection summary { display: grid; grid-template-columns: 1fr auto 12px; gap: 8px 12px; align-items: center; padding: 14px 0; cursor: pointer; list-style: none; font-weight: 700; }
+.collection summary::-webkit-details-marker { display: none; }
+.collection summary::after { content: ''; grid-area: 1 / 3; width: 8px; height: 8px; border: solid var(--soft); border-width: 0 2px 2px 0; transform: rotate(45deg) translate(-2px, -2px); }
+.collection[open] summary::after { transform: rotate(225deg) translate(-2px, -2px); }
+.collection summary > span { font-size: 1.15rem; }
+.collection summary > b { font-variant-numeric: tabular-nums; }
+.collection summary > i { grid-column: 1 / -1; height: 12px; border-radius: 6px; background: var(--page); overflow: hidden; }
+.collection summary > i > i { display: block; height: 100%; border-radius: 6px; background: var(--gi); }
+.collection h3 { margin: 4px 0 2px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--soft); font-size: .875rem; font-weight: 500; }
+.collection ul { padding: 0 0 10px 14px; }
+.collection .stat > i { height: 6px; background: var(--page); }
+.collection .stat > i > i { background: var(--sand); }
