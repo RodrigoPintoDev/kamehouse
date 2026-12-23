@@ -82,6 +82,9 @@ function initMove() {
   $('move').addEventListener('click', async () => {
     try {
       await sendNow();
+      // Otherwise every notification would come twice.
+      const push = (await navigator.serviceWorker?.getRegistration())?.pushManager;
+      await (await push?.getSubscription())?.unsubscribe();
       location.href = `${HOME}/${LINK}${sync.key}`;
     } catch { toast('No connection. Try again in a moment.'); }
   });
