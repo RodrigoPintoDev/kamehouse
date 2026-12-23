@@ -1,10 +1,16 @@
 {
-  "name": "shelf",
+  "name": "kame-house",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "test": "node --test",
     "update": "node scripts/update-catalog.mjs"
+  },
+  "dependencies": {
+    "@vercel/blob": "^3.0.1",
+    "web-push": "^4.0.0"
   }
 }

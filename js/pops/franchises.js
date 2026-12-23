@@ -1,5 +1,5 @@
 // The collections, and which one is on screen. Names match the franchise field in data/pops.json.
-import { $, segments } from '../lib/dom.js';
+import { $, chips, segments } from '../lib/dom.js';
 import { KEYS, load, save } from '../lib/storage.js';
 import { customCollections } from './collections.js';
 
@@ -24,8 +24,8 @@ export const seriesName = (p) => FRANCHISES[p.franchise]?.[p.series]?.[0] ?? p.f
 
 function drawSeries() {
   const series = Object.entries(FRANCHISES[current] ?? {});
-  $('series').innerHTML = segments('series', [['', 'All series'], ...series.map(([value, [, short]]) => [value, short])], '');
-  $('series').hidden = series.length < 2;
+  $('series').innerHTML = chips('series', [['', 'All'], ...series.map(([value, [, short]]) => [value, short])]);
+  $('series-block').hidden = series.length < 2;
 }
 
 /** Draws the switch and moves to a collection, or stays on this one while it still exists. */
@@ -35,6 +35,18 @@ export function drawFranchises(wanted = current) {
   $('franchises').innerHTML = segments('franchise', names().map((n) => [n, n]), current);
   $('franchises').querySelector(':checked').parentElement.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   drawSeries();
+}
+
+/** Puts a dot on collections that got new Pops since they were last looked at. `lastAdded` maps names to dates. */
+export function drawDots(lastAdded) {
+  const looked = load(KEYS.looked, {});
+  for (const input of $('franchises').querySelectorAll('input')) {
+    const name = input.value;
+    const added = lastAdded[name] ?? '';
+    if (name === current || looked[name] == null) looked[name] = added;
+    input.parentElement.classList.toggle('fresh', added > looked[name]);
+  }
+  save(KEYS.looked, looked);
 }
 
 export function initFranchises(onChange) {

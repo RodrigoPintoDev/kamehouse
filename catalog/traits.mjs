@@ -21,6 +21,13 @@ export const lineOf = firstMatch([
   [/[24][\s-]*pack|two[\s-]pack|\bvs\b/i, 'Multi-pack'],
 ], 'Pop');
 
+/** Bigger than usual. "Pop! Super" is a size, "Super Saiyan" is not. */
+export const sizeOf = firstMatch([
+  [/\bjumbo\b|\b10\s*("|”|''|-?\s?inch)/i, 'Jumbo'],
+  [/super[\s-]*sized|\(super\)|pop!? super:|\b6\s*("|”|''|-?\s?inch)/i, 'Super sized'],
+  [/deluxe|\bdlx\b/i, 'Deluxe'],
+]);
+
 const finishRule = firstMatch([
   [/\bchase\b/i, CHASE],
   [/gold\s*chrome/i, 'Gold chrome'],

@@ -1,14 +1,19 @@
 /* Detail */
 dialog { width: min(560px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 0; border: 0; border-radius: 12px; background: var(--card); color: var(--ink); overflow: auto; }
 dialog::backdrop { background: rgb(8 22 32 / .7); }
-dialog .close { position: absolute; right: 10px; top: 10px; z-index: 1; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--navy); color: #fff; font-size: 1.5rem; line-height: 1; }
-dialog .big { height: min(52dvh, 440px); padding: 20px; background: var(--photo); display: grid; place-items: center; }
-dialog .big img { max-width: 100%; max-height: 100%; min-height: 0; object-fit: contain; }
+dialog form:has(> .close) { position: sticky; top: 0; z-index: 2; height: 0; }
+dialog .close { position: absolute; right: 10px; top: 10px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--navy); color: #fff; }
+dialog .big { position: relative; background: var(--photo); }
+.slides { display: flex; height: min(52dvh, 440px); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.slides img { flex: 0 0 100%; width: 100%; height: 100%; padding: 20px; object-fit: contain; scroll-snap-align: center; scroll-snap-stop: always; }
+.big > .none { height: min(52dvh, 440px); border: 0; }
+.position { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); display: flex; align-items: center; border-radius: 22px; background: var(--navy); color: #fff; font-size: .875rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.position button { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; background: none; color: inherit; }
+.position [data-move="-1"] svg { transform: scaleX(-1); }
+.position output { min-width: 3.4em; text-align: center; }
 dialog .text { padding: 18px 18px 14px; }
-dialog h2 { margin: 0 0 4px; font: 400 1.35rem/1.25 var(--display); }
+dialog h2 { margin: 0 0 10px; font: 400 1.35rem/1.25 var(--display); }
 dialog h3 { margin: 26px 0 4px; font-size: 1.05rem; }
-dialog label { display: block; margin: 16px 0 6px; font-weight: 700; }
-#added-collections { margin-top: 20px; }
 dialog .actions { margin-top: 12px; }
 dialog textarea.field { height: auto; padding: 10px 14px; margin-top: 10px; resize: vertical; }
 dialog .text p { color: var(--soft); }
@@ -16,3 +21,21 @@ dialog .marks { padding: 0 18px 20px; }
 
 /* Keeps titles clear of the close button. */
 dialog h2 { padding-right: 48px; }
+
+/* Filters slide in from the side */
+.side { width: min(380px, 88vw); height: 100dvh; max-height: none; margin: 0 0 0 auto; border-radius: 12px 0 0 12px; }
+.side[open] { animation: slide-in .2s ease-out; }
+@keyframes slide-in { from { transform: translateX(60px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .side[open] { animation: none; } }
+#filters { display: flex; flex-direction: column; gap: 22px; min-height: 100%; padding: 20px 18px 0; }
+#filters fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+#filters legend { padding: 0; margin-bottom: 8px; font-weight: 700; }
+#filters .actions { position: sticky; bottom: 0; margin: auto -18px 0; padding: 12px 18px calc(12px + env(safe-area-inset-bottom)); background: var(--card); }
+#filters-done { flex: 1; }
+
+/* Adding a collection */
+#add-form { margin-top: 12px; }
+#add-preview { margin-top: 14px; }
+.thumbs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
+.thumbs img:nth-child(n + 13) { display: none; }
+.thumbs img { width: 100%; aspect-ratio: 1; padding: 4px; object-fit: contain; border-radius: 8px; background: var(--photo); }

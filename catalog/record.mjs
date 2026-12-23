@@ -6,6 +6,7 @@ export const createRecord = (known) => ({
   name: '',
   series: null,
   line: 'Pop',
+  size: null, // only when it is bigger than usual
   finish: null,
   chaseFinish: null, // for a chase, what it looks like
   exclusive: null,

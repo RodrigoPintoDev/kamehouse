@@ -18,12 +18,22 @@ async function read(name, saved = []) {
   return { name, slug, checked: today(), items: merge(saved, records, today(), `${slug}-`).items };
 }
 
-/** Returns how many Pops were found. Nothing is saved when there are none. */
-export async function addCollection(name) {
+/** Looks a collection up without adding it. */
+export async function findCollection(name) {
   const found = await read(name);
+  // They are only new to this device.
+  return { ...found, items: found.items.map((p) => ({ ...p, added: null })) };
+}
+
+export function keepCollection(found) {
   const others = all().filter((c) => c.slug !== found.slug);
-  if (found.items.length && !save(KEYS.collections, [...others, found])) throw new Error('No space');
-  return found.items.length;
+  return save(KEYS.collections, [...others, found]);
+}
+
+/** For a collection that is known to be right, such as one from a backup. */
+export async function addCollection(name) {
+  const found = await findCollection(name);
+  if (!found.items.length || !keepCollection(found)) throw new Error('Not added');
 }
 
 export const removeCollection = (name) => save(KEYS.collections, all().filter((c) => c.name !== name));

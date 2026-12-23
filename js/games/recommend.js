@@ -21,14 +21,14 @@ const byStatus = () => Object.entries(STATUSES).map(([status, name]) => {
 
 function topGenres() {
   const counts = {};
-  for (const g of allGames()) if (['playing', 'done'].includes(g.status)) for (const genre of g.genres ?? []) counts[genre] = (counts[genre] ?? 0) + 1;
+  for (const g of allGames()) if (['playing', 'played'].includes(g.status)) for (const genre of g.genres ?? []) counts[genre] = (counts[genre] ?? 0) + 1;
   return Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([genre, count]) => `${genre} (${count})`).join(', ');
 }
 
 async function addSuggestedGames(pairs) {
   const found = await findGames(pairs.map(([title]) => title));
   const games = new Map();
-  found.forEach((g, i) => { if (g && !games.has(g.id)) games.set(g.id, { ...g, status: 'check', reason: pairs[i][1] }); });
+  found.forEach((g, i) => { if (g && !games.has(g.id)) games.set(g.id, { ...g, status: 'want', reason: pairs[i][1] }); });
   const missing = pairs.filter((_, i) => !found[i]).map(([title]) => title);
   const added = addGames([...games.values()]);
   return { added, message: outcome(added, pairs.length - added - missing.length, missing) };

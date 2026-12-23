@@ -14,6 +14,13 @@ let byId = new Map();
 export const isLoaded = () => pops.length > 0;
 /** The Pops of the collection on screen. */
 export const currentPops = () => pops.filter((p) => p.franchise === currentFranchise());
+export const allPops = () => pops;
+/** When each collection last got a new Pop. */
+export function lastAdded() {
+  const last = {};
+  for (const p of pops) if (p.added > (last[p.franchise] ?? '')) last[p.franchise] = p.added;
+  return last;
+}
 export const getPop = (id) => byId.get(id);
 
 export const versionOf = (p) => joined([p.line !== 'Pop' && p.line, p.finish, p.chaseFinish?.toLowerCase()]);

@@ -18,5 +18,5 @@ test('a backup cannot bring in broken or unsafe games', () => {
     { id: '"><img>', title: 'Bad' }, { id: 'w2' }, null,
   ]);
   assert.equal(rest.length, 0);
-  assert.deepEqual([game.status, game.hours, game.rating, game.cover, game.url, game.genres], ['check', null, null, null, null, []]);
+  assert.deepEqual([game.status, game.hours, game.rating, game.cover, game.url, game.genres], ['want', null, null, null, null, []]);
 });

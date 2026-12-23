@@ -1,5 +1,5 @@
-// Finds games by name. Wikipedia knows games on every platform and needs no account. Steam adds small PC games.
-// Ids start with w for a Wikipedia page, s for a Steam game and m for one written by hand.
+// Finds games by name. Wikipedia knows most games and needs no account. The site's own server adds older console games and Steam.
+// Ids start with w for a Wikipedia page, c for a console game, s for a Steam game and m for one written by hand.
 import { fold } from '../lib/dom.js';
 import { KEYS, load, save } from '../lib/storage.js';
 
@@ -24,7 +24,7 @@ const RETRY_MS = 10_000; // what Wikipedia asks for when it is busy
 let turn = Promise.resolve();
 /** Asks Wikipedia or Wikidata, one request at a time and saying who asks, as their rules want. */
 async function askWikimedia(url, { signal, retry = true } = {}) {
-  const ask = () => { signal?.throwIfAborted(); return getJson(url, signal, { headers: { 'Api-User-Agent': 'Shelf/1.0' } }); };
+  const ask = () => { signal?.throwIfAborted(); return getJson(url, signal, { headers: { 'Api-User-Agent': 'Shelf/1.0', ...(SITE && { 'user-agent': 'Shelf/1.0' }) } }); };
   const answer = turn.then(ask);
   turn = answer.catch(() => {});
   try { return await answer; } catch (err) {
@@ -53,7 +53,14 @@ async function withPages(games, signal) {
   return games.map((g) => pages.find((p) => p.id === g.id) ?? g);
 }
 
-const searchSteam = async (text, signal) => (await getJson(`/api/games?q=${encodeURIComponent(text.slice(0, 80))}`, signal)).games;
+// This also runs on the server, where addresses need the whole site in front.
+const SITE = typeof location === 'undefined' ? `https://${globalThis.process?.env.VERCEL_PROJECT_PRODUCTION_URL}` : '';
+const searchServer = async (text, signal) => (await getJson(`${SITE}/api/games?q=${encodeURIComponent(text.slice(0, 80))}`, signal)).games;
+
+const closeness = (g, words, wanted) => {
+  const name = nameKey(g.title);
+  return name === wanted ? 2 : Number(words.every((w) => name.includes(w)));
+};
 
 /**
  * One source can fail. If both do, so does the search.
@@ -61,16 +68,16 @@ const searchSteam = async (text, signal) => (await getJson(`/api/games?q=${encod
  */
 export async function searchGames(text, signal, onProgress = () => {}) {
   if (!wordsOf(text).length) return [];
-  const wanted = nameKey(text);
-  let wiki = [], steam = [];
+  const words = wordsOf(text), wanted = nameKey(text);
+  let wiki = [], others = [];
   const combined = () => {
     const known = new Set(wiki.map((g) => nameKey(g.title)));
-    // The exact name goes first, wherever it was found.
-    return [...wiki, ...steam.filter((g) => !known.has(nameKey(g.title)))].sort((a, b) => (nameKey(b.title) === wanted) - (nameKey(a.title) === wanted));
+    // The closest names go first, wherever they were found.
+    return [...wiki, ...others.filter((g) => !known.has(nameKey(g.title)))].sort((a, b) => closeness(b, words, wanted) - closeness(a, words, wanted));
   };
   const results = await Promise.allSettled([
     searchWikipedia(text, signal).then((games) => { wiki = games; onProgress(combined()); }),
-    searchSteam(text, signal).then((games) => { steam = games; onProgress(combined()); }),
+    searchServer(text, signal).then((games) => { others = games; onProgress(combined()); }),
   ]);
   if (results.every((r) => r.status === 'rejected')) throw results[0].reason;
   wiki = await withPages(wiki, signal);
@@ -159,11 +166,11 @@ async function wikipediaDetails(games) {
 /** Everything known about the given games, by id. Games that cannot be looked up are left out. */
 export async function detailsOf(games) {
   const onWikipedia = games.filter((g) => g.id[0] === 'w');
-  const jobs = games.filter((g) => g.id[0] === 's').map((g) => getJson(`/api/games?id=${g.id.slice(1)}`).then((r) => r.games));
+  const jobs = games.filter((g) => g.id[0] === 's').map((g) => getJson(`${SITE}/api/games?id=${g.id.slice(1)}`).then((r) => r.games));
   for (let i = 0; i < onWikipedia.length; i += PER_REQUEST) jobs.push(wikipediaDetails(onWikipedia.slice(i, i + PER_REQUEST)));
   const found = (await Promise.allSettled(jobs)).flatMap((r) => r.value ?? []);
   return Object.fromEntries(found.map((g) => [g.id, { ...g, checked: today() }]));
 }
 
 /** Not looked up yet, or not out yet, in which case the date may have moved. */
-export const needsDetails = (g) => g.id[0] !== 'm' && (!g.checked || (g.checked !== today() && (!g.released || g.released >= today().slice(0, g.released.length))));
+export const needsDetails = (g) => 'ws'.includes(g.id[0]) && (!g.checked || (g.checked !== today() && (!g.released || g.released >= today().slice(0, g.released.length))));

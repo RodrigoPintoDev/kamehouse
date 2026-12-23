@@ -1,12 +1,20 @@
 // Everything the site remembers in this browser.
-export const KEYS = { marks: 'shelf:marks', franchise: 'shelf:franchise', collections: 'shelf:collections', user: 'shelf:anilist', lists: 'shelf:anilist-data', suggestions: 'shelf:suggestions', games: 'shelf:games', asked: 'shelf:asked', timer: 'shelf:timer', labels: 'shelf:labels' };
+export const KEYS = {
+  marks: 'shelf:marks', collections: 'shelf:collections', user: 'shelf:anilist', suggestions: 'shelf:suggestions', games: 'shelf:games', timer: 'shelf:timer', notices: 'shelf:notices', // backed up
+  franchise: 'shelf:franchise', lists: 'shelf:anilist-data', asked: 'shelf:asked', labels: 'shelf:labels', sync: 'shelf:sync', looked: 'shelf:looked', // only here
+};
+const listeners = [];
+/** Calls `listener(key)` after something was saved on this device. */
+export const onSave = (listener) => listeners.push(listener);
 
 export function load(key, fallback = null) {
   try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
 }
-/** Returns false when the browser blocks storage. */
+/** Returns false when the browser blocks storage or it is full. */
 export function save(key, value) {
-  try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { return false; }
+  try { localStorage.setItem(key, JSON.stringify(value)); } catch { return false; }
+  listeners.forEach((l) => l(key));
+  return true;
 }
 
 /** Asks the browser not to clear this site's data when the phone runs low on space. */

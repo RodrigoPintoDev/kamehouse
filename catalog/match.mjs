@@ -16,10 +16,13 @@ export const idFor = (p) => (p.number == null
   : `${numbering(p)}-${p.number}-${slug(p.finish ?? 'standard')}`);
 
 /** "Miss Wednesday" and "Miss Wednesday (Nefertari Vivi)": every word of one is in the other. */
-function similarNames(a, b) {
+export function similarNames(a, b) {
   const [short, long] = [a, b].map((n) => nameKey(n).split(' ')).sort((x, y) => x.length - y.length);
   return short.every((word) => long.includes(word));
 }
+
+const tellingWords = (name) => nameKey(name).split(' ').filter((w) => w.length > 2 && w !== 'with');
+const unrelated = (a, b) => !tellingWords(a).some((w) => tellingWords(b).includes(w));
 
 function matchByNumber(items, p) {
   const id = idFor(p);
@@ -28,6 +31,10 @@ function matchByNumber(items, p) {
   const named = sameNumber.filter((i) => similarNames(i.name, p.name));
   const siblings = p.sharedNumber || (named.length && p.from !== 'wiki') ? named : sameNumber;
   if (p.sharedNumber && !siblings.length) return null;
+  if (p.from !== 'wiki' && siblings.length && siblings.every((i) => unrelated(i.name, p.name))) {
+    // The number belongs to someone else: a ride with its own numbers, or two neighbours a shop mixed up.
+    return items.find((i) => i.number && Math.abs(i.number - p.number) <= 2 && sameFinish(i, p) && similarNames(i.name, p.name)) ?? IGNORE;
+  }
   const exact = siblings.find((i) => i.id === id || idFor(i) === id);
   if (exact) return exact;
   if (!siblings.length) {

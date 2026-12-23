@@ -10,14 +10,18 @@ export const isUpcoming = (g) => Boolean(g.released) && g.released > new Date().
 export function releaseText(g) {
   if (!isUpcoming(g)) return g.released?.slice(0, 4) ?? '';
   const date = g.released.length > 4 ? new Date(`${g.released}T12:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : g.released;
-  return `out ${date}`;
+  const days = Math.ceil((Date.parse(g.released) - Date.now()) / 864e5);
+  return g.released.length === 10 ? `${date}, ${days > 1 ? `in ${days} days` : 'tomorrow'}` : `${date}, not out yet`;
 }
 
 // The name stands in for a cover that is missing.
 const noCover = (title) => `<span class="no-cover" aria-hidden="true">${esc(title)}</span>`;
+// Box art of older games is large, so Vercel makes it small first.
+const BOX_ART = 'https://raw.githubusercontent.com/libretro-thumbnails/';
+export const coverAddress = (src) => (src?.startsWith(BOX_ART) ? `/_vercel/image?url=${encodeURIComponent(src)}&w=256&q=75` : src);
 // Wikipedia's covers are asked for openly (crossorigin), which lets the app keep them for next time.
 export const picture = (g) => (g.cover
-  ? `<img src="${esc(g.cover)}" data-cover="${esc(g.title)}" alt="" loading="lazy" decoding="async"${g.id[0] === 's' ? ' class="landscape"' : ' crossorigin="anonymous"'}>`
+  ? `<img src="${esc(coverAddress(g.cover))}" data-cover="${esc(g.title)}" alt="" loading="lazy" decoding="async"${'sc'.includes(g.id[0]) ? ' class="landscape"' : ' crossorigin="anonymous"'}>`
   : noCover(g.title));
 
 /** Shows the name while a cover is missing. */
@@ -32,7 +36,7 @@ export const gameCard = (g) => `<li><button type="button" class="open" data-game
   <span class="name">${esc(g.title)}</span>
   <span>${esc(capital(joined([releaseText(g), g.platform])))}</span>
   ${g.hours || g.rating ? `<span>${joined([hoursText(g.hours), g.rating && `${g.rating}/10`])}</span>` : ''}
-  ${g.reason && g.status === 'check' ? `<span class="next">${esc(g.reason)}</span>` : ''}</button></li>`;
+  ${g.reason && g.status === 'want' ? `<span class="next">${esc(g.reason)}</span>` : ''}</button></li>`;
 
 export const resultRow = (g, saved) => `<li><button type="button" data-result="${esc(g.id)}">
   ${picture(g)}

@@ -1,8 +1,8 @@
 import { findMatch, idFor, IGNORE } from './match.mjs';
 import { ANY_EXCLUSIVE } from './traits.mjs';
 
-const MAX_PHOTOS = 5;
-const FILL_IF_MISSING = ['number', 'itemNo', 'finish', 'chaseFinish', 'series', 'year', 'url'];
+const MAX_PHOTOS = 10;
+const FILL_IF_MISSING = ['number', 'itemNo', 'finish', 'chaseFinish', 'size', 'series', 'year', 'url'];
 const photoKey = (src) => src.split('?')[0]; // shops change the query without changing the photo
 const isWikiPhoto = (src) => src.includes('nocookie.net') || src.startsWith('File:');
 const saleKey = (i) => i.number ?? i.id;
@@ -15,7 +15,7 @@ function uniqueId(p, taken, prefix) {
 }
 
 const createEntry = (p, id, added) => ({
-  id, franchise: p.franchise, number: p.number, itemNo: p.itemNo, name: p.name, series: p.series, line: p.line, finish: p.finish, chaseFinish: p.chaseFinish,
+  id, franchise: p.franchise, number: p.number, itemNo: p.itemNo, name: p.name, series: p.series, line: p.line, size: p.size ?? null, finish: p.finish, chaseFinish: p.chaseFinish,
   exclusive: p.exclusive, year: p.year, images: [...p.images], url: p.url, added,
 });
 

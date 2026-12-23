@@ -2,18 +2,18 @@
 import { $, plural, setMessage, toast } from '../lib/dom.js';
 import { initAddCollection } from './add-collection.js';
 import { card, refreshMarks } from './card.js';
-import { currentPops, getPop, isLoaded, loadCatalog, prepareCatalog } from './catalog.js';
+import { allPops, currentPops, getPop, isLoaded, lastAdded, loadCatalog, prepareCatalog } from './catalog.js';
 import { refreshCollections } from './collections.js';
 import { initDetail, openDetail } from './detail.js';
-import { applyFilters, clearFilters, drawYears, onFilterChange } from './filters.js';
-import { drawFranchises, initFranchises } from './franchises.js';
+import { applyFilters, clearFilters, drawFilters, initFilters } from './filters.js';
+import { drawDots, drawFranchises, initFranchises } from './franchises.js';
 import { onMarksChange, toggleMark } from './marks.js';
 import { replaceBrokenPhotos } from './photo.js';
 import { drawProgress } from './progress.js';
 
 const NOTHING_MARKED = {
-  have: 'Nothing on your shelf yet. Tap Have on a Pop you own.',
-  want: 'Your want list is empty. Tap Want on a Pop you are after.',
+  have: 'Nothing here yet.',
+  want: 'Nothing here yet.',
   none: 'Every Pop is marked.',
 };
 const NO_MATCHES = '<p>No Pops match these filters.</p><button type="button" class="solid" id="clear">Clear filters</button>';
@@ -36,26 +36,29 @@ function onClick({ target }) {
   if (photo) openDetail(getPop(photo.closest('[data-id]').dataset.id));
 }
 
-const longDate = (day) => new Date(`${day}T12:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-
+let loaded = () => {};
 /** After a collection was added, removed or updated. */
 export function collectionsChanged(wanted) {
   prepareCatalog();
   drawFranchises(wanted);
   showPops();
+  loaded(allPops());
 }
 
-export async function initPops() {
+/** `onLoaded` gets every Pop, now and whenever the lists change. */
+export async function initPops(onLoaded) {
+  loaded = onLoaded;
   initFranchises(showPops);
   initAddCollection(collectionsChanged);
   initDetail();
   onMarksChange(() => { refreshMarks(); drawProgress(); });
-  onFilterChange(drawGrid);
+  initFilters(drawGrid);
   replaceBrokenPhotos();
   document.addEventListener('click', onClick);
   $('empty').addEventListener('click', (e) => { if (e.target.id === 'clear') { clearFilters(); drawGrid(); } });
   try {
-    $('checked').textContent = `New Pops are added automatically. List last updated ${longDate(await loadCatalog())}.`;
+    await loadCatalog();
+    loaded(allPops());
     refreshCollections().then((changed) => { if (changed) collectionsChanged(); });
   } catch {
     setMessage('empty', '<p>The Pop list did not load. Check your connection, then reload the page.</p>');
@@ -64,7 +67,8 @@ export async function initPops() {
 
 export function showPops() {
   if (!isLoaded()) return;
-  drawYears(currentPops());
+  drawDots(lastAdded());
+  drawFilters(currentPops());
   drawProgress();
   drawGrid();
 }

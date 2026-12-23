@@ -3,7 +3,7 @@ import { franchiseOf } from '../catalog/franchises.mjs';
 import { createRecord } from '../catalog/record.mjs';
 import { decode, plain } from '../catalog/text.mjs';
 import { figureName } from '../catalog/title.mjs';
-import { CHASE, chaseFinishOf, exclusiveOf, finishOf, lineOf, separateLineOf, seriesOf } from '../catalog/traits.mjs';
+import { CHASE, chaseFinishOf, exclusiveOf, finishOf, lineOf, separateLineOf, seriesOf, sizeOf } from '../catalog/traits.mjs';
 import { getJson, pause } from './http.mjs';
 
 const PAGE_SIZE = 250;
@@ -33,6 +33,21 @@ function boxNumber(title, body, shop) {
   return found ? Number(found[1]) : null;
 }
 
+const PHOTOS = 6;
+const fileOf = (src) => src.split('?')[0].split('/').pop();
+
+/** Every photo of the figure itself. A chase bundle shows both versions, and the file names say which is which. */
+function photosOf(product, title, finish) {
+  const all = (product.images ?? []).map((i) => i.src);
+  const ofChase = all.filter((src) => /chase/i.test(fileOf(src)));
+  const bundle = /bundle|chance/i.test(title);
+  const right = finish === CHASE ? (ofChase.length || bundle ? ofChase : all) : all.filter((src) => !ofChase.includes(src));
+  // Some names say "chase" on every photo, which then tells nothing.
+  const chosen = right.length || finish === CHASE ? right : all;
+  // The figure out of its box goes first.
+  return chosen.sort((a, b) => /box/i.test(fileOf(a)) - /box/i.test(fileOf(b))).slice(0, PHOTOS);
+}
+
 export function parseProduct(product, shop, list) {
   const title = decode(product.title);
   const tags = [].concat(product.tags ?? []).join(', ');
@@ -52,12 +67,12 @@ export function parseProduct(product, shop, list) {
     name,
     series: (shop.seriesInTitle ? seriesOf(title, franchise) : null) ?? (/ball gt/i.test(tags) ? 'GT' : seriesFromText(`${tags} ${body}`, franchise)),
     line,
+    size: sizeOf(title),
     finish,
     chaseFinish: finish === CHASE ? chaseFinishOf(title) : null,
     exclusive: exclusiveOf(listing),
     preorder: /pre-?order/i.test(listing),
-    // A bundle is usually shown with its common version, which would be the wrong photo for a chase.
-    images: finish === CHASE && /bundle/i.test(title) ? [] : (product.images ?? []).slice(0, 1).map((i) => i.src),
+    images: photosOf(product, title, finish),
     url: `https://${shop.host}/products/${product.handle}`,
   });
 }
@@ -73,6 +88,13 @@ async function readCollection(shop, path, list) {
   return records;
 }
 
+/** Shops add the same picture of a protector or a sticker to many products. Those are not photos of the Pop. */
+function withoutStockPhotos(records) {
+  const uses = new Map();
+  for (const r of records) for (const src of new Set(r.images.map(fileOf))) uses.set(src, (uses.get(src) ?? 0) + 1);
+  return records.map((r) => ({ ...r, images: r.images.filter((src, i) => i === 0 || uses.get(fileOf(src)) < 3) }));
+}
+
 export const shopify = (shop) => ({
   name: shop.host,
   async read(list) {
@@ -81,6 +103,6 @@ export const shopify = (shop) => ({
     const paths = sections?.map((c) => `/collections/${c}`) ?? [''];
     const records = [];
     for (const path of paths) records.push(...await readCollection(shop, path, list));
-    return records;
+    return withoutStockPhotos(records);
   },
 });

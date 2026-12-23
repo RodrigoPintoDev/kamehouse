@@ -1,31 +1,36 @@
-// Starts every view and switches between the tabs.
-import { initGames, showGames } from './games/index.js';
+// Starts every view and switches between the pages.
+import { initGames, refreshGames, showGames } from './games/index.js';
+import { allGames, reloadGames } from './games/games.js';
 import { $ } from './lib/dom.js';
 import { initRecommend, receiveSuggestions } from './lib/recommend.js';
-import { initList, showList } from './lists/index.js';
-import { initMore, showMore } from './more/index.js';
-import { receiveShelf } from './more/transfer.js';
-import { initPops, showPops } from './pops/index.js';
+import { initSearchFields } from './lib/search-fields.js';
+import { KEYS } from './lib/storage.js';
+import { checkLists, initList, showList } from './lists/index.js';
+import { reloadSuggestions } from './lists/suggestions.js';
+import { initSettings, showSettings } from './menu/settings.js';
+import { initSync, receiveSync } from './menu/sync.js';
+import { checkNews, drawUnread, initNotices, showNotices } from './notices/index.js';
+import { allPops } from './pops/catalog.js';
+import { collectionsChanged, initPops, showPops } from './pops/index.js';
+import { reloadMarks } from './pops/marks.js';
 import { initTimer, showTimer } from './timer/index.js';
 
 const VIEWS = {
   pops: { view: 'view-pops', tab: 'pops', show: showPops },
   anime: { view: 'view-list', tab: 'anime', show: () => showList('anime') },
-  manga: { view: 'view-list', tab: 'anime', show: () => showList('manga') },
   games: { view: 'view-games', tab: 'games', show: showGames },
-  timer: { view: 'view-timer', tab: 'more', show: showTimer },
-  more: { view: 'view-more', tab: 'more', show: showMore },
+  menu: { view: 'view-menu', tab: 'menu', show() {} },
+  notices: { view: 'view-notices', tab: 'menu', show: showNotices },
+  timer: { view: 'view-timer', tab: 'menu', show: showTimer },
+  manga: { view: 'view-list', tab: 'menu', show: () => showList('manga') },
+  settings: { view: 'view-settings', tab: 'menu', show: showSettings },
 };
 let current;
 
-/** Links can carry a shelf or suggestions. Each one tidies the address after reading it. */
-function receive() {
-  receiveShelf();
-  receiveSuggestions();
-}
-
 function route(event) {
-  receive();
+  // Links can carry suggestions or another device's key. Each one tidies the address after reading it.
+  receiveSync();
+  receiveSuggestions();
   const wanted = location.hash.slice(1);
   if (wanted === 'main' && current) return; // the skip link
   const name = Object.hasOwn(VIEWS, wanted) ? wanted : 'pops';
@@ -38,13 +43,23 @@ function route(event) {
   if (event) { scrollTo(0, 0); $('main').focus({ preventScroll: true }); }
 }
 
+/** What to draw again when another device changed something. */
+const RELOAD = { [KEYS.marks]: reloadMarks, [KEYS.games]: reloadGames, [KEYS.collections]: () => collectionsChanged(), [KEYS.suggestions]: reloadSuggestions, [KEYS.notices]: drawUnread };
+
+const news = () => checkNews(allPops(), allGames());
+
+initSearchFields();
 initRecommend();
 initList();
 initGames();
-initMore();
+initSettings();
+initNotices();
 initTimer();
-const ready = initPops();
+initSync((keys) => keys.forEach((key) => RELOAD[key]?.()));
+const ready = initPops(news);
 addEventListener('hashchange', route);
 route();
 await ready;
 if (current === 'pops') showPops();
+await Promise.allSettled([refreshGames(), checkLists()]);
+news();

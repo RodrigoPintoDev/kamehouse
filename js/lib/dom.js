@@ -13,6 +13,13 @@ export const externalLink = (href, html) => `<a href="${esc(href)}" target="_bla
 export const segments = (name, options, chosen) => options.map(([value, label]) =>
   `<label><input type="radio" name="${name}" value="${esc(value)}"${value === chosen ? ' checked' : ''}><span>${esc(label)}</span></label>`).join('');
 
+/** The same, drawn as separate buttons that wrap. The first option starts chosen. */
+export const chips = (name, options) => segments(name, options, options[0][0]);
+
+/** Buttons that can be on together. */
+export const checks = (name, options, chosen) => options.map(([value, label]) =>
+  `<label><input type="checkbox" name="${name}" value="${esc(value)}"${chosen.includes(value) ? ' checked' : ''}><span>${esc(label)}</span></label>`).join('');
+
 export async function copyText(text, done) {
   try { await navigator.clipboard.writeText(text); toast(done); return true; }
   catch { prompt('Copy this', text); return false; }

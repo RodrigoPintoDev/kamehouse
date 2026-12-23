@@ -1,14 +1,5 @@
 /* AniList */
-.list-head { padding: 22px 0 18px; }
-.list-head h1 { font: 400 var(--title)/1.15 var(--display); }
-.list-head p button { border: 0; background: none; padding: 8px 4px; text-decoration: underline; text-underline-offset: 3px; }
-.connect { max-width: 520px; padding: 4px 0 24px; }
-.connect label { font-weight: 700; }
-.connect div { display: flex; gap: 8px; margin: 6px 0 8px; }
-.connect .solid { flex: none; }
-.connect p { color: var(--soft); font-size: .9rem; }
 #list-status { margin-bottom: 20px; }
-#recommend-open { margin-top: 12px; }
 .covers { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 24px var(--gap); }
 .covers a { display: block; text-decoration: none; border-radius: 8px; }
 .covers a:hover h2 { text-decoration: underline; }

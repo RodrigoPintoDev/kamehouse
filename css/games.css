@@ -7,10 +7,9 @@
 .results img, .results .no-cover { width: 44px; height: 58px; object-fit: cover; border-radius: 4px; background: var(--line); }
 .results .no-cover { font-size: 0; }
 .results b { display: block; }
-#games-tools { margin: 24px 0 20px; }
-#games-tools > * + * { margin-top: 12px; }
-#games-tools label:has(select) { display: block; }
-#games-sort { width: auto; }
+#games-tools { justify-content: space-between; margin: 20px 0; }
+.results .title { grid-template-columns: 1fr auto; min-height: 46px; font-weight: 500; }
+.results .title:disabled { color: var(--soft); }
 
 /* A game on the list is a button, dressed like the anime covers */
 .covers .open { display: block; width: 100%; padding: 0; border: 0; background: none; text-align: left; }

@@ -1,0 +1,21 @@
+/* Menu, notifications, timer and settings */
+.page { max-width: 560px; padding-top: 22px; }
+.page h2 { margin: 28px 0 8px; font-size: 1.05rem; }
+.page .actions { margin-top: 10px; }
+.menu { margin-top: 14px; border-radius: 10px; background: var(--card); overflow: hidden; }
+.menu li { display: flex; align-items: center; justify-content: space-between; padding-right: 8px; }
+.menu li + li { border-top: 2px solid var(--page); }
+.menu a, .menu li > span { flex: 1; display: flex; align-items: center; justify-content: space-between; min-height: 56px; padding: 0 16px; text-decoration: none; font-weight: 700; }
+.menu a:hover { text-decoration: underline; }
+.menu small { flex: 1; margin-left: 10px; color: var(--soft); font-weight: 400; }
+.sources { margin-top: 44px; color: var(--soft); font-size: .8rem; }
+
+.notices { margin-top: 10px; }
+.notices li { border-bottom: 1px solid var(--line); }
+.notices a { display: grid; grid-template-columns: 52px 1fr auto; gap: 12px; align-items: center; padding: 10px 0; text-decoration: none; }
+.notices b { display: block; }
+.notices .new b::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 7px; border-radius: 50%; background: var(--gi); vertical-align: .1em; }
+.notices a > span { min-width: 0; color: var(--soft); font-size: .9rem; overflow-wrap: anywhere; }
+.notices a b { color: var(--ink); font-size: 1rem; line-height: 1.3; }
+.notices img, .no-image { width: 52px; height: 52px; object-fit: contain; border-radius: 6px; background: var(--photo); }
+.notices time { color: var(--soft); font-size: .8rem; white-space: nowrap; }

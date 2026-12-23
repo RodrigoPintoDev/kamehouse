@@ -9,7 +9,7 @@ test('5:30 with a voice every 10 seconds', () => {
   const cues = cuesFor({ total: 330, every: 10, countLast: false });
   assert.equal(cues.length, 34);
   assert.deepEqual(cues.slice(0, 2), [{ at: 0, clips: ['m5', 'n30'] }, { at: 10, clips: ['m5', 'n20'] }]);
-  assert.deepEqual(cues.at(-2), { at: 320, clips: ['n10', 'seconds'] });
+  assert.deepEqual(cues.at(-2), { at: 320, clips: ['s10'] });
   assert.deepEqual(cues.at(-1), { at: 330, clips: ['done'] });
   assert.equal(clock(330), '5:30');
 });
@@ -19,7 +19,7 @@ test('every length has recordings, in order and without overlaps', () => {
     let free = 0;
     for (const { at, clips } of cuesFor({ total, every, countLast })) {
       assert.ok(at >= free, `${total}/${every}/${countLast} overlaps at ${at}`);
-      free = at + clips.reduce((sum, name) => { assert.ok(voice[name], name); return sum + voice[name][1] / 16000; }, 0);
+      free = at + clips.reduce((sum, name) => { assert.ok(voice[name], name); return sum + voice[name][1] / 24000; }, 0);
     }
   }
 });

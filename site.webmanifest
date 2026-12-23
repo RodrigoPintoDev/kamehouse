@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "Rodrigo's shelf",
-  "short_name": "Shelf",
-  "description": "Funko Pops, anime and games, all in one place.",
+  "name": "Kame House",
+  "short_name": "Kame House",
+  "description": "Funko Pops, anime and games.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

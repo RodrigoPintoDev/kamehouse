@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Rodrigo's shelf</title>
-  <meta name="description" content="Dragon Ball, One Piece and Naruto Funko Pops, anime, manga and games, all in one place.">
+  <title>Kame House</title>
+  <meta name="description" content="Funko Pops, anime and games.">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#d5ebdf" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0f2229" media="(prefers-color-scheme: dark)">
@@ -20,126 +20,93 @@
   <link rel="stylesheet" href="css/lists.css">
   <link rel="stylesheet" href="css/games.css">
   <link rel="stylesheet" href="css/timer.css">
-  <link rel="stylesheet" href="css/more.css">
+  <link rel="stylesheet" href="css/menu.css">
   <link rel="stylesheet" href="css/detail.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="top">
-    <a class="brand" href="#pops">Rodrigo's shelf</a>
+    <a class="brand" href="#pops">Kame House</a>
     <button type="button" class="solid install" data-install hidden>Install app</button>
     <nav class="tabs" aria-label="Sections">
       <a href="#pops" data-tab="pops"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 15h16M8 8h8v7H8z"/></svg>Pops</a>
       <a href="#anime" data-tab="anime"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v12H3zM8 21h8M10.500 8.500v5l4-2.500z"/></svg>Anime</a>
       <a href="#games" data-tab="games"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10a5 5 0 0 1 0 10l-3-2h-4l-3 2A5 5 0 0 1 7 7zM8 10v4M6 12h4M16 11v2"/></svg>Games</a>
-      <a href="#more" data-tab="more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>More</a>
+      <a href="#menu" data-tab="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu<b class="unread" data-unread hidden></b></a>
     </nav>
   </header>
 
   <main id="main" tabindex="-1">
     <section id="view-pops" hidden>
       <h1 class="sr">Funko Pops</h1>
-      <div class="collections">
+      <div class="row">
         <div class="segments wide" id="franchises" role="radiogroup" aria-label="Collection"></div>
-        <button type="button" class="plain" id="add-open" aria-label="Add a collection">Add</button>
+        <button type="button" class="icon" id="add-open" aria-label="Add a collection"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
       </div>
       <div class="progress">
         <ol class="balls" id="balls" aria-hidden="true"></ol>
         <p class="tally" id="tally" aria-live="polite"></p>
-        <p class="meter-note" id="meter-note"></p>
       </div>
-
-      <form class="filters" id="filters" role="search" onsubmit="return false">
-        <div class="segments wide series" id="series" role="radiogroup" aria-label="Series"></div>
-        <label class="search"><span class="sr">Search Pops</span>
-          <input class="field" type="search" id="q" placeholder="Search name, number or shop" autocomplete="off" enterkeyhint="search">
-        </label>
-        <div class="segments" role="radiogroup" aria-label="Show">
-          <label><input type="radio" name="status" value="all" checked><span>All</span></label>
-          <label><input type="radio" name="status" value="have"><span>Have</span></label>
-          <label><input type="radio" name="status" value="want"><span>Want</span></label>
-          <label><input type="radio" name="status" value="none"><span>Unmarked</span></label>
+      <div class="bar-top" role="search">
+        <div class="row">
+          <input class="field" type="search" id="q" aria-label="Search Pops" placeholder="Search" autocomplete="off" enterkeyhint="search">
+          <button type="button" class="icon" id="filters-open" aria-label="Filters"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg><b id="filters-count" hidden></b></button>
         </div>
-        <div class="selects">
-          <label><span class="sr">Type</span><select class="field" id="kind">
-            <option value="">Every type</option><option value="regular">Regular Pops</option><option value="chase">Chases</option><option value="glow">Glow in the dark</option><option value="finish">Metallic, flocked and other versions</option><option value="exclusive">Shop and convention exclusives</option><option value="preorder">Pre-orders</option><option value="packs">Multi-packs, rides and scenes</option><option value="small">Keychains and Bitty Pops</option>
-          </select></label>
-          <label><span class="sr">Release year</span><select class="field" id="year"><option value="">Any year</option></select></label>
-          <label><span class="sr">Sort by</span><select class="field" id="sort">
-            <option value="new">Newest</option><option value="old">Oldest</option><option value="number">Box number</option><option value="name">Name</option>
-          </select></label>
-        </div>
-      </form>
-
-      <p class="count" id="count" role="status"></p>
+        <div class="segments" id="status" role="radiogroup" aria-label="Show"><label><input type="radio" name="status" value="all" checked><span>All</span></label><label><input type="radio" name="status" value="have"><span>Have</span></label><label><input type="radio" name="status" value="want"><span>Want</span></label><label><input type="radio" name="status" value="none"><span>Unmarked</span></label></div>
+      </div>
+      <p class="sr" id="count" role="status"></p>
       <ul class="grid" id="grid"></ul>
       <div class="empty" id="empty" hidden></div>
-      <footer class="foot">
-        <p id="checked"></p>
-        <p>Details from the <a href="https://funko.fandom.com/wiki/Pop!_Animation">Funko Wiki</a> (CC BY-SA). Photos from Funko, the wiki and the shops linked on each Pop.</p>
-      </footer>
     </section>
 
     <section id="view-list" hidden>
-      <div class="list-head">
+      <div class="view-head">
         <h1 id="list-title"></h1>
-        <p id="list-user"></p>
         <button type="button" class="solid" id="recommend-open">Get recommendations</button>
       </div>
-      <form class="connect" id="connect" hidden>
-        <label for="user">AniList username</label>
-        <div><input class="field" id="user" name="user" autocomplete="off" autocapitalize="none" spellcheck="false" required maxlength="40"><button class="solid">Show my list</button></div>
-        <p id="connect-note">Your AniList profile needs to be public. Nothing on it gets changed.</p>
-      </form>
       <div class="segments wide" id="list-status" role="radiogroup" aria-label="Show"></div>
       <ul class="covers" id="covers"></ul>
       <div class="empty" id="list-empty" hidden></div>
     </section>
 
     <section id="view-games" hidden>
-      <div class="list-head">
+      <div class="view-head">
         <h1>Games</h1>
-        <p id="games-total"></p>
+        <button type="button" class="solid" id="games-recommend">Get recommendations</button>
       </div>
       <form id="finder" role="search">
-        <label class="sr" for="game-q">Find a game to add</label>
-        <input class="field" type="search" id="game-q" placeholder="Find a game to add" autocomplete="off" maxlength="80" enterkeyhint="search">
+        <input class="field" type="search" id="game-q" aria-label="Find a game to add" placeholder="Find a game to add" autocomplete="off" maxlength="80" enterkeyhint="search">
       </form>
       <ul class="results" id="results" hidden></ul>
       <div id="results-note" role="status" hidden></div>
-      <div id="games-tools" hidden>
-        <button type="button" class="solid" id="games-recommend">Get recommendations</button>
+      <div class="row" id="games-tools" hidden>
         <div class="segments wide" id="games-status" role="radiogroup" aria-label="Show"></div>
-        <label><span class="sr">Sort by</span><select class="field" id="games-sort">
-          <option value="recent">Changed last</option><option value="hours">Most hours</option><option value="rating">Best rated</option><option value="released">Release date</option><option value="name">Name</option>
-        </select></label>
+        <select class="field" id="games-sort" aria-label="Sort by">
+          <option value="recent">Recent</option><option value="released">Release</option><option value="rating">Rating</option><option value="hours">Hours</option><option value="name">Name</option>
+        </select>
       </div>
       <ul class="covers" id="games-list"></ul>
-      <div class="empty" id="games-empty" hidden></div>
-      <footer class="foot"><p>Game details from <a href="https://en.wikipedia.org/">Wikipedia</a> (CC BY-SA), Wikidata and Steam.</p></footer>
     </section>
 
-    <section id="view-more" class="more" hidden>
-      <h1>More</h1>
-      <h2>App</h2>
-      <p id="install-note"></p>
-      <button type="button" class="solid" data-install hidden>Install app</button>
-      <h2>Your data</h2>
-      <p id="backup-note"></p>
-      <div class="actions">
-        <button type="button" class="solid" id="save-backup">Save a backup</button>
-        <button type="button" class="plain" id="load-backup">Load a backup</button>
-        <button type="button" class="plain" id="transfer">Copy to another device</button>
-      </div>
-      <input type="file" id="backup-file" accept=".json,application/json" hidden>
-      <h2>Voice timer</h2>
-      <p><a href="#timer">Open the voice timer</a></p>
-      <h2>Manga</h2>
-      <p><a href="#manga">Open the manga list</a></p>
+    <section id="view-menu" class="page" hidden>
+      <h1>Menu</h1>
+      <ul class="menu">
+        <li><a href="#notices">Notifications<b class="unread" data-unread hidden></b></a></li>
+        <li><a href="#timer">Voice timer</a></li>
+        <li><a href="#manga">Manga</a></li>
+        <li><a href="#settings">Settings</a></li>
+      </ul>
     </section>
 
-    <section id="view-timer" class="timer" hidden>
+    <section id="view-notices" class="page" hidden>
+      <h1>Notifications</h1>
+      <label class="switch">On this phone<input type="checkbox" role="switch" id="push"></label>
+      <ul class="notices" id="notices"></ul>
+      <div class="empty" id="notices-empty" hidden></div>
+    </section>
+
+    <section id="view-timer" class="page timer" hidden>
       <h1>Voice timer</h1>
       <p id="timer-clock" role="timer"></p>
       <form id="timer-form">
@@ -151,70 +118,99 @@
           <label>Minutes<input class="field" type="number" id="timer-min" min="0" max="60" inputmode="numeric"></label>
           <label>Seconds<input class="field" type="number" id="timer-sec" min="0" max="59" inputmode="numeric"></label>
         </div>
-        <label>Say the time left every<select class="field" id="timer-every">
+        <label>Speak every<select class="field" id="timer-every">
           <option value="5">5 seconds</option><option value="10">10 seconds</option><option value="15">15 seconds</option><option value="20">20 seconds</option><option value="30">30 seconds</option><option value="60">Minute</option>
         </select></label>
-        <label class="check"><input type="checkbox" id="timer-last">Count the last 10 seconds one by one</label>
+        <label class="switch">Count the last 10 seconds<input type="checkbox" role="switch" id="timer-last"></label>
       </form>
-      <p class="note">You can lock the phone and it keeps talking. Pause and continue from the lock screen. Other music stops while it runs.</p>
+    </section>
+
+    <section id="view-settings" class="page" hidden>
+      <h1>Settings</h1>
+      <div data-install-row hidden>
+        <h2>App</h2>
+        <button type="button" class="solid" data-install>Install app</button>
+      </div>
+      <h2>AniList</h2>
+      <form class="row" id="connect">
+        <input class="field" id="user" name="user" aria-label="AniList username" autocomplete="off" autocapitalize="none" spellcheck="false" required maxlength="80"><button class="solid">Save</button>
+      </form>
+      <div id="collections-block" hidden>
+        <h2>Added collections</h2>
+        <ul class="menu" id="added-collections"></ul>
+      </div>
+      <h2>Backup</h2>
+      <p id="sync-status"></p>
+      <div class="actions">
+        <button type="button" class="plain" id="sync-link">Use on another device</button>
+        <button type="button" class="plain" id="save-backup">Save to a file</button>
+        <button type="button" class="plain" id="load-backup">Load from a file</button>
+      </div>
+      <input type="file" id="backup-file" accept=".json,application/json" hidden>
+      <p class="sources" id="sources"></p>
     </section>
   </main>
 
+  <dialog id="filters-panel" class="side" aria-label="Filters">
+    <form method="dialog"><button class="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
+    <form id="filters" method="dialog">
+      <fieldset id="series-block"><legend>Series</legend><div class="chips" id="series"></div></fieldset>
+      <fieldset><legend>Special</legend><div class="chips" id="version"></div></fieldset>
+      <fieldset><legend>Size and type</legend><div class="chips" id="kind"></div></fieldset>
+      <fieldset><legend>Only</legend><div class="chips" id="only"></div></fieldset>
+      <fieldset><legend>Year</legend><select class="field" id="year" aria-label="Year"></select></fieldset>
+      <fieldset><legend>Order</legend><div class="chips"><label><input type="radio" name="sort" value="new" checked><span>Newest</span></label><label><input type="radio" name="sort" value="old"><span>Oldest</span></label><label><input type="radio" name="sort" value="number"><span>Number</span></label><label><input type="radio" name="sort" value="name"><span>Name</span></label></div></fieldset>
+      <div class="actions"><button type="button" class="plain" id="filters-clear">Clear</button><button class="solid" id="filters-done"></button></div>
+    </form>
+  </dialog>
   <dialog id="detail" aria-labelledby="detail-name">
-    <form method="dialog"><button class="close" aria-label="Close">&times;</button></form>
+    <form method="dialog"><button class="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
     <div id="detail-body"></div>
   </dialog>
   <dialog id="add-collection" aria-labelledby="add-title">
-    <form method="dialog"><button class="close" aria-label="Close">&times;</button></form>
+    <form method="dialog"><button class="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
     <div class="text">
       <h2 id="add-title">Add a collection</h2>
-      <p>Type a series and its Funko Pops are found for you, then checked for new ones every day.</p>
-      <form id="add-form">
-        <label for="collection-name">Series</label>
-        <input class="field" id="collection-name" list="title-list" required minlength="2" maxlength="40" placeholder="Solo Leveling" autocomplete="off">
-        <datalist id="title-list"></datalist>
-        <div class="actions"><button class="solid" id="add-submit">Add</button></div>
-      </form>
-      <div id="added-collections" hidden></div>
+      <form id="add-form"><input class="field" type="search" id="collection-name" aria-label="Series" maxlength="40" placeholder="Solo Leveling" autocomplete="off" enterkeyhint="search"></form>
+      <ul class="results" id="add-titles" hidden></ul>
+      <div id="add-preview" role="status" hidden></div>
     </div>
   </dialog>
   <dialog id="game" aria-labelledby="game-title">
-    <form method="dialog"><button class="close" aria-label="Close">&times;</button></form>
+    <form method="dialog"><button class="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
     <div class="text">
       <h2 id="game-title"></h2>
       <div id="game-facts"></div>
       <form id="game-form">
         <div class="segments" id="game-status" role="radiogroup" aria-label="Where it goes"></div>
         <div class="pair">
-          <label>Hours played<input class="field" type="number" id="game-hours" min="0" max="99999" step="any" inputmode="decimal"></label>
-          <label>My rating<select class="field" id="game-rating"></select></label>
+          <label>Console<select class="field" id="game-platform"></select></label>
+          <label>Rating<select class="field" id="game-rating"></select></label>
         </div>
-        <label>Played on<input class="field" id="game-platform" list="game-platforms" maxlength="60" autocomplete="off" placeholder="Switch, PC, PS5"></label>
-        <datalist id="game-platforms"></datalist>
-        <label>Notes<textarea class="field" id="game-notes" rows="3" maxlength="2000"></textarea></label>
+        <div class="pair">
+          <label>Hours<input class="field" type="number" id="game-hours" min="0" max="99999" step="any" inputmode="decimal"></label>
+          <label>Notes<input class="field" id="game-notes" maxlength="2000" autocomplete="off"></label>
+        </div>
         <div class="actions">
+          <button type="button" class="plain" id="game-remove" hidden>Remove</button>
           <button class="solid" id="game-save"></button>
-          <button type="button" class="quiet" id="game-remove" hidden>Remove</button>
         </div>
       </form>
     </div>
   </dialog>
   <dialog id="recommend" aria-labelledby="recommend-title">
-    <form method="dialog"><button class="close" aria-label="Close">&times;</button></form>
+    <form method="dialog"><button class="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
     <div class="text">
       <h2 id="recommend-title">Get recommendations</h2>
-      <p>Ask an AI chat. The question already describes your list and the genres you like.</p>
-      <label for="wish" id="wish-label"></label>
       <input class="field" id="wish" maxlength="200" autocomplete="off">
       <div class="actions">
         <button type="button" class="solid" data-chat="chatgpt">Ask ChatGPT</button>
         <button type="button" class="solid" data-chat="claude">Ask Claude</button>
-        <button type="button" class="plain" id="copy-question">Copy with my full list</button>
+        <button type="button" class="plain" id="copy-question">Copy question</button>
       </div>
       <h3>Bring the answer back</h3>
-      <p>Tap the link at the end of the answer, share the answer to the Shelf app, or paste it here.</p>
-      <textarea class="field" id="answer" rows="4" aria-label="Answer from the chat"></textarea>
-      <div class="actions"><button type="button" class="solid" id="add-answer">Add to my site</button></div>
+      <textarea class="field" id="answer" rows="3" aria-label="Answer from the chat" placeholder="Paste the answer"></textarea>
+      <div class="actions"><button type="button" class="solid" id="add-answer">Add</button></div>
     </div>
   </dialog>
   <div class="toast" id="toast" role="status"></div>

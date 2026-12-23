@@ -1,5 +1,5 @@
 // The Games view.
-import { $, plural, segments, setMessage } from '../lib/dom.js';
+import { $, segments } from '../lib/dom.js';
 import { openRecommend } from '../lib/recommend.js';
 import { gameCard, replaceBrokenCovers } from './card.js';
 import { closeFinder, initFinder } from './finder.js';
@@ -15,23 +15,22 @@ const SORTS = {
   released: (a, b) => (b.released ?? '').localeCompare(a.released ?? ''),
   name: (a, b) => a.title.localeCompare(b.title),
 };
-let status = 'playing';
+const ALL = 'all';
+let status = ALL;
 
 function draw() {
   const games = allGames();
-  const tabs = Object.entries(STATUSES).map(([s, name]) => [s, games.filter((g) => g.status === s).length, name]).filter(([, count]) => count);
-  if (!tabs.some(([s]) => s === status)) status = tabs[0]?.[0] ?? 'playing';
-  const hours = games.reduce((sum, g) => sum + (g.hours ?? 0), 0);
-  $('games-total').textContent = games.length ? `${plural(games.length, 'game')}${hours ? `, ${plural(Math.round(hours * 10) / 10, 'hour')} played` : ''}` : '';
+  const inTab = (s) => (s === ALL ? games : games.filter((g) => g.status === s));
+  const tabs = [[ALL, 'All'], ...Object.entries(STATUSES)].filter(([s]) => inTab(s).length);
+  if (!tabs.some(([s]) => s === status)) status = ALL;
   $('games-tools').hidden = !games.length;
-  $('games-status').innerHTML = segments('games', tabs.map(([s, count, name]) => [s, `${name} ${count}`]), status);
-  $('games-list').innerHTML = games.filter((g) => g.status === status).sort(SORTS[$('games-sort').value]).map(gameCard).join('');
-  setMessage('games-empty', games.length ? '' : '<p>Search for a game above to start your list. Add what you are playing, finished, want to buy or want to check out.</p>');
+  $('games-status').innerHTML = segments('games', tabs, status);
+  $('games-list').innerHTML = [...inTab(status)].sort(SORTS[$('games-sort').value]).map(gameCard).join('');
 }
 
 let looking = false;
 /** Fills in games that came without details, and checks release dates once a day. */
-async function refreshDetails() {
+export async function refreshGames() {
   const due = allGames().filter(needsDetails);
   if (!due.length || looking) return;
   looking = true;
@@ -43,19 +42,19 @@ async function refreshDetails() {
 
 export function showGames() {
   draw();
-  refreshDetails();
+  refreshGames().catch(() => {});
 }
 
-function showStatus(wanted) {
-  status = wanted;
+function afterAdding() {
+  status = ALL;
   closeFinder();
   showGames();
 }
 
 export function initGames() {
-  offerGames(() => showStatus('check'));
+  offerGames(afterAdding);
   initFinder(openGame);
-  initSheet(showStatus);
+  initSheet(afterAdding);
   replaceBrokenCovers();
   onGamesChange(draw);
   $('games-status').addEventListener('change', (e) => { status = e.target.value; draw(); document.querySelector('[name=games]:checked')?.focus(); });

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { cleanName, isNoise } from '../catalog/title.mjs';
-import { finishOf, seriesOf } from '../catalog/traits.mjs';
+import { finishOf, seriesOf, sizeOf } from '../catalog/traits.mjs';
 import { parseProduct } from '../sources/shopify.mjs';
 import { parseWiki } from '../sources/wiki.mjs';
 import { parseFunkoPage } from '../sources/funko.mjs';
@@ -182,4 +182,18 @@ test('different figures under one box number stay separate, and doubles are not 
   const unnumbered = listing('Naruto Shippuden: Asuma (Chase)');
   assert.equal(merge(once, [unnumbered], '2026-01-02').items.length, 3);
   assert.equal(merge(once, [unnumbered], '2026-01-02').items.filter((i) => i.finish === 'Chase').length, 1);
+});
+
+test('a shop that mixes up two box numbers does not swap their photos', () => {
+  const row = (n, name) => `|-\n!#${n}\n!${name}\n|\n|2024\n|\n|''One Piece''\n`;
+  const saved = merge([], parseWiki(row(1771, 'Nami (Crying)') + row(1772, 'Monkey D. Luffy with Meat')), '2026-01-01').items;
+  const wrong = { ...saved[0], number: 1772, name: 'Nami', from: undefined, images: ['https://shop.com/nami.jpg'] };
+  const { items } = merge(saved, [wrong], '2026-01-02');
+  assert.deepEqual(items.map((i) => i.images.length), [1, 0]);
+});
+
+test('sizes are told apart from names', () => {
+  assert.equal(sizeOf('Pop! Super: Naruto (Baryon Mode)'), 'Super sized');
+  assert.equal(sizeOf('Super Saiyan Goku'), null);
+  assert.equal(sizeOf('Shenron 10"'), 'Jumbo');
 });

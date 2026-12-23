@@ -1,4 +1,4 @@
-// Everything worth keeping, as one object. The backup file and the copy link both use it.
+// Everything worth keeping, as one object. Used by the backup file.
 import { addGames, allGames, cleanGames } from '../games/games.js';
 import { plural, toast } from '../lib/dom.js';
 import { KEYS, load, save } from '../lib/storage.js';
@@ -28,7 +28,7 @@ export function restore(data) {
   const mine = load(KEYS.suggestions, []);
   const others = (Array.isArray(data.suggestions) ? data.suggestions : []).filter((s) => isSuggestion(s) && !mine.some((m) => m.id === s.id));
   if (others.length) save(KEYS.suggestions, [...mine, ...others]);
-  toast('Your shelf is on this device now.');
+  toast('Added to this device.');
   addMissingCollections(data.collections);
 }
 
@@ -36,10 +36,10 @@ export function saveFile() {
   const data = { app: 'shelf', version: 1, saved: new Date().toISOString(), ...snapshot() };
   const link = document.createElement('a');
   link.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' }));
-  link.download = `shelf-backup-${data.saved.slice(0, 10)}.json`;
+  link.download = `kame-house-${data.saved.slice(0, 10)}.json`;
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 10_000);
-  toast(`Backup saved with ${plural(data.have.length + data.want.length, 'mark')} and ${plural(data.games.length, 'game')}. Look in Downloads.`);
+  toast('Saved in Downloads.');
 }
 
 export async function loadFile(file) {
@@ -47,5 +47,5 @@ export async function loadFile(file) {
     const data = JSON.parse(await file.text());
     if (data.app !== 'shelf') throw new Error('Not a backup');
     restore(data);
-  } catch { toast('That file is not a shelf backup.'); }
+  } catch { toast('That file is not a backup from here.'); }
 }

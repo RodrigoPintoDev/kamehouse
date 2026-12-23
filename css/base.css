@@ -28,8 +28,10 @@
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 190px; }
+html { background: var(--page); }
 body { margin: 0; background: var(--page); color: var(--ink); font: 400 16px/1.5 var(--body); }
 h1, p, ul, ol { margin: 0; padding: 0; }
+h1 { font: 400 var(--title)/1.15 var(--display); }
 ul, ol { list-style: none; }
 a { color: inherit; text-underline-offset: 3px; }
 button, input, select, textarea { font: inherit; color: inherit; }
@@ -42,7 +44,7 @@ main { padding: 0 var(--side) 48px; max-width: 1560px; margin: 0 auto; }
 .skip:focus { left: 12px; top: 12px; }
 
 @media (max-width: 720px) {
-  body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+  body { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
 }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }

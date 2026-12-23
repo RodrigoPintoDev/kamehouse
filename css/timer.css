@@ -1,11 +1,7 @@
-.timer { max-width: 460px; padding: 22px 0; }
-.timer h1 { margin: 0; font: 400 var(--title)/1.15 var(--display); }
 #timer-clock { margin: 18px 0; font: 400 clamp(4.5rem, 24vw, 7rem)/1 var(--display); font-variant-numeric: tabular-nums; }
 .timer .actions { margin-bottom: 24px; }
 .timer .solid { min-height: 60px; font-size: 1.15rem; }
 .timer .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .timer label { display: block; margin-top: 14px; font-weight: 700; }
 .timer .field { font-weight: 400; }
-.timer .check { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 500; }
-.timer .check input { width: 22px; height: 22px; accent-color: var(--ink); }
-.timer p.note { margin-top: 14px; color: var(--soft); }
+.timer .switch { display: flex; }

@@ -37,8 +37,9 @@ export function addMarks({ have, want }) {
   return store();
 }
 
-addEventListener('storage', (e) => {
-  if (e.key !== KEYS.marks) return;
+/** After another tab or device changed them. */
+export function reloadMarks() {
   marks = read();
   changed();
-});
+}
+addEventListener('storage', (e) => { if (e.key === KEYS.marks) reloadMarks(); });

@@ -47,7 +47,7 @@ export const outcome = (added, skipped, missing) => `${joined([
 
 export function openRecommend(name) {
   subject = subjects[name];
-  $('wish-label').textContent = subject.ask;
+  $('wish').ariaLabel = subject.ask;
   $('wish').placeholder = subject.example;
   $('recommend').showModal();
 }
@@ -76,7 +76,7 @@ export function initRecommend() {
     if (target.id === 'copy-question') {
       const list = subject.fullList();
       if (list == null) return toast('Your list is still loading. Try again in a moment.');
-      copyText(`${question()}\n\nMy full list:\n\n${list}`, 'Copied with your full list. Paste it in any AI chat.');
+      copyText(`${question()}\n\nMy full list:\n\n${list}`, 'Copied with your full list.');
     }
     if (target.id === 'add-answer' && await addFrom($('answer').value)) { $('answer').value = ''; $('recommend').close(); }
   });

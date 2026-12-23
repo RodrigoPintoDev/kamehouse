@@ -8,6 +8,8 @@ const listeners = [];
 export const onSuggestionsChange = (listener) => listeners.push(listener);
 const store = (list) => { save(KEYS.suggestions, list); listeners.forEach((l) => l()); };
 const saved = () => load(KEYS.suggestions, []);
+/** After another device changed them. */
+export const reloadSuggestions = () => listeners.forEach((l) => l());
 
 /** Leaves out whatever has reached the AniList list since it was suggested. */
 export function getSuggestions(entries = []) {

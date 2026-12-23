@@ -52,11 +52,11 @@ async function toggle() {
   if (isRunning()) return audio.pause();
   if (readForm().total < 5) return toast('Set at least 5 seconds.');
   $('timer-start').disabled = true;
-  $('timer-start').textContent = 'Getting ready';
+  $('timer-start').textContent = 'Loading';
   try {
     await prepare();
     await audio.play();
-    if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: `Timer ${clock(settings.total)}`, artist: 'Shelf', artwork: [{ src: 'icons/512.png', sizes: '512x512', type: 'image/png' }] });
+    if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: `Timer ${clock(settings.total)}`, artist: 'Kame House', artwork: [{ src: 'icons/512.png', sizes: '512x512', type: 'image/png' }] });
   } catch { toast('The voice did not load. Check your connection and try again.'); }
   finally { $('timer-start').disabled = false; draw(); }
 }

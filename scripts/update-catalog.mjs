@@ -3,6 +3,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { franchises } from '../catalog/franchises.mjs';
 import { merge } from '../catalog/merge.mjs';
 import { sources } from '../sources/index.mjs';
+import { findPhotos } from '../sources/photos.mjs';
 
 const FILE = new URL('../data/pops.json', import.meta.url);
 const WEEK_MS = 7 * 864e5;
@@ -27,6 +28,7 @@ if (!incoming.length) {
 }
 const today = new Date().toISOString().slice(0, 10);
 const { items, ignored } = merge(saved.items, incoming, today);
+await findPhotos(items);
 const changed = JSON.stringify(items) !== JSON.stringify(saved.items);
 const stale = !saved.checked || Date.parse(today) - Date.parse(saved.checked) >= WEEK_MS;
 if (changed || stale) await writeFile(FILE, JSON.stringify({ checked: today, items }, null, 1) + '\n');

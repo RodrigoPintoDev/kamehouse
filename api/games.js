@@ -1,4 +1,6 @@
-// Passes game searches on to Steam, which does not let web pages ask it directly.
+// Finds games on Steam, which does not let web pages ask it directly, and among older console games.
+import { searchConsoles } from '../server/consoles.mjs';
+
 const STORE = 'https://store.steampowered.com/api';
 const EXTRAS = /soundtrack|\bost\b|artbook|art book|\bdemo\b|season pass|\bdlc\b|playtest|wallpaper|supporter pack/i;
 const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
@@ -40,11 +42,12 @@ export default async function handler(req, res) {
   const q = String(req.query.q ?? '').trim().slice(0, 80), id = String(req.query.id ?? '');
   if (!q && !/^\d{1,9}$/.test(id)) return res.status(400).json({ error: 'Nothing to look for' });
   try {
-    const games = q ? await search(q) : await details(id);
+    const games = q ? [...searchConsoles(q), ...await search(q).catch(() => [])] : await details(id);
     res.setHeader('cache-control', 'public, s-maxage=86400, stale-while-revalidate=604800');
     return res.status(200).json({ games });
-  } catch {
+  } catch (err) {
+    console.error(err);
     res.setHeader('cache-control', 'no-store');
-    return res.status(502).json({ error: 'Steam did not answer' });
+    return res.status(502).json({ error: 'The search did not work' });
   }
 }

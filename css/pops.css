@@ -1,7 +1,5 @@
 /* The collection, then its orbs. Each orb is an equal share of it. */
-.collections { display: flex; gap: 8px; margin-top: 4px; }
-.collections .segments { flex: 0 1 auto; min-width: 0; }
-.collections .plain { flex: none; min-height: 46px; padding: 0 12px; border-color: var(--line); background: var(--card); }
+#franchises .fresh span::after { content: ''; position: absolute; right: 5px; top: 6px; width: 8px; height: 8px; border-radius: 50%; background: var(--gi); }
 .balls[data-franchise="One Piece"] { --ball: #f7cf6b; --edge: #b98a1d; --star: #a8231c; }
 .balls[data-franchise="Naruto"] { --ball: #f4702a; --edge: #b8430c; --star: #10243e; }
 .progress { padding: 20px 0 26px; }
@@ -17,15 +15,11 @@
 .balls .shine { fill: #fff; opacity: 0; }
 .balls .full .shine { opacity: .65; }
 .tally { margin-top: 16px; font-size: 1.05rem; }
-.tally strong { font: 400 var(--title)/1.1 var(--display); display: block; }
-.meter-note { color: var(--soft); font-size: .9rem; margin-top: 4px; }
+.tally strong { font: 400 var(--title)/1.1 var(--display); }
+.tally span { margin-left: 10px; color: var(--soft); }
 
-/* Filters */
-.filters { position: sticky; top: 0; z-index: 5; display: grid; grid-template-columns: minmax(200px, 1fr) auto auto; gap: 10px; padding: 12px 0; background: var(--page); }
-.series { grid-column: 1 / -1; }
-.selects { display: flex; gap: 8px; }
-.selects select { width: 164px; padding: 0 8px; text-overflow: ellipsis; }
-.count { padding: 6px 0 12px; color: var(--soft); }
+/* Search and filters stay in reach */
+.bar-top { position: sticky; top: 0; z-index: 5; display: grid; grid-template-columns: minmax(200px, 1fr) auto; gap: 10px; padding: 12px 0; margin-bottom: 8px; background: var(--page); }
 
 /* Pops */
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: var(--gap); }
@@ -45,21 +39,10 @@
 .info p { margin-top: 3px; color: var(--soft); font-size: .875rem; line-height: 1.4; }
 .info .version { color: var(--ink); font-weight: 500; }
 
-.foot { margin-top: 44px; color: var(--soft); font-size: .9rem; display: grid; gap: 10px; justify-items: start; }
-.foot .plain { color: var(--ink); }
-
-@media (max-width: 1120px) {
-  .filters { grid-template-columns: 1fr auto; }
-  .selects { grid-column: 1 / -1; }
-  .selects label { flex: 1; min-width: 0; }
-  .selects select { width: 100%; }
-}
-
 @media (max-width: 720px) {
-  .progress { padding: 14px 0 12px; }
-  .filters { grid-template-columns: 1fr; gap: 8px; padding: 8px 0; position: static; }
-  .selects { gap: 6px; }
-  .selects select { font-size: .875rem; padding: 0 4px; }
+  .progress { padding: 14px 0 8px; }
+  .tally { margin-top: 10px; }
+  .bar-top { grid-template-columns: 1fr; gap: 8px; padding: 8px 0; }
   .grid { grid-template-columns: 1fr 1fr; }
   .photo { padding: 10px; }
   .info { padding: 10px 10px 8px; }

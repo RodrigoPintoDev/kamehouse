@@ -15,6 +15,9 @@ function sized(src, width) {
 const policy = (src) => (isWiki(src) ? 'origin' : 'no-referrer');
 const placeholder = (p) => `<span class="none"><b>${p.number ?? 'Pop'}</b>No photo yet</span>`;
 
+/** A small photo on its own. */
+export const thumb = (p) => `<img src="${esc(sized(p.images[0], 200))}" alt="${esc(p.name)}" referrerpolicy="${policy(p.images[0])}">`;
+
 export const photo = (p, width, { lazy = false } = {}) => (p.photos.length
   ? `<img src="${esc(sized(p.photos[0], width))}" data-pop="${esc(p.id)}" data-try="0" data-width="${width}" alt="" referrerpolicy="${policy(p.photos[0])}" decoding="async"${lazy ? ' loading="lazy"' : ''}>`
   : placeholder(p));
@@ -32,3 +35,9 @@ export function replaceBrokenPhotos() {
     } else standIn(target, placeholder(p), { src: sized(p.photos[0], target.dataset.width), policy: policy(p.photos[0]), dataset: { try: 0 } });
   }, true);
 }
+
+/** Every photo side by side, to swipe through. */
+export const gallery = (p, width) => (p.photos.length
+  ? `<div class="slides" tabindex="0" role="group" aria-label="Photos">${p.photos.map((src, i) => `<img src="${esc(sized(src, width))}" data-slide alt="Photo ${i + 1}" referrerpolicy="${policy(src)}" decoding="async"${i > 1 ? ' loading="lazy"' : ''}>`).join('')}</div>`
+  : placeholder(p));
+export { placeholder };

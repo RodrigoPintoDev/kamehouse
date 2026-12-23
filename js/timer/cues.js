@@ -6,7 +6,7 @@ const START_GAP = 3; // seconds the first announcement needs before the next one
 /** The recorded clips that say a time, such as 5 minutes 20. */
 export function clipsFor(left) {
   const minutes = Math.floor(left / 60), seconds = left % 60;
-  if (!minutes) return [`n${seconds}`, 'seconds'];
+  if (!minutes) return seconds % 5 ? [`n${seconds}`, 'seconds'] : [`s${seconds}`];
   return seconds ? [`m${minutes}`, `n${seconds}`] : [`m${minutes}`];
 }
 

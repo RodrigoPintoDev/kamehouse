@@ -1,0 +1,34 @@
+// Works out what is new since last time. Used on the page for the history, and on the server for phone notifications.
+// `state` remembers the last look: { ran, since, seen, dates }.
+const isDay = (date) => date?.length === 10;
+const longDate = (day) => new Date(`${day}T12:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const plain = (p) => [p.name, p.finish, p.chaseFinish?.toLowerCase()].filter(Boolean).join(', ');
+
+export const firstState = (pops, games, today) => ({ ran: today, since: today, seen: pops.filter((p) => p.added === today).map((p) => p.id), dates: datesOf(games) });
+const datesOf = (games) => Object.fromEntries(games.filter((g) => g.checked).map((g) => [g.id, g.released ?? '']));
+
+export function popNews(pops, { since, seen }) {
+  return pops.filter((p) => p.added && (p.added > since || (p.added === since && !seen.includes(p.id))))
+    .map((p) => ({ id: `pop:${p.id}`, at: p.added, title: `New ${p.franchise} Pop`, text: `${plain(p)}${p.number ? `, #${p.number}` : ''}`, image: p.images[0] ?? null, link: '#pops', pop: p.id }));
+}
+
+export function gameNews(games, { ran, dates }, today) {
+  return games.flatMap((g) => {
+    const before = dates[g.id];
+    const notice = { at: today, image: g.cover, link: '#games', game: g.id };
+    if (before == null || !isDay(g.released)) return [];
+    if (g.released > ran && g.released <= today) return [{ ...notice, id: `out:${g.id}`, title: `${g.title} is out`, text: longDate(g.released) }];
+    if (g.released > today && g.released !== before) return [{ ...notice, id: `date:${g.id}:${g.released}`, title: `${g.title} ${isDay(before) ? 'moved to a new date' : 'has a release date'}`, text: longDate(g.released) }];
+    return [];
+  });
+}
+
+export function nextState(pops, games, state, today) {
+  const since = pops.reduce((last, p) => (p.added > last ? p.added : last), state.since);
+  return { ran: today, since, seen: pops.filter((p) => p.added === since).map((p) => p.id), dates: datesOf(games) };
+}
+
+/** Phones get one notification for many Pops, not one each. */
+export const grouped = (news) => (news.length > 3
+  ? [{ title: `${news.length} ${news[0].title.replace(/^New/, 'new').replace(/Pop$/, 'Pops')}`, text: news.map((n) => n.text).join(' · ').slice(0, 300), link: '#notices' }]
+  : news);

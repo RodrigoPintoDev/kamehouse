@@ -1,12 +1,12 @@
 // Turns the announcements into one recording as long as the countdown. A phone keeps playing a recording
 // with the screen locked, like music, while a page that speaks on a timer would be put to sleep.
-const RATE = 16000;
+const RATE = 24000;
 const TAIL_SECONDS = 2; // room for "Time's up"
 let voice;
 
 /** Loads the recorded voice once, as { clip name: samples }. */
 export function loadVoice() {
-  voice ??= Promise.all([fetch('voice/en.wav').then((r) => r.arrayBuffer()), fetch('voice/en.json').then((r) => r.json())]).then(async ([sound, index]) => {
+  voice ??= Promise.all([fetch('voice/en.mp3').then((r) => r.arrayBuffer()), fetch('voice/en.json').then((r) => r.json())]).then(async ([sound, index]) => {
     const samples = (await new OfflineAudioContext(1, 1, RATE).decodeAudioData(sound)).getChannelData(0);
     return Object.fromEntries(Object.entries(index).map(([name, [start, length]]) => [name, Int16Array.from(samples.subarray(start, start + length), (v) => v * 32767)]));
   });
