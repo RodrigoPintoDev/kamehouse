@@ -36,7 +36,7 @@ A shared want list (`wants.html`) has its own random code, which only gives the 
 | `voice` | The recorded English numbers |
 | `js/notices` | What is new, the history and phone notifications |
 | `js/menu` | Settings, installing, online backup and backup files |
-| `art` | The house and the sea in the header |
+| `art` | The painting in the header |
 | `css` | One file per part of the page. Shared pieces are in `components.css` |
 | `catalog` | Cleans titles, recognises versions and merges records. Used by the daily update, the site and the API |
 | `sources` | One reader per kind of source. Add a Shopify shop with one line in `index.mjs` |
