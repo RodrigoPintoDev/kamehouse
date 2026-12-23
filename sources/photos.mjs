@@ -12,6 +12,7 @@ const AT_MOST = 30; // Pops looked up in one run
 const FILES = 'https://cdn.shopify.com/s/files/1';
 const FIGURE = { kind: 'figure', crop: null }, BOX = { kind: 'box', crop: null };
 const KNOWN = {
+  'pop-14-standard': [[`${FILES}/0293/1857/8251/products/goku.png?v=1614756384`]],
   'pop-14-glow': [[`${FILES}/0269/1307/9380/products/dragon-ball-z-super-saiyan-goku-glow-in-the-dark-exclusive-funko-pop-14undiscovered-realm-541220.jpg?v=1708047044`]],
   'pop-156-metallic': [[`${FILES}/0293/1857/8251/products/SuperSaiyanGodSuperSaiyanVegeta.jpg?v=1615361174`]],
   'pop-518-glow': [[`${FILES}/0293/1857/8251/products/Super_Saiyan_2_Gohan_Vinyl_Art_Toys_large_a219aee3-0102-41ad-a64f-4d3b0fe483db.jpg?v=1628667270`]],
