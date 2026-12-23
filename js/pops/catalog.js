@@ -4,7 +4,8 @@ import { customCollections } from './collections.js';
 import { ALL, currentFranchise, seriesName } from './franchises.js';
 
 // The daily update lands in the repo first, so read it there. The copy next to the page is the backup.
-const LISTS = ['https://raw.githubusercontent.com/RodrigoPintoDev/shelf/main/data/pops.json', 'data/pops.json'];
+// The repository is being renamed, so both names have to work.
+const LISTS = [...['shelf', 'kamehouse'].map((repo) => `https://raw.githubusercontent.com/RodrigoPintoDev/${repo}/main/data/pops.json`), 'data/pops.json'];
 const LIST_TIMEOUT_MS = 5000;
 const NEW_FOR_MS = 45 * 864e5;
 let listed = []; // the list that comes with the site

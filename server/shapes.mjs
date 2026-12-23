@@ -4,7 +4,7 @@ import { shapeOf } from '../catalog/photo-shape.mjs';
 
 const SIZE = 160;
 const AT_ONCE = 4; // the wiki turns away anyone who asks for hundreds at once
-const SITE = 'https://shelf-eight-lac.vercel.app/'; // the wiki only serves photos to pages that say who is asking
+const SITE = 'https://mykamehouse.vercel.app/'; // the wiki only serves photos to pages that say who is asking
 
 function small(src) {
   if (src.includes('nocookie.net')) return src.replace('/revision/latest', `/revision/latest/scale-to-width-down/${SIZE}`);

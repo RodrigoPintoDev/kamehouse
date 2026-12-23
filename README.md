@@ -2,7 +2,7 @@
 
 A personal hub: every Dragon Ball, One Piece and Naruto Funko Pop with Have and Want buttons, an AniList anime list, a games list and a voice timer.
 
-Live at https://shelf-eight-lac.vercel.app
+Live at https://mykamehouse.vercel.app
 
 Plain HTML, CSS and JavaScript. There is no build step.
 

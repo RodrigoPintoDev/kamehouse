@@ -74,20 +74,34 @@ async function shareLink() {
   copyText(url, 'Link copied. Open it on your other device, and keep it private.');
 }
 
+const HOME = 'https://mykamehouse.vercel.app';
+/** At the old address, offers to take everything to the new one. */
+function initMove() {
+  if (location.host !== 'shelf-eight-lac.vercel.app') return;
+  $('move').hidden = false;
+  $('move').addEventListener('click', async () => {
+    try {
+      await sendNow();
+      location.href = `${HOME}/${LINK}${sync.key}`;
+    } catch { toast('No connection. Try again in a moment.'); }
+  });
+}
+
 /** Joins the shelf of another device when the page was opened with its link. */
 export async function receiveSync() {
   if (!location.hash.startsWith(LINK)) return;
   const key = location.hash.slice(LINK.length);
   history.replaceState(null, '', `${location.pathname}#pops`);
   if (!/^[\w-]{43}$/.test(key) || key === sync.key) return;
-  if (!confirm('Use the shelf from your other device here? It replaces what is on this one.')) return;
+  const isUsed = ['marks', 'games', 'collections'].some((p) => load(KEYS[p]) != null);
+  if (isUsed && !confirm('Use the list from your other device here? It replaces what is on this one.')) return;
   const before = sync;
   sync = { key, changed: {}, sent: 0, pending: false };
   try {
     if (!await receive()) throw new Error('Empty');
     sync.sent = Date.now();
     remember();
-    toast('This device now has your shelf.');
+    toast('Everything is here.');
   } catch { sync = before; toast('That did not work. Check your connection and open the link again.'); }
 }
 
@@ -95,6 +109,7 @@ export async function receiveSync() {
 export function initSync(received) {
   onReceived = received;
   $('sync-link').addEventListener('click', shareLink);
+  initMove();
   onSave((key) => {
     const part = partOf(key);
     if (applying || !part) return;

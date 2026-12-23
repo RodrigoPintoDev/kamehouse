@@ -3,6 +3,7 @@ import { esc } from '../lib/dom.js';
 import { standIn } from '../lib/images.js';
 import { getPop } from './catalog.js';
 
+export const MAX_SWIPES = 5; // photos on a card, the dialog has them all
 const isWiki = (src) => src.includes('static.wikia.nocookie.net');
 
 function sized(src, width) {
@@ -29,6 +30,16 @@ export function slidesOf(p) {
 /** A small photo on its own. */
 export const thumb = (p) => `<img src="${esc(sized(p.images[0], widthFor(200, p.crop)))}"${cropped(p.crop)} alt="${esc(p.name)}" referrerpolicy="${policy(p.images[0])}">`;
 
+/** The cover, in a strip that fillStrip() adds the other photos to. */
+export const strip = (p, width) => `<span class="strip">${photo(p, width, { lazy: true })}</span>`;
+
+/** Adds the other photos when a finger or mouse reaches the card, so a long list does not load them all. */
+export function fillStrip(el, p, width) {
+  if (el.dataset.full || !p.photos.length) return;
+  el.dataset.full = 'yes';
+  el.insertAdjacentHTML('beforeend', slidesOf(p).slice(1, MAX_SWIPES).map(({ src, crop }) => `<img src="${esc(sized(src, widthFor(width, crop)))}"${cropped(crop)} data-extra alt="" referrerpolicy="${policy(src)}" decoding="async">`).join(''));
+}
+
 export const photo = (p, width, { lazy = false } = {}) => (p.photos.length
   ? `<img src="${esc(sized(p.photos[0], widthFor(width, p.crop)))}"${cropped(p.crop)} data-pop="${esc(p.id)}" data-try="0" data-width="${width}" alt="" referrerpolicy="${policy(p.photos[0])}" decoding="async"${lazy ? ' loading="lazy"' : ''}>`
   : placeholder(p));
@@ -36,6 +47,11 @@ export const photo = (p, width, { lazy = false } = {}) => (p.photos.length
 /** Shops take photos down. Work through the backups before giving up. */
 export function replaceBrokenPhotos() {
   document.addEventListener('error', ({ target }) => {
+    if (target.dataset && 'extra' in target.dataset) {
+      target.closest('.photo')?.querySelector('.dots i:last-child:not(.on)')?.remove();
+      target.remove();
+      return;
+    }
     if (!target.dataset?.pop) return;
     const p = getPop(target.dataset.pop);
     const next = Number(target.dataset.try) + 1;

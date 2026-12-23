@@ -2,10 +2,11 @@
 import { KEYS, load, save } from '../lib/storage.js';
 import { consoleName } from './consoles.js';
 
-export const STATUSES = { playing: 'Playing', want: 'Want', played: 'Played' };
-// There used to be more of them.
-const MOVED = { check: 'want', later: 'want', wish: 'want', done: 'played', dropped: 'played' };
-const upToDate = (g) => (MOVED[g.status] ? { ...g, status: MOVED[g.status], notes: g.status === 'dropped' ? `Dropped. ${g.notes ?? ''}`.trim() : g.notes, platform: consoleName(g.platform ?? '') } : g);
+export const STATUSES = { playing: 'Playing', want: 'Want', played: 'Played', dropped: 'Dropped' };
+const MOVED = { check: 'want', later: 'want', wish: 'want', done: 'played' };
+// There used to be other ones. For a while dropped games were kept as played, with a note.
+const DROPPED = /^Dropped\.\s*/;
+const upToDate = (g) => (g.status === 'played' && DROPPED.test(g.notes) ? { ...g, status: 'dropped', notes: g.notes.replace(DROPPED, '') } : MOVED[g.status] ? { ...g, status: MOVED[g.status], platform: consoleName(g.platform ?? '') } : g);
 export const MAX_RATING = 10;
 const listeners = [];
 export const onGamesChange = (listener) => listeners.push(listener);

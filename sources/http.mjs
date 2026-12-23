@@ -1,4 +1,4 @@
-const HEADERS = { 'user-agent': 'pop-shelf-catalog/1.0' };
+const HEADERS = { 'user-agent': 'pop-catalog/1.0' };
 const TIMEOUT_MS = 20_000;
 const RETRY_AFTER_MS = 3000;
 

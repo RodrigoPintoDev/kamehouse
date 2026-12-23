@@ -1,7 +1,7 @@
 // The Pops view: puts the pieces together and reacts to clicks.
 import { $, plural, setMessage, toast } from '../lib/dom.js';
 import { initAddCollection } from './add-collection.js';
-import { card, refreshMarks } from './card.js';
+import { card, initSwipes, refreshMarks } from './card.js';
 import { allPops, currentPops, getPop, isLoaded, lastAdded, loadCatalog, prepareCatalog } from './catalog.js';
 import { refreshCollections } from './collections.js';
 import { initDetail, openDetail } from './detail.js';
@@ -54,6 +54,7 @@ export async function initPops(onLoaded) {
   onMarksChange(() => { refreshMarks(); drawProgress(); });
   initFilters(drawGrid);
   replaceBrokenPhotos();
+  initSwipes($('grid'), getPop);
   document.addEventListener('click', onClick);
   $('empty').addEventListener('click', (e) => { if (e.target.id === 'clear') { clearFilters(); drawGrid(); } });
   try {

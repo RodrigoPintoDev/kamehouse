@@ -4,7 +4,7 @@ import { firstState, gameNews, grouped, nextState, popNews } from '../js/notices
 import { notify } from '../server/push.mjs';
 import { read, shelvesWith, write } from '../server/store.mjs';
 
-const LIST = 'https://raw.githubusercontent.com/RodrigoPintoDev/shelf/main/data/pops.json';
+const LIST = `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}/data/pops.json`; // updated together with the site
 const PHONE_COLLECTION = 'Dragon Ball'; // the other collections only show up in the site's own history
 
 async function tell(id, pops, today) {

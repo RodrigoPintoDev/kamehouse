@@ -264,7 +264,8 @@
    "exclusive": "Entertainment Earth",
    "year": 2014,
    "images": [
-    "https://static.wikia.nocookie.net/funko/images/1/1b/Goku14gitd.png/revision/latest?cb=20230706202225"
+    "https://static.wikia.nocookie.net/funko/images/1/1b/Goku14gitd.png/revision/latest?cb=20230706202225",
+    "https://cdn.shopify.com/s/files/1/0269/1307/9380/products/dragon-ball-z-super-saiyan-goku-glow-in-the-dark-exclusive-funko-pop-14undiscovered-realm-541220.jpg?v=1708047044"
    ],
    "url": null,
    "added": null,
@@ -3033,7 +3034,8 @@
    "exclusive": "GameStop",
    "year": 2018,
    "images": [
-    "https://static.wikia.nocookie.net/funko/images/d/d1/Ss2518gitd.png/revision/latest?cb=20230728041201"
+    "https://static.wikia.nocookie.net/funko/images/d/d1/Ss2518gitd.png/revision/latest?cb=20230728041201",
+    "https://cdn.shopify.com/s/files/1/0293/1857/8251/products/Super_Saiyan_2_Gohan_Vinyl_Art_Toys_large_a219aee3-0102-41ad-a64f-4d3b0fe483db.jpg?v=1628667270"
    ],
    "url": null,
    "added": null,
@@ -5580,7 +5582,12 @@
    "added": null,
    "chaseFinish": null,
    "size": null,
-   "crop": null,
+   "crop": [
+    33.9,
+    0.7,
+    1.4,
+    49.5
+   ],
    "glow": null
   },
   {
@@ -10801,13 +10808,20 @@
    "finish": "Flocked",
    "exclusive": "Funko Shop",
    "year": 2025,
-   "images": [],
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0678/0721/5889/files/1430.png?v=1765660290"
+   ],
    "url": null,
    "added": null,
    "preorder": false,
    "chaseFinish": null,
    "size": null,
-   "crop": null,
+   "crop": [
+    12.6,
+    0,
+    12.6,
+    51.4
+   ],
    "glow": null
   },
   {
@@ -20321,7 +20335,9 @@
    "finish": null,
    "exclusive": null,
    "year": 2026,
-   "images": [],
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0250/0077/1659/files/loungingBeerus_001.jpg?v=1793918762"
+   ],
    "url": null,
    "added": null,
    "chaseFinish": null,
@@ -20341,7 +20357,9 @@
    "chaseFinish": null,
    "exclusive": null,
    "year": 2026,
-   "images": [],
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0250/0077/1659/files/monster.webp?v=1796222273"
+   ],
    "url": null,
    "added": null,
    "size": null,
@@ -20873,14 +20891,19 @@
    "finish": "Chase",
    "exclusive": null,
    "year": null,
-   "images": [],
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0035/0253/8870/files/TT---WebProduct-2048x2048-6594.jpg?v=1796781892"
+   ],
    "url": "https://www.thetoytemple.com/products/funko-pop-super-vegeta-dragon-ball-z-2646-common-and-chase-bundle-pre-order",
    "added": null,
    "preorder": true,
    "chaseFinish": null,
    "size": null,
    "crop": null,
-   "glow": null
+   "glow": {
+    "src": "https://cdn.shopify.com/s/files/1/0035/0253/8870/files/TT---WebProduct-2048x2048-6594.jpg?v=1796781892",
+    "crop": []
+   }
   },
   {
    "id": "pop-2646-standard",
