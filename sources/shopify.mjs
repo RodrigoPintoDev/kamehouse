@@ -34,11 +34,15 @@ function boxNumber(title, body, shop) {
 }
 
 const PHOTOS = 6;
+const SIGNED = /signed|autograph|\bpsa\b|graded|gem mint/i; // one person's copy in a case
 const fileOf = (src) => src.split('?')[0].split('/').pop();
 
 /** Every photo of the figure itself. A chase bundle shows both versions, and the file names say which is which. */
 function photosOf(product, title, finish) {
-  const all = (product.images ?? []).map((i) => i.src);
+  if (SIGNED.test(title)) return [];
+  const every = (product.images ?? []).map((i) => i.src);
+  const figures = every.filter((src) => !/shirt/i.test(fileOf(src)));
+  const all = figures.length ? figures : every;
   const ofChase = all.filter((src) => /chase/i.test(fileOf(src)));
   const bundle = /bundle|chance/i.test(title);
   const right = finish === CHASE ? (ofChase.length || bundle ? ofChase : all) : all.filter((src) => !ofChase.includes(src));

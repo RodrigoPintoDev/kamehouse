@@ -15,6 +15,7 @@ export const createRecord = (known) => ({
   images: [],
   url: null,
   from: 'shop', // shop, funko or wiki: how far the merge trusts it
+  premium: false, // Funko's larger line, which reuses the names of older Pops
   onlyVersion: false,
   sharedNumber: false, // the wiki lists different figures under this box number
   ...known,

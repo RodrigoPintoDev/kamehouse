@@ -46,7 +46,15 @@ export function initDetail() {
   // Shops take photos down. The ones that are gone are left out.
   $('detail').addEventListener('error', ({ target }) => {
     if (!('slide' in (target.dataset ?? {}))) return;
+    // A dropped connection looks the same as a photo that is gone, so ask twice more.
+    const tries = Number(target.dataset.slide);
+    if (tries < 2) {
+      target.dataset.slide = tries + 1;
+      setTimeout(() => { target.src = target.src; }, 1500 * (tries + 1));
+      return;
+    }
     const all = slides();
+    if (!all?.contains(target)) return;
     target.remove();
     if (!all.children.length) all.outerHTML = placeholder(getPop($('detail-body').dataset.id));
     drawPosition();

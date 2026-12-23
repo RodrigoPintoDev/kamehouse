@@ -1,4 +1,5 @@
 // Collections added on this device. The server finds the Pops, and this keeps them, so ids and marks stay put.
+import { arrangePhotos } from '../../catalog/arrange.mjs';
 import { merge } from '../../catalog/merge.mjs';
 import { KEYS, load, save } from '../lib/storage.js';
 
@@ -13,9 +14,10 @@ async function lookUp(query) {
 }
 
 /** Reads a collection again and folds what is new into what is already saved. */
-async function read(name, saved = []) {
-  const { slug, records } = await lookUp(`?name=${encodeURIComponent(name)}`);
-  return { name, slug, checked: today(), items: merge(saved, records, today(), `${slug}-`).items };
+async function read(name, saved = [], known = {}) {
+  const { slug, records, shapes: fresh = {} } = await lookUp(`?name=${encodeURIComponent(name)}`);
+  const shapes = { ...known, ...fresh };
+  return { name, slug, checked: today(), shapes, items: arrangePhotos(merge(saved, records, today(), `${slug}-`).items, shapes) };
 }
 
 /** Looks a collection up without adding it. */
@@ -41,7 +43,7 @@ export const removeCollection = (name) => save(KEYS.collections, all().filter((c
 /** Once a day, looks for new Pops in every added collection. Returns whether anything was read. */
 export async function refreshCollections() {
   const due = all().filter((c) => c.checked !== today());
-  const fresh = (await Promise.allSettled(due.map((c) => read(c.name, c.items)))).flatMap((r) => r.value ?? []);
+  const fresh = (await Promise.allSettled(due.map((c) => read(c.name, c.items, c.shapes)))).flatMap((r) => r.value ?? []);
   // Collections may have been added or removed while waiting.
   if (fresh.length) save(KEYS.collections, all().map((c) => fresh.find((f) => f.name === c.name) ?? c));
   return fresh.length > 0;

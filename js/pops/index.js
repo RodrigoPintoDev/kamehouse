@@ -6,7 +6,7 @@ import { allPops, currentPops, getPop, isLoaded, lastAdded, loadCatalog, prepare
 import { refreshCollections } from './collections.js';
 import { initDetail, openDetail } from './detail.js';
 import { applyFilters, clearFilters, drawFilters, initFilters } from './filters.js';
-import { drawDots, drawFranchises, initFranchises } from './franchises.js';
+import { ALL, drawDots, drawFranchises, initFranchises } from './franchises.js';
 import { onMarksChange, toggleMark } from './marks.js';
 import { replaceBrokenPhotos } from './photo.js';
 import { drawProgress } from './progress.js';
@@ -63,6 +63,14 @@ export async function initPops(onLoaded) {
   } catch {
     setMessage('empty', '<p>The Pop list did not load. Check your connection, then reload the page.</p>');
   }
+}
+
+/** Everything wanted, from every collection. */
+export function showWanted() {
+  drawFranchises(ALL);
+  clearFilters();
+  document.querySelector('[name=status][value=want]').checked = true;
+  showPops();
 }
 
 export function showPops() {

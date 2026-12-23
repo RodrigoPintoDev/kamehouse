@@ -1,7 +1,7 @@
 // Adding a collection: pick a series, look at what was found, then add it.
 import { $, closeOnOutsideTap, esc, fold, plural, setMessage, toast } from '../lib/dom.js';
 import { customCollections, findCollection, keepCollection, suggestTitles } from './collections.js';
-import { builtIn } from './franchises.js';
+import { ALL, builtIn } from './franchises.js';
 import { thumb } from './photo.js';
 
 const TITLES = 7;
@@ -10,7 +10,7 @@ const SPARE = 6; // in case a shop took some down
 let found;
 let asked = 0;
 
-const isAdded = (name) => [...builtIn, ...customCollections().map((c) => c.name)].some((n) => fold(n) === fold(name));
+const isAdded = (name) => [ALL, ...builtIn, ...customCollections().map((c) => c.name)].some((n) => fold(n) === fold(name));
 
 async function drawTitles() {
   const text = $('collection-name').value.trim();

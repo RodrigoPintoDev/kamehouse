@@ -11,12 +11,13 @@ import { initSettings, showSettings } from './menu/settings.js';
 import { initSync, receiveSync } from './menu/sync.js';
 import { checkNews, drawUnread, initNotices, showNotices } from './notices/index.js';
 import { allPops } from './pops/catalog.js';
-import { collectionsChanged, initPops, showPops } from './pops/index.js';
+import { collectionsChanged, initPops, showPops, showWanted } from './pops/index.js';
 import { reloadMarks } from './pops/marks.js';
 import { initTimer, showTimer } from './timer/index.js';
 
 const VIEWS = {
   pops: { view: 'view-pops', tab: 'pops', show: showPops },
+  wants: { view: 'view-pops', tab: 'pops', show: showWanted },
   anime: { view: 'view-list', tab: 'anime', show: () => showList('anime') },
   games: { view: 'view-games', tab: 'games', show: showGames },
   menu: { view: 'view-menu', tab: 'menu', show() {} },
@@ -60,6 +61,6 @@ const ready = initPops(news);
 addEventListener('hashchange', route);
 route();
 await ready;
-if (current === 'pops') showPops();
+if (['pops', 'wants'].includes(current)) VIEWS[current].show();
 await Promise.allSettled([refreshGames(), checkLists()]);
 news();

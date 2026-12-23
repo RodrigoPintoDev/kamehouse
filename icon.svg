@@ -1,1 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#ffb51f"/><g fill="#c62a1c"><path id="s" d="M36 24l3.500 8 8.500.700-6.500 5.600 2 8.400-7.500-4.500-7.500 4.500 2-8.400L24 32.700l8.500-.700z"/><use href="#s" x="28"/><use href="#s" y="28"/><use href="#s" x="28" y="28"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <clipPath id="tile"><rect width="512" height="512" rx="112"/></clipPath>
+  <g clip-path="url(#tile)">
+    <path fill="#8fd3e8" d="M-100-100h712v712h-712z"/>
+    <circle cx="404" cy="104" r="40" fill="#ffb51f"/>
+    <path fill="#1b4b9b" d="M-100 372h712v240h-712z"/>
+    <path fill="#f6dc9a" d="M52 404c20-46 104-66 204-66s184 20 204 66c-52 26-356 26-408 0z"/>
+    <!-- palm -->
+    <path fill="none" stroke="#8a5a2b" stroke-width="16" stroke-linecap="round" d="M414 366c4-54-4-96-22-134"/>
+    <path fill="#2f9e58" d="M392 236c-30-26-62-24-80 0 28-8 52-6 80 0zM392 236c-16-38-46-50-72-40 28 6 50 18 72 40zM392 236c2-36 28-56 60-52-26 12-44 28-60 52zM392 236c30-20 62-10 74 18-26-14-46-20-74-18z"/>
+    <!-- house -->
+    <path fill="#fbe3dc" d="M126 246h236v122H126z"/>
+    <path fill="#c62a1c" d="M92 258c26-14 42-38 54-76h196c12 38 28 62 54 76z"/>
+    <path fill="#fbe3dc" d="M190 186l54-56 54 56z"/>
+    <path fill="#c62a1c" d="M160 194c34-14 62-44 84-88 22 44 50 74 84 88l-14 14c-28-12-52-32-70-58-18 26-42 46-70 58z"/>
+    <path fill="#10243e" d="M218 368v-42a26 26 0 0 1 52 0v42z"/>
+    <text x="244" y="290" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="34" letter-spacing="3" fill="#c62a1c">KAME</text>
+    <circle cx="170" cy="322" r="18" fill="#10243e"/><circle cx="318" cy="322" r="18" fill="#10243e"/>
+    <path fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" d="M60 446c20-12 40-12 60 0s40 12 60 0M300 456c20-12 40-12 60 0s40 12 60 0"/>
+  </g>
+</svg>

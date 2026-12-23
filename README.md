@@ -10,7 +10,7 @@ Plain HTML, CSS and JavaScript. There is no build step.
 
 `.github/workflows/update-catalog.yml` runs `npm run update` every morning. It reads the Funko Wiki tables, the pages for each series on funko.com and the public product feeds of five shops, merges them into `data/pops.json` and commits any change. The site reads the list from this repo, so changes show up without a new deploy; the copy deployed with the site is the backup. If a source is down, the entries it supplied stay as they were.
 
-`sources/photos.mjs` then searches one more shop for Pops that still have no photo.
+`scripts/photos.mjs` then looks at the pixels of every new photo to tell figures from boxes, picks the cover, crops boxes away and searches one more shop for missing and glow-in-the-dark photos.
 
 Entries are never deleted and ids never change, so saved marks keep working.
 

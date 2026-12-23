@@ -1,7 +1,7 @@
 // The meter at the top. Each collection has its own set of orbs, and each orb is an equal share of it.
 import { $ } from '../lib/dom.js';
 import { currentPops } from './catalog.js';
-import { currentFranchise } from './franchises.js';
+import { ALL, currentFranchise } from './franchises.js';
 import { markOf } from './marks.js';
 
 const range = (n) => Array.from({ length: n }, (_, i) => i);
@@ -47,7 +47,7 @@ const orb = (emblem, i) => `<li><svg viewBox="0 0 100 100">
     <ellipse class="shine" cx="31" cy="22" rx="11" ry="6" transform="rotate(-38 31 22)"/></svg></li>`;
 
 export function drawProgress() {
-  const franchise = currentFranchise(), { count: orbs, emblem } = METERS[franchise] ?? ADDED;
+  const franchise = currentFranchise(), { count: orbs, emblem } = METERS[franchise === ALL ? 'Dragon Ball' : franchise] ?? ADDED;
   if ($('balls').dataset.franchise !== franchise) {
     $('balls').dataset.franchise = franchise;
     $('balls').innerHTML = range(orbs).map((i) => orb(emblem(i), i)).join('');

@@ -1,3 +1,5 @@
+import { arrangePhotos } from '../catalog/arrange.mjs';
+import { shapeOf } from '../catalog/photo-shape.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { cleanName, isNoise } from '../catalog/title.mjs';
@@ -196,4 +198,29 @@ test('sizes are told apart from names', () => {
   assert.equal(sizeOf('Pop! Super: Naruto (Baryon Mode)'), 'Super sized');
   assert.equal(sizeOf('Super Saiyan Goku'), null);
   assert.equal(sizeOf('Shenron 10"'), 'Jumbo');
+});
+
+test('the card shows a figure on its own, and a glowing Pop also its glow', () => {
+  const [item] = arrangePhotos([{ id: 'a', number: 1, franchise: 'X', finish: 'Glow', images: ['box', 'both', 'figure'] }], {
+    box: { kind: 'box' }, both: { kind: 'both', crop: [0, 0, 0, 50], glow: [0, 0, 0, 50] }, figure: { kind: 'figure' },
+  });
+  assert.deepEqual([item.images[0], item.crop, item.glow], ['figure', null, { src: 'both', crop: [0, 0, 0, 50] }]);
+});
+
+test('a figure next to its box is found in the pixels', () => {
+  const w = 100, h = 60, pixels = new Uint8Array(w * h * 3).fill(255);
+  const paint = (x, y) => pixels.fill(90, (y * w + x) * 3, (y * w + x) * 3 + 3).fill(200, (y * w + x) * 3, (y * w + x) * 3 + 1);
+  for (let y = 5; y < 55; y++) for (let x = 5; x < 43; x++) paint(x, y);
+  for (let y = -20; y <= 20; y++) for (let x = -14; x <= 14; x++) if ((x / 14) ** 2 + (y / 20) ** 2 <= 1) paint(75 + x, 30 + y);
+  const { kind, crop } = shapeOf(pixels, w, h);
+  assert.equal(kind, 'both');
+  assert.ok(crop[3] > 50, 'the box on the left is cut off');
+});
+
+test('a listing without a box number does not change the photo of an older Pop with that name', () => {
+  const saved = [{ id: 'pop-707-standard', franchise: 'Dragon Ball', number: 707, name: 'Bulma', series: 'Dragon Ball', line: 'Pop', finish: null, year: 2019, images: ['right'], url: null }];
+  const shop = { franchise: 'Dragon Ball', number: null, name: 'Bulma', series: 'Dragon Ball', line: 'Pop', finish: null, images: ['wrong'], from: 'shop' };
+  assert.deepEqual(merge(saved, [shop], '2026-12-23').items.map((i) => i.images), [['right']]);
+  const premium = { ...shop, itemNo: '96703', from: 'funko', premium: true };
+  assert.equal(merge(saved, [premium], '2026-12-23').items.length, 2);
 });

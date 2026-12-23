@@ -7,8 +7,8 @@
   "scope": "/",
   "display": "standalone",
   "launch_handler": { "client_mode": "navigate-existing" },
-  "background_color": "#d5ebdf",
-  "theme_color": "#d5ebdf",
+  "background_color": "#0f2229",
+  "theme_color": "#0f2229",
   "icons": [
     { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" },
     { "src": "icons/192.png", "sizes": "192x192", "type": "image/png" },

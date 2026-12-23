@@ -16,7 +16,8 @@ const FRANCHISES = {
   Naruto: { Naruto: ['Naruto', 'Classic'], Shippuden: ['Naruto Shippuden', 'Shippuden'], Boruto: ['Boruto', 'Boruto'] },
 };
 export const builtIn = Object.keys(FRANCHISES);
-const names = () => [...builtIn, ...customCollections().map((c) => c.name)];
+export const ALL = 'All'; // every collection together
+const names = () => [ALL, ...builtIn, ...customCollections().map((c) => c.name)];
 let current = names().includes(load(KEYS.franchise)) ? load(KEYS.franchise) : builtIn[0];
 
 export const currentFranchise = () => current;

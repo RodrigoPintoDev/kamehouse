@@ -63,7 +63,8 @@ function matchByName(items, p) {
   const named = items.filter((i) => i.line === p.line && nameKey(i.name) === key
     && (!i.series || !p.series || i.series === p.series)
     && (p.line === 'Pop' ? isChase(i) === isChase(p) : sameFinish(i, p)));
-  if (named.length) return named.at(-1);
+  const isNow = (i) => !i.year || i.year >= new Date().getFullYear();
+  if (named.length) return p.premium && !isNow(named.at(-1)) ? null : named.at(-1);
   if (p.from === 'funko') {
     // Funko leaves out box numbers and shortens names. If just one recent Pop has all these words, it is that one.
     const words = key.split(' ');

@@ -1,7 +1,7 @@
 // Loads the Pop list and knows how to describe a Pop in words.
 import { fold, joined } from '../lib/dom.js';
 import { customCollections } from './collections.js';
-import { currentFranchise, seriesName } from './franchises.js';
+import { ALL, currentFranchise, seriesName } from './franchises.js';
 
 // The daily update lands in the repo first, so read it there. The copy next to the page is the backup.
 const LISTS = ['https://raw.githubusercontent.com/RodrigoPintoDev/shelf/main/data/pops.json', 'data/pops.json'];
@@ -13,7 +13,7 @@ let byId = new Map();
 
 export const isLoaded = () => pops.length > 0;
 /** The Pops of the collection on screen. */
-export const currentPops = () => pops.filter((p) => p.franchise === currentFranchise());
+export const currentPops = () => (currentFranchise() === ALL ? pops : pops.filter((p) => p.franchise === currentFranchise()));
 export const allPops = () => pops;
 /** When each collection last got a new Pop. */
 export function lastAdded() {
@@ -60,11 +60,12 @@ export function prepareCatalog() {
   const items = [...listed, ...customCollections().flatMap((c) => c.items)];
   const boxOf = (p) => `${p.franchise} ${p.number}`;
   const photosByNumber = new Map();
-  for (const p of items) if (p.images.length && !photosByNumber.has(boxOf(p))) photosByNumber.set(boxOf(p), p.images);
+  for (const p of items) if (p.images.length && !photosByNumber.has(boxOf(p))) photosByNumber.set(boxOf(p), p);
   pops = items.map((p) => {
     // A version without its own photo borrows one from another version with the same box number.
     const borrowed = !p.images.length && p.number ? photosByNumber.get(boxOf(p)) : null;
-    return { ...p, photos: borrowed ?? p.images, borrowedPhoto: Boolean(borrowed), text: searchText(p) };
+    const { images: photos, crop } = borrowed ?? p;
+    return { ...p, photos, crop, borrowedPhoto: Boolean(borrowed), text: searchText(p) };
   });
   estimateRelease(pops);
   byId = new Map(pops.map((p) => [p.id, p]));

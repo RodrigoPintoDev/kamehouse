@@ -114,5 +114,5 @@ export function initFilters(onChange) {
   $('status').addEventListener('change', onChange);
   $('filters').addEventListener('change', onChange);
   $('filters-open').addEventListener('click', () => $('filters-panel').showModal());
-  $('filters-clear').addEventListener('click', () => { clearFilters(); onChange(); });
+  $('filters-clear').addEventListener('click', () => { clearFilters(); onChange(); $('filters-panel').close(); });
 }

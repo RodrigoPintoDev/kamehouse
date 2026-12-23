@@ -66,6 +66,11 @@ export function merge(saved, incoming, today, prefix = '') {
   for (let p of incoming) {
     let entry = findMatch(items, p);
     if (entry === IGNORE) { ignored.push(p); continue; }
+    // A shop that leaves out the box number may sell another figure with the same name.
+    if (entry?.number && p.number == null && p.from === 'shop') {
+      if (!entry.images.length) entry.images.push(...p.images);
+      continue;
+    }
     if (entry) updateEntry(entry, p);
     else {
       // Another version of a figure goes by the name it already has here.

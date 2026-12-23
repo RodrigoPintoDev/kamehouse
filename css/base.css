@@ -1,29 +1,23 @@
 /* Colours, type and defaults for the whole site. */
 :root {
-  color-scheme: light dark;
-  --page: #d5ebdf;
-  --card: #ffffff;
-  --ink: #10243e;
-  --soft: #46596b;
-  --line: #a9cbbb;
+  color-scheme: dark;
+  --page: #0f2229; /* also in site.webmanifest and index.html */
+  --card: #1a333b;
+  --ink: #edf6f0;
+  --soft: #a9c2bd;
+  --line: #35545b;
   --gi: #f4702a;
-  --blue: #1b4b9b;
-  --on-blue: #ffffff;
+  --blue: #8db8ff;
+  --on-blue: #0f2229;
   --ball: #ffb51f;
   --star: #c62a1c;
   --photo: #ffffff;
   --display: "Dela Gothic One", "Arial Black", sans-serif;
   --body: "M PLUS 2", system-ui, sans-serif;
-  --navy: #10243e; /* stays dark in both themes, for text on bright colours */
+  --navy: #10243e; /* for text on bright colours */
   --title: clamp(1.7rem, 5vw, 2.7rem);
   --gap: clamp(13px, 1.6vw, 18px);
   --side: max(clamp(14px, 4vw, 48px), env(safe-area-inset-left));
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --page: #0f2229; --card: #1a333b; --ink: #edf6f0; --soft: #a9c2bd; --line: #35545b;
-    --blue: #8db8ff; --on-blue: #0f2229; --photo: #f4f8f5;
-  }
 }
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }

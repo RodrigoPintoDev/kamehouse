@@ -34,6 +34,10 @@
 .photo:has(.none) .no { display: none; }
 .no { position: absolute; left: 0; top: 0; min-width: 52px; padding: 5px 10px; background: var(--navy); color: #fff; font: 400 .95rem/1.2 var(--display); border-bottom-right-radius: 10px; }
 .flag { position: absolute; right: 8px; top: 8px; padding: 2px 9px; border-radius: 5px; background: var(--ball); color: var(--navy); font-size: .8rem; font-weight: 700; }
+.dots { position: absolute; left: 0; right: 0; bottom: 6px; display: flex; justify-content: center; gap: 4px; }
+.dots i { width: 6px; height: 6px; border-radius: 50%; background: #b9cdc3; }
+.dots i:first-child { background: #10243e; }
+.photo:has(.none) .dots { display: none; }
 .info { flex: 1; padding: 12px 12px 10px; }
 .info h2 { margin: 0; font-size: 1rem; line-height: 1.3; font-weight: 700; overflow-wrap: anywhere; }
 .info p { margin-top: 3px; color: var(--soft); font-size: .875rem; line-height: 1.4; }

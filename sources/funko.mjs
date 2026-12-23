@@ -27,6 +27,7 @@ export function parseFunkoPage(html, franchise) {
         series: seriesOf(name, franchise) ?? (franchise.series.length === 1 ? franchise.series[0][1] : null),
         line: /bitty/i.test(name) ? 'Bitty Pop' : separateLineOf(name) ?? lineOf(name),
         finish: finishOf(name),
+        premium: /premium/i.test(`${name} ${item['@id']}`),
         preorder: /preorder|presale/i.test(item.offers?.availability ?? ''),
         images: [].concat(item.image ?? []).slice(0, 1),
         url: item['@id'],
