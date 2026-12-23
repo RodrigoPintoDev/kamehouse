@@ -10,9 +10,16 @@ const SOURCES = /^https:\/\/(cdn\.shopify\.com|static\.wikia\.nocookie\.net|([\w
 const pathOf = (id) => `${FOLDER}${id}.webp`;
 export const isPopId = (id) => typeof id === 'string' && /^[a-z0-9-]{1,120}$/.test(id);
 
+/** The cover, or else the next photo that can be copied. */
 async function cover({ images, crop }) {
-  const photo = sharp(await download(images[0], WIDTH)).flatten({ background: '#fff' });
-  if (crop?.length) {
+  let original, used;
+  for (const src of images.filter((i) => SOURCES.test(i))) {
+    original = await download(src, WIDTH).catch(() => null);
+    if (original) { used = src; break; }
+  }
+  if (!original) throw new Error('No photo could be copied');
+  const photo = sharp(original).flatten({ background: '#fff' });
+  if (crop?.length && used === images[0]) {
     const { width, height } = await photo.metadata();
     const [top, right, bottom, left] = crop.map((v) => v / 100);
     photo.extract({ left: Math.round(width * left), top: Math.round(height * top), width: Math.round(width * (1 - left - right)), height: Math.round(height * (1 - top - bottom)) });
@@ -33,7 +40,7 @@ async function keptIds() {
 /** Copies the photos that are not kept yet, until time is up. The rest follow the next day. */
 export async function keepPhotos(pops, budgetMs) {
   const end = Date.now() + budgetMs, kept = await keptIds();
-  const queue = pops.filter((p) => isPopId(p.id) && !kept.has(p.id) && SOURCES.test(p.images?.[0]));
+  const queue = pops.filter((p) => isPopId(p.id) && !kept.has(p.id) && p.images?.length);
   let count = 0;
   await Promise.all(Array.from({ length: AT_ONCE }, async () => {
     while (queue.length && Date.now() < end) {
