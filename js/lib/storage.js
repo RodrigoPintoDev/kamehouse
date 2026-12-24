@@ -1,7 +1,7 @@
 // Everything the site remembers in this browser.
 export const KEYS = {
   marks: 'shelf:marks', collections: 'shelf:collections', user: 'shelf:anilist', suggestions: 'shelf:suggestions', games: 'shelf:games', timer: 'shelf:timer', notices: 'shelf:notices', owned: 'shelf:owned', shared: 'shelf:shared', // backed up
-  franchise: 'shelf:franchise', lists: 'shelf:anilist-data', asked: 'shelf:asked', labels: 'shelf:labels', sync: 'shelf:sync', looked: 'shelf:looked', // only here
+  franchise: 'shelf:franchise', lists: 'shelf:anilist-data', asked: 'shelf:asked', labels: 'shelf:labels', sync: 'shelf:sync', looked: 'shelf:looked', tabs: 'shelf:tabs', // only here
 };
 const listeners = [];
 /** Calls `listener(key)` after something was saved on this device. */

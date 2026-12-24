@@ -19,7 +19,7 @@ export async function loadOffers(p, only) {
   const list = document.getElementById('offers');
   let html;
   try {
-    const res = await fetch(`api/prices?${new URLSearchParams({ name: p.name, number: p.number ?? '', finish: p.finish ?? '', look: p.chaseFinish ?? '', only: only ? '1' : '' })}`);
+    const res = await fetch(`api/prices?${new URLSearchParams({ name: p.name, from: p.franchise, number: p.number ?? '', finish: p.finish ?? '', look: p.chaseFinish ?? '', only: only ? '1' : '' })}`);
     if (!res.ok) throw new Error(res.status);
     html = (await res.json()).offers.map(row).join('') || '<li>None found on Vinted or OLX.</li>';
   } catch { html = '<li>The prices did not load.</li>'; }

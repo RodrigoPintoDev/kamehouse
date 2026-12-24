@@ -1,12 +1,13 @@
 // The notification history, and the switch for notifications on the phone.
 import { $, esc, segments, setMessage, toast } from '../lib/dom.js';
 import { KEYS, load, save } from '../lib/storage.js';
+import { lastTab, rememberTab } from '../lib/tabs.js';
 import { coverAddress } from '../games/card.js';
 import { ask, sendNow } from '../menu/sync.js';
 import { PUSH_PUBLIC_KEY } from './key.js';
 import { CATEGORIES, firstState, gameNews, nextState, popNews, premieres, releaseNews, waitingFor, withNews } from './news.js';
 
-let category = 'all';
+let category = Object.hasOwn(CATEGORIES, lastTab('alerts', '')) ? lastTab('alerts') : 'all';
 const today = () => new Date().toISOString().slice(0, 10);
 const stored = () => load(KEYS.notices, { list: [], read: null, state: null });
 const dayText = (day) => new Date(`${day}T12:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
@@ -80,7 +81,7 @@ async function turnOff() {
 
 export function initNotices() {
   drawUnread();
-  $('notice-kinds').addEventListener('change', ({ target }) => { category = target.value; drawList(stored().list); });
+  $('notice-kinds').addEventListener('change', ({ target }) => { category = target.value; rememberTab('alerts', category); drawList(stored().list); });
   $('push').addEventListener('change', async ({ target }) => {
     target.disabled = true;
     try { await (target.checked ? turnOn() : turnOff()); } catch {

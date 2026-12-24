@@ -1,5 +1,6 @@
 // The Games view.
 import { $, segments } from '../lib/dom.js';
+import { lastTab, rememberTab } from '../lib/tabs.js';
 import { openRecommend } from '../lib/recommend.js';
 import { gameCard, replaceBrokenCovers } from './card.js';
 import { closeFinder, initFinder } from './finder.js';
@@ -16,13 +17,14 @@ const SORTS = {
   name: (a, b) => a.title.localeCompare(b.title),
 };
 const ALL = 'all';
-let status = ALL;
+let status = lastTab('games', ALL);
 
 function draw() {
   const games = allGames();
   const inTab = (s) => (s === ALL ? games : games.filter((g) => g.status === s));
   const tabs = [[ALL, 'All'], ...Object.entries(STATUSES)].filter(([s]) => inTab(s).length);
   if (!tabs.some(([s]) => s === status)) status = ALL;
+  rememberTab('games', status);
   $('games-tools').hidden = !games.length;
   $('games-status').innerHTML = segments('games', tabs, status);
   $('games-list').innerHTML = [...inTab(status)].sort(SORTS[$('games-sort').value]).map(gameCard).join('');
@@ -58,7 +60,8 @@ export function initGames() {
   replaceBrokenCovers();
   onGamesChange(draw);
   $('games-status').addEventListener('change', (e) => { status = e.target.value; draw(); document.querySelector('[name=games]:checked')?.focus(); });
-  $('games-sort').addEventListener('change', draw);
+  if (Object.hasOwn(SORTS, lastTab('games-sort', ''))) $('games-sort').value = lastTab('games-sort');
+  $('games-sort').addEventListener('change', ({ target }) => { rememberTab('games-sort', target.value); draw(); });
   $('games-recommend').addEventListener('click', () => openRecommend('games'));
   $('games-list').addEventListener('click', ({ target }) => {
     const id = target.closest('[data-game]')?.dataset.game;

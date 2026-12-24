@@ -12,7 +12,7 @@ export function priceNews(pop, best, known) {
 }
 
 /** Looks at the Pops that were checked longest ago, until time is up. `prices` maps ids to { price, at }. */
-export async function watchPrices(pops, prices, today, budgetMs, find = offersFor) {
+export async function watchPrices(pops, prices, today, budgetMs, find = (pop) => offersFor(pop, 1)) {
   const end = Date.now() + budgetMs, news = [];
   const next = Object.fromEntries(pops.filter((p) => prices[p.id]).map((p) => [p.id, prices[p.id]]));
   for (const pop of [...pops].sort((a, b) => (next[a.id]?.at ?? '').localeCompare(next[b.id]?.at ?? ''))) {

@@ -1,4 +1,4 @@
-import { isSamePop, vintedOffers } from '../server/market.mjs';
+import { describesSame, isSamePop, vintedOffers } from '../server/market.mjs';
 import { watchPrices } from '../server/price-watch.mjs';
 import { dealNews, premieres, withNews } from '../js/notices/news.js';
 import { dealsIn } from '../sources/deals.mjs';
@@ -265,6 +265,10 @@ test('a listing counts only when it is this Pop, complete and alone', () => {
   const beerus = { name: 'Beerus (Eating Noodles)', number: 1110, finish: null };
   for (const title of ['Funko Beerus (Eating Noodles) 1110', 'beerus #1110 dbs', 'Funko pop Beerus eating noodles']) assert.ok(isSamePop(title, beerus), title);
   for (const title of ['Caja Funko Pop Dragon Ball Beerus 1110', 'Beerus 1110 sem caixa', 'Lote funko beerus 1110', 'Beerus 120', 'Funko Beerus', 'Goku 1110', 'Beerus 1110 chase', 'Beerus 1110 empty box']) assert.ok(!isSamePop(title, beerus), title);
+  const luffy = { name: 'Monkey D. Luffy (Elbaph)', franchise: 'One Piece', number: 2569, finish: 'Chase' }, plain = { ...luffy, finish: null };
+  for (const title of ['Luffy 2569 non chase', 'Luffy 2569 (No Chase)', 'Luffy 2569 no es chase', 'Luffy 2569 não é chase', 'Luffy 2569 non-chase', 'Luffy 2569 possible chase']) assert.ok(!isSamePop(title, luffy) && isSamePop(title, plain), title);
+  assert.ok(isSamePop('Funko 2569 one piece CHASE', luffy) && !isSamePop('Luffy 2569 common + chase', luffy) && !isSamePop('Luffy 2569 Marvel 1631', plain));
+  assert.ok(!describesSame('Es la normal, no la chase', luffy) && !describesSame('Vendo solo la caja', plain) && describesSame('Edición Chase. Incluye caja original', luffy) && describesSame('Caixa com pequeno dano', plain));
   const metallic = { name: 'Vegeta', number: 10, finish: 'Metallic' };
   assert.ok(!isSamePop('Funko Vegeta 10', metallic) && isSamePop('Funko Vegeta 10 metallic', metallic) && isSamePop('Funko Vegeta 10', { ...metallic, onlyVersion: true }));
   assert.ok(!isSamePop('Vegeta 10 Metallic', { ...metallic, finish: null }));

@@ -2,6 +2,7 @@
 import { $, esc, segments, setMessage, toast } from '../lib/dom.js';
 import { openRecommend } from '../lib/recommend.js';
 import { KEYS, load, save } from '../lib/storage.js';
+import { lastTab, rememberTab } from '../lib/tabs.js';
 import { fetchLists, OWNER, ProfileNotFound, usernameFrom } from './anilist.js';
 import { checkPremieres } from '../notices/index.js';
 import { cover, MEDIA } from './cover.js';
@@ -16,7 +17,7 @@ const NO_ANSWER = '<p>AniList did not answer. Wait a minute, then try again.</p>
 const currentUser = () => load(KEYS.user, OWNER);
 let type = 'anime';
 let latest = null;
-const chosen = {}; // the status picked on each tab
+const chosen = { anime: lastTab('anime'), manga: lastTab('manga') }; // the status picked on each tab
 
 function clearList(message = '') {
   $('list-status').hidden = true;
@@ -93,6 +94,7 @@ export function initList() {
   });
   $('list-status').addEventListener('change', (e) => {
     chosen[type] = e.target.value;
+    rememberTab(type, chosen[type]);
     if (latest) { draw(latest); document.querySelector('[name=list]:checked')?.focus(); }
   });
   $('view-list').addEventListener('click', (e) => {

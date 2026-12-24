@@ -5,6 +5,7 @@ import { $ } from './lib/dom.js';
 import { initRecommend, receiveSuggestions } from './lib/recommend.js';
 import { initSearchFields } from './lib/search-fields.js';
 import { KEYS } from './lib/storage.js';
+import { lastTab, rememberTab } from './lib/tabs.js';
 import { checkLists, initList, showList } from './lists/index.js';
 import { reloadSuggestions } from './lists/suggestions.js';
 import { initSettings, showSettings } from './menu/settings.js';
@@ -34,11 +35,14 @@ function route(event) {
   // Links can carry suggestions or another device's key. Each one tidies the address after reading it.
   receiveSync();
   receiveSuggestions();
+  // Opened without an address, the app continues on the page it was on.
+  if (!current && !location.hash) history.replaceState(null, '', `#${lastTab('page', 'pops')}`);
   const wanted = location.hash.slice(1);
   if (wanted === 'main' && current) return; // the skip link
   const name = Object.hasOwn(VIEWS, wanted) ? wanted : 'pops';
   if (name === current) return;
   current = name;
+  rememberTab('page', name === 'wants' ? 'pops' : name); // Pops remembers Want by itself
   const { view, tab, show } = VIEWS[name];
   document.querySelectorAll('[data-tab]').forEach((a) => (a.dataset.tab === tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
   for (const other of Object.values(VIEWS)) $(other.view).hidden = other.view !== view;

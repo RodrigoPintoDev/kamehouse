@@ -1,5 +1,6 @@
 // The Pops view: puts the pieces together and reacts to clicks.
 import { $, plural, setMessage, toast } from '../lib/dom.js';
+import { lastTab, rememberTab } from '../lib/tabs.js';
 import { initAddCollection } from './add-collection.js';
 import { card, initSwipes, refreshMarks } from './card.js';
 import { allPops, currentPops, getPop, isLoaded, lastAdded, loadCatalog, prepareCatalog } from './catalog.js';
@@ -21,6 +22,7 @@ const NO_MATCHES = '<p>No Pops match these filters.</p><button type="button" cla
 
 function drawGrid() {
   const { shown, status, narrowed } = applyFilters(currentPops());
+  rememberTab('status', status);
   $('grid').innerHTML = shown.map(card).join('');
   drawShare(status === 'want' && shown.length > 0);
   $('count').textContent = plural(shown.length, 'Pop');
@@ -56,6 +58,8 @@ export async function initPops(onLoaded) {
   initShare();
   onMarksChange(() => { refreshMarks(); drawProgress(); });
   initFilters(drawGrid);
+  const status = document.querySelector(`[name=status][value="${lastTab('status', 'all')}"]`);
+  if (status) status.checked = true;
   replaceBrokenPhotos();
   initSwipes($('grid'), getPop);
   document.addEventListener('click', onClick);
