@@ -1,5 +1,5 @@
 // Wanted Pops that cost less when they come from one shop together, because the shipping is paid once.
-import { delivered, MOST } from './prices.js';
+import { delivered } from './prices.js';
 
 const cheapest = (offers) => [...offers].sort((a, b) => delivered(a) - delivered(b))[0];
 
@@ -8,7 +8,7 @@ const cheapest = (offers) => [...offers].sort((a, b) => delivered(a) - delivered
  * Returns { site, rows: [{ id, offer }], total, saved }, the largest saving first.
  */
 export function bundlesFor(ids, offers) {
-  const usable = Object.fromEntries(ids.map((id) => [id, (offers[id] ?? []).filter((o) => !o.preorder && o.total <= MOST)]));
+  const usable = Object.fromEntries(ids.map((id) => [id, (offers[id] ?? []).filter((o) => !o.preorder)]));
   const sites = [...new Set(Object.values(usable).flat().map((o) => o.site))];
   return sites.map((site) => {
     const rows = ids.flatMap((id) => {

@@ -13,7 +13,7 @@ export function priceQuestion(p, offers = []) {
   return [
     `Search the web for the lowest price today for this Funko Pop, delivered to Portugal: ${p.name}${p.number ? ` #${p.number}` : ''}, ${p.franchise}${p.line && p.line !== 'Pop' ? `, ${p.line}` : ''}${p.exclusive ? `, ${p.exclusive}` : ''}.`,
     versionOf(p),
-    'Look at Wallapop, eBay, Vinted, OLX, My Pop Mania, Amazon, Fnac and trustworthy European shops. New or used, but with its box, and no copies.',
+    'Look at Wallapop, eBay, Vinted, OLX, My Pop Mania, Amazon, Fnac and trustworthy European shops. New or used, with or without its box, but official and in good condition.',
     best && `Best I have so far: ${euros(best.total + (best.shipping ?? 0))} at ${best.site}, ${best.shipping == null ? 'shipping not included' : 'shipping included'} (${best.url}). Try to beat it.`,
     'List the 5 cheapest, with price, shipping to Portugal, total and a direct link. Only list offers you opened and that are for sale now, and say so when you could not check something. Add discount codes or free shipping offers that work today.',
   ].filter(Boolean).join('\n');

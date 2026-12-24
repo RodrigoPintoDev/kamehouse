@@ -3,14 +3,14 @@ import { esc, externalLink, plural } from '../lib/dom.js';
 import { bundlesFor } from '../pops/bundles.js';
 import { allPops, DATA, labelOf } from '../pops/catalog.js';
 import { idsMarked } from '../pops/marks.js';
-import { euros, lowestPrice } from '../pops/prices.js';
+import { euros, lowestPrice, priceText } from '../pops/prices.js';
 
 const SHOWN = 3;
 
 function row({ id, offer }, pop) {
   const lowest = lowestPrice(id);
   return `<li>${externalLink(offer.url, `${pop.photos[0] ? `<img src="${esc(pop.photos[0])}" alt="" loading="lazy" referrerpolicy="origin">` : '<span class="no-image"></span>'}
-    <span><b>${esc(labelOf(pop))}</b>${lowest && lowest < offer.total ? `From ${euros(lowest)} elsewhere` : pop.number ? `#${pop.number}` : ''}</span><b class="cost">${euros(offer.total)}</b>`)}</li>`;
+    <span><b>${esc(labelOf(pop))}</b>${lowest && lowest < offer.total ? `Elsewhere ${priceText(id).replace(/^F/, 'f')}` : pop.number ? `#${pop.number}` : ''}</span><b class="cost">${euros(offer.total)}</b>`)}</li>`;
 }
 
 /** The shops worth ordering from, as HTML. Empty when there are none. */

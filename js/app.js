@@ -64,7 +64,7 @@ initGames();
 initSettings();
 initNotices();
 initTimer();
-initSync((keys) => keys.forEach((key) => RELOAD[key]?.()), ({ prices, sales }) => { keepPrices(prices); checkDeals(saleNews(allGames(), sales)); });
+initSync((keys) => keys.forEach((key) => RELOAD[key]?.()), ({ prices, sales, finds }) => { keepPrices(prices); checkDeals([...finds, ...saleNews(allGames(), sales)]); });
 const ready = initPops(news);
 addEventListener('hashchange', route);
 route();

@@ -1,4 +1,6 @@
-import { describesSame, isSamePop, vintedOffers, titleWithNumber, withBestShop } from '../server/market.mjs';
+import { describesSame, isLoose, isSamePop, isSound, vintedOffers, titleWithNumber, chooseOffers } from '../server/market.mjs';
+import { lowestOf } from '../js/pops/prices.js';
+import { findNews, judge } from '../server/finds.mjs';
 import { bundlesFor } from '../js/pops/bundles.js';
 import { historyLine } from '../js/pops/price-history.js';
 import { watchSales } from '../server/game-sales.mjs';
@@ -269,10 +271,13 @@ test('only films and first episodes on the list are announced', () => {
 test('a listing counts only when it is this Pop, complete and alone', () => {
   const beerus = { name: 'Beerus (Eating Noodles)', number: 1110, finish: null };
   for (const title of ['Funko Beerus (Eating Noodles) 1110', 'beerus #1110 dbs', 'Funko pop Beerus eating noodles']) assert.ok(isSamePop(title, beerus), title);
-  for (const title of ['Caja Funko Pop Dragon Ball Beerus 1110', 'Beerus 1110 sem caixa', 'Lote funko beerus 1110', 'Beerus 120', 'Funko Beerus', 'Goku 1110', 'Beerus 1110 chase', 'Beerus 1110 empty box']) assert.ok(!isSamePop(title, beerus), title);
+  for (const title of ['Caja Funko Pop Dragon Ball Beerus 1110', 'Beerus 1110 réplica', 'Beerus 1110 sem caixa, partido', 'Lote funko beerus 1110', 'Beerus 120', 'Funko Beerus', 'Goku 1110', 'Beerus 1110 chase', 'Beerus 1110 empty box']) assert.ok(!isSamePop(title, beerus), title);
   const luffy = { name: 'Monkey D. Luffy (Elbaph)', franchise: 'One Piece', number: 2569, finish: 'Chase' }, plain = { ...luffy, finish: null };
   for (const title of ['Luffy 2569 non chase', 'Luffy 2569 (No Chase)', 'Luffy 2569 no es chase', 'Luffy 2569 não é chase', 'Luffy 2569 non-chase', 'Luffy 2569 possible chase']) assert.ok(!isSamePop(title, luffy) && isSamePop(title, plain), title);
   assert.ok(isSamePop('Funko 2569 one piece CHASE', luffy) && !isSamePop('Luffy 2569 common + chase', luffy) && !isSamePop('Luffy 2569 Marvel 1631', plain));
+  assert.ok(isSamePop('Beerus 1110 sem caixa', beerus) && isLoose('Beerus 1110 sem caixa') && !isLoose('Beerus na caixa'));
+  assert.ok(isSound('Caixa com pequeno defeito') && isSound('Sem defeitos, 100% original') && !isSound('Figura quebrada') && !isSound('Não é original'));
+  assert.ok(describesSame('Vendo sin caja, buen estado', plain));
   assert.ok(!describesSame('Es la normal, no la chase', luffy) && !describesSame('Vendo solo la caja', plain) && describesSame('Edición Chase. Incluye caja original', luffy) && describesSame('Caixa com pequeno dano', plain));
   const metallic = { name: 'Vegeta', number: 10, finish: 'Metallic' };
   assert.ok(!isSamePop('Funko Vegeta 10', metallic) && isSamePop('Funko Vegeta 10 metallic', metallic) && isSamePop('Funko Vegeta 10', { ...metallic, onlyVersion: true }));
@@ -290,7 +295,7 @@ test('a wanted Pop is announced when it gets clearly cheaper', async () => {
   const cost = { a: 15, b: 19, c: 5 };
   const { news, prices: next } = await watchPrices(pops, prices, '3', 10_000, async (p) => [{ total: cost[p.id], site: 'Vinted', url: 'https://x' }]);
   assert.deepEqual(news.map((n) => n.title), ['a for €15.00']);
-  assert.deepEqual(next.c, { price: 5, at: '3', past: [['3', 5]] });
+  assert.deepEqual(next.c, { price: 5, loose: false, boxed: null, at: '3', past: [['3', 5]] });
   assert.deepEqual(next.a.past, [['1', 20], ['3', 15]]);
   assert.deepEqual((await watchPrices([{ id: 'a', name: 'a' }], { a: { price: 90, at: '1' } }, '3', 10_000, async () => [{ total: 60, site: 'Vinted', url: 'https://x' }])).news, []);
 });
@@ -312,10 +317,19 @@ test('manga volumes and ads for many Pops are not one Pop', () => {
 });
 
 test('the best shop price is always among the offers', () => {
-  const used = [10, 11, 12].map((total) => ({ total })), shops = [{ total: 15, shipping: 9 }, { total: 16, shipping: 4.5 }];
-  assert.deepEqual(withBestShop(used, shops, 3).map((o) => o.total), [10, 11, 16]);
-  assert.deepEqual(withBestShop(used, [], 3), used);
-  assert.deepEqual(withBestShop(used.slice(0, 1), shops, 1), used.slice(0, 1));
+  const used = [10, 11, 12].map((total) => ({ total, url: `u${total}` })), shops = [{ total: 15, shipping: 9, url: 'a' }, { total: 16, shipping: 4.5, url: 'b' }];
+  assert.deepEqual(chooseOffers(used, shops, 3).map((o) => o.total), [10, 11, 16]);
+  assert.deepEqual(chooseOffers(used, [], 3), used);
+  assert.deepEqual(chooseOffers(used.slice(0, 1), shops, 1), used.slice(0, 1));
+});
+
+test('the cheapest with a box is shown next to those without', async () => {
+  const good = [3, 4, 5, 6, 20].map((total) => ({ total, url: `u${total}`, site: 'Vinted', loose: total < 20 || undefined }));
+  assert.deepEqual(chooseOffers(good, [], 3).map((o) => o.total), [3, 4, 20]);
+  assert.deepEqual(lowestOf(good), { price: 3, loose: true, boxed: 20 });
+  const look = (known) => watchPrices([{ id: 'a', name: 'a' }], { a: known }, '3', 10_000, async () => good);
+  assert.deepEqual((await look({ price: 25, at: '1' })).news, []);
+  assert.match((await look({ price: 25, at: '1', loose: false })).news[0].text, /No box, with box from €20\.00/);
 });
 
 test('the question for ChatGPT names the version and the price to beat', () => {
@@ -338,7 +352,7 @@ test('Yumbipop cards give the name and price of what can be bought', () => {
 test('Pops are ordered together only where that is cheaper', () => {
   const at = (site, total, shipping, more) => ({ site, total, shipping, ...more });
   const offers = { a: [at('G', 15, 5), at('Y', 14, 7)], b: [at('G', 15, 5)], c: [at('G', 40, 5), at('Y', 10, 7)], d: [at('G', 60, 5)], e: [at('G', 10, 5, { preorder: true })] };
-  assert.deepEqual(bundlesFor(['a', 'b', 'c', 'd', 'e'], offers).map((b) => [b.site, b.rows.map((r) => r.id).join(''), b.total, b.saved]), [['Y', 'ac', 31, 6], ['G', 'ab', 35, 5]]);
+  assert.deepEqual(bundlesFor(['a', 'b', 'c', 'd', 'e'], offers).map((b) => [b.site, b.rows.map((r) => r.id).join(''), b.total, b.saved]), [['G', 'abd', 95, 10], ['Y', 'ac', 31, 6]]);
   const free = { a: [at('G', 40, 5, { freeFrom: 75 })], b: [at('G', 40, 5, { freeFrom: 75 })] };
   assert.equal(bundlesFor(['a', 'b'], free)[0].total, 80);
   assert.deepEqual(bundlesFor(['a'], free), []);
@@ -356,4 +370,22 @@ test('a game sale is told once', async () => {
   assert.deepEqual((await watchSales(games, first.sales, '2', async () => ({ ...sale }))).fresh, {});
   assert.deepEqual((await watchSales(games, first.sales, '2', async () => ({ ...sale, price: 24.5 }))).sales, {});
   assert.deepEqual((await watchSales(games, first.sales, '2', async () => { throw new Error('busy'); })).sales, first.sales);
+});
+
+test('packs with one wanted Pop and very cheap Pops are found', () => {
+  const pop = (id, name, number, more) => ({ id, name, number, franchise: 'Naruto', line: 'Pop', finish: null, images: [], ...more });
+  const pops = [pop('t', 'Tsunade', 730), pop('g', 'Gaara', 728), pop('i', 'Itachi', 578), pop('ic', 'Itachi', 578, { finish: 'Chase' })];
+  const marks = { have: new Set(['i']), want: new Set(['t']), usual: { t: 15, g: 12, i: 12, ic: 40 } };
+  const look = (title, total, about = '') => judge({ title, total, about, site: 'OLX', url: 'https://x' }, pops, marks).map((f) => [f.pops.map((p) => p.id).join(), f.total, f.wanted?.length ?? 0]);
+  assert.deepEqual(look('Pack Funko Naruto', 14, 'Tsunade 730 e Gaara 728'), [['t,g', 14, 1]]);
+  assert.deepEqual(look('Pack Funko Naruto', 30, 'Tsunade 730 e Gaara 728'), []);
+  assert.deepEqual(look('Pack Funko Naruto', 14, 'Tsunade 730 e Gaara 728, preço de cada'), []);
+  assert.deepEqual(look('Pack Funko Naruto', 14, 'Tsunade 730 vendido\nGaara 728'), []);
+  assert.deepEqual(look('Funko Pops Naruto', 6, 'TSUNADE 730 - 15€ GAARA 728 - 6€ Itachi 578 - 3€'), [['g', 6, 0]]);
+  assert.deepEqual(look('Funko Pop Gaara 728 Naruto', 5), [['g', 5, 0]]);
+  assert.deepEqual([look('Funko Pop Gaara 728 Naruto', 9), look('Funko Pop Gaara 728 Naruto', 1), look('Funko Pop Itachi 578 Naruto', 4), look('Kinder Joy Gaara 728', 4)], [[], [], [], []]);
+  assert.match(findNews({ site: 'OLX', url: 'https://x' }, { pops: pops.slice(0, 2), total: 14, wanted: [pops[0]] }, marks.usual, '2026-12-24').text, /€27\.00 in shops\. Shipping not included\. 1 of 2 wanted: Tsunade #730, Gaara #728/);
+  assert.deepEqual(look('Pack Funko Naruto', 14, 'Tsunade\nGaara'), [['t,g', 14, 1]]);
+  assert.deepEqual(look('Funko Pops Naruto', 6, '15€ - Tsunade 730\n5€ - Gaara 728\n(Vendido) - Itachi Chase 578'), [['g', 5, 0]]);
+  assert.ok(!isSamePop('Vegeta 10 Non-Metallic', { name: 'Vegeta', number: 10, finish: 'Metallic' }));
 });

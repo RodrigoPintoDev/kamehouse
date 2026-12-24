@@ -1,7 +1,7 @@
 {
   "rewrites": [{ "source": "/anime-list", "destination": "/api/anime" }],
-  "crons": [{ "path": "/api/daily", "schedule": "30 8 * * *" }, { "path": "/api/watch", "schedule": "30 9 * * *" }],
-  "functions": { "api/games.js": { "includeFiles": "data/consoles.json" }, "api/daily.js": { "maxDuration": 60 }, "api/watch.js": { "maxDuration": 60 } },
+  "crons": [{ "path": "/api/daily", "schedule": "30 8 * * *" }, { "path": "/api/watch", "schedule": "30 9 * * *" }, { "path": "/api/finds", "schedule": "0 11 * * *" }, { "path": "/api/finds", "schedule": "0 19 * * *" }],
+  "functions": { "api/games.js": { "includeFiles": "data/consoles.json" }, "api/daily.js": { "maxDuration": 60 }, "api/watch.js": { "maxDuration": 60 }, "api/finds.js": { "maxDuration": 60 } },
   "images": {
     "sizes": [256],
     "remotePatterns": [{ "protocol": "https", "hostname": "raw.githubusercontent.com", "pathname": "^/libretro-thumbnails/.*$" }],

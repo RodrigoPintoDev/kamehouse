@@ -5,15 +5,20 @@ import { nameKey } from '../catalog/title.mjs';
 
 const HEADERS = { 'user-agent': 'kamehouse-pop-prices/1.0', 'accept-language': 'pt-PT,pt;q=0.9' };
 const TIMEOUT_MS = 15_000;
-/** Said in a description. A box that is merely damaged is fine. */
-const INCOMPLETE = /(?:s[oó]|solo|only|just|seulement|nur|solamente) (?:a |la |the |die )?(?:caja|caixa|bo[iî]te|scatola|box)\b|(?:caja|caixa|bo[iî]te|scatola|box) (?:vac[ií]a|vazia|vide|vuota)|empty box|\b(?:no|sem|sin|sans|senza|ohne|without) (?:a |la |the )?(?:caja|caixa|bo[iî]te|scatola|box|verpackung)\b/i;
+const BOX = '(?:caja|cja|caixa|bo[iî]te|scatola|box|verpackung)', NO = '(?:no|sem|sin|sans|senza|ohne|without)', THE = '(?:a |la |the |die |sua |su )?';
+/** Said in a description: only the box is for sale. A figure without its box is fine. */
+const ONLY_BOX = new RegExp(`(?:s[oó]|solo|only|just|seulement|nur|solamente) ${THE}${BOX}\\b|${BOX} (?:vac[ií]a|vazia|vide|vuota)|empty box`, 'i');
+const LOOSE = new RegExp(`\\b${NO} ${THE}${BOX}\\b|\\bloose\\b|\\boob\\b`, 'i');
+const FAKE = /\bfakes?\b|r[eé]plica|bootleg|contrefa[cç]|imita[cçt]|falsific|n[aã]o (?:é |s[aã]o )?(?:original|oficial)|\b(?:no|not|non|pas) (?:es |son |an? )?(?:original|oficial|official|officiel)|unofficial|impress[aã]o 3d|3d print|impresi[oó]n 3d/i;
+const DAMAGE = /\b(?:partid[oa]|quebrad[oa]|rot[oa]|broken|cass[eé]e?|rott[oa]|colad[oa]|glued|defeitos?|defectos?|defects?|difett[oi]|d[eé]fauts?|(?:sem|sin|senza|without|no) (?:a |la |su )?(?:base|peana|stand))\b/gi;
 const SEVERAL = /\blotes?\b|\bpack\b|cole[cç][aã]o|colec|v[aá]ri[oa]s|variad|vari\b|\bfunkos\b|\bpops\b|conjunto|\b\d{1,2}\s?(?:funkos|pops|figuras)\b|\be outros\b|\+/i;
-const OTHER_THING = /protec?tor|porta-?chaves|keychain|pocket|\bpin\b|t-?shirt|camisola|custom|r[eé]plica|\bfake\b/i;
-const BOX = '(?:caja|cja|caixa|bo[iî]te|scatola|box|verpackung)';
-/** An empty box, or a figure without one. */
-const NOT_COMPLETE = new RegExp(`^\\W*(?:s[oó] )?${BOX}\\b|${BOX} (?:vac[ií]a|vazia|vide|vuota|only)|empty|(?:no|sem|sin|sans|senza|ohne|without) ${BOX}|\\bloose\\b|\\boob\\b`, 'i');
+const OTHER_THING = /kinder|\bbitt?y\b|porte[- ]?cl[eé]|llavero|protec?tor|porta-?chaves|keychain|pocket|\bpin\b|t-?shirt|camisola|custom/i;
+/** The same in a title. */
+const BOX_ALONE = new RegExp(`^\\W*(?:s[oó] )?${BOX}\\b|${BOX} (?:vac[ií]a|vazia|vide|vuota|only)|empty`, 'i');
 /** "Non chase", "no es chase", "possible chase": the word is there, the version is not. */
 const NOT_CHASE = /(?:\b(?:non?|not|n[aã]o|nao|sem|sin|sans|pas|ohne|kein|keine|without|isn.?t|possible|poss[ií]vel|posible|chance|hip[oó]tese|opci[oó]n|op[cç][aã]o)\b)(?:\W+\p{L}+){0,2}?\W*chase\b|\bchase\W+(?:is\W+)?(?:aleatori[oa]|al azar|random|pos+i(?:ble|vel))/giu;
+/** "Non-metallic" is the plain one. */
+const NOT_FINISH = /\b(?:non?|not|n[aã]o|sem|sin)[ -]?(?:metal\w*|glow|gitd|flocked|chrome)/gi;
 const COMMON = /\b(?:common|comum|com[uú]n|commune?|regular|normale?)\b/i;
 const FINISHES = [/chase/i, /glow|gitd|brilha|fosforesc|leucht/i, /metal/i, /flocked|veludo/i, /chrome|cromad/i, /diamond|diamant/i, /pearl|p[eé]rola/i];
 const IGNORED = new Set(['with', 'the', 'and', 'funko', 'pop']);
@@ -48,7 +53,17 @@ export function custoJustoOffers(html) {
     .map((a) => ({ site: 'CustoJusto', title: a.title, about: decode(a.body ?? ''), total: a.price, url: `https://www.custojusto.pt${a.url}` }));
 }
 
-const wordsOf = (name) => nameKey(name).split(' ').filter((w) => w.length > 2 && !IGNORED.has(w));
+export const NOT_A_POP = OTHER_THING;
+export const isLoose = (text) => LOOSE.test(text);
+/** Official and whole. Damage to the box does not matter. */
+export const isSound = (listed) => {
+  const text = listed.replace(new RegExp(LOOSE, 'gi'), ' ');
+  return !FAKE.test(text) && ![...text.matchAll(DAMAGE)].some((d) => {
+    const before = text.slice(Math.max(0, d.index - 30), d.index), after = text.slice(d.index + d[0].length, d.index + d[0].length + 30);
+    return !new RegExp(`${BOX}|protec?tor`, 'i').test(before + after) && !/\b(?:sem|sin|sans|senza|no|without|nenhum|ning[uú]n|aucun)\W+(?:\p{L}+\W+)?$/iu.test(before);
+  });
+};
+export const wordsOf = (name) => nameKey(name).split(' ').filter((w) => w.length > 2 && !IGNORED.has(w));
 
 /** Local sellers often leave the box number for the description. The title still has to name the character, or it is an ad for many Pops. */
 export function titleWithNumber({ title, about }, { name, franchise, number }) {
@@ -58,11 +73,14 @@ export function titleWithNumber({ title, about }, { name, franchise, number }) {
   return numbered ? `${title} ${number}` : title;
 }
 
+/** Whether a text names the same finishes as this Pop. */
+export const finishFits = (text, pop) => FINISHES.every((f) => f.test(text.replace(NOT_CHASE, ' ').replace(NOT_FINISH, ' ')) === f.test(`${pop.finish ?? ''} ${pop.chaseFinish ?? ''}`));
+
 /** Sellers write anything, so a listing only counts when its box number or its whole name says it is this Pop. */
 export function isSamePop(listed, pop) {
-  const title = listed.replace(NOT_CHASE, ' ');
+  const title = listed.replace(NOT_CHASE, ' ').replace(NOT_FINISH, ' ');
   if (/chase/i.test(pop.finish ?? '') && COMMON.test(title)) return false;
-  if (SEVERAL.test(title) || OTHER_THING.test(title) || NOT_COMPLETE.test(title)) return false;
+  if (SEVERAL.test(title) || OTHER_THING.test(title) || BOX_ALONE.test(title) || !isSound(title)) return false;
   for (const finish of FINISHES) {
     const has = finish.test(`${pop.finish ?? ''} ${pop.chaseFinish ?? ''}`), says = finish.test(title);
     // Sellers often leave the finish out when a box number has only one version.
@@ -84,7 +102,10 @@ const SOURCES = [
   async (q) => olxOffers(await page(`https://www.olx.pt/ads/q-${encodeURIComponent(q.replace(/\s+/g, '-'))}/`)),
 ];
 
-const classifieds = async (pop) => custoJustoOffers(await page(`https://www.custojusto.pt/portugal/q/${encodeURIComponent(`funko ${pop.franchise ?? pop.name}`.toLowerCase())}`));
+export const onOlx = SOURCES[1];
+export const latestOnVinted = async (q) => vintedOffers(await page(`https://www.vinted.pt/catalog?search_text=${encodeURIComponent(q)}&order=newest_first`));
+export const classifiedsFor = async (words) => custoJustoOffers(await page(`https://www.custojusto.pt/portugal/q/${encodeURIComponent(`funko ${words}`.toLowerCase())}`));
+const classifieds = (pop) => classifiedsFor(pop.franchise ?? pop.name);
 
 /** Notes which Pops are the only version of their box number. */
 export function withOnlyVersion(pops, all) {
@@ -94,7 +115,7 @@ export function withOnlyVersion(pops, all) {
 }
 
 /** What the seller wrote below the title can still say it is another version, or only a box. */
-export const describesSame = (about, pop) => !((/chase/i.test(pop.finish ?? '') && about.search(NOT_CHASE) >= 0) || INCOMPLETE.test(about));
+export const describesSame = (about, pop) => !((/chase/i.test(pop.finish ?? '') && about.search(NOT_CHASE) >= 0) || ONLY_BOX.test(about)) && isSound(about);
 
 /** The description on a Vinted page, or null when it is already sold. */
 function vintedDetails(html) {
@@ -107,8 +128,11 @@ function vintedDetails(html) {
   return '';
 }
 
-async function holdsUp(offer, pop) {
-  const about = offer.about ?? await page(offer.url).then(vintedDetails).catch(() => '');
+export const vintedAbout = async (url) => vintedDetails(await page(url));
+
+export async function holdsUp(offer, pop) {
+  const about = offer.about ?? await vintedAbout(offer.url).catch(() => '');
+  offer.loose = isLoose(`${offer.title} ${about ?? ''}`) || undefined;
   return about != null && describesSame(about, pop);
 }
 
@@ -124,11 +148,15 @@ const LOOKED_AT = 15, AT_ONCE = 5;
 /** What it costs delivered, as far as known. Second-hand sites only work out the shipping at the checkout. */
 export const delivered = (o) => o.total + (o.shipping ?? 0);
 
-/** Second-hand prices lack the shipping, so the best shop price always gets a place next to them. */
-export function withBestShop(offers, inShops, wanted) {
-  if (wanted < 2 || !inShops.length || offers.some((o) => o.shipping != null)) return offers;
-  const [best] = [...inShops].sort((a, b) => delivered(a) - delivered(b));
-  return [...offers.slice(0, wanted - 1), best];
+/**
+ * The offers to show, from all good ones, cheapest first. The cheapest with a box always gets a place, and so does the best
+ * shop price, because second-hand prices lack the shipping.
+ */
+export function chooseOffers(good, inShops, wanted) {
+  const top = good.slice(0, wanted), byPrice = (a, b) => delivered(a) - delivered(b);
+  const shop = top.some((o) => o.shipping != null) ? null : [...inShops].sort(byPrice)[0];
+  const first = [top[0], good.find((o) => !o.loose), shop, ...top].filter(Boolean);
+  return [...new Map(first.map((o) => [o.url, o])).values()].slice(0, wanted).sort(byPrice);
 }
 
 /** The cheapest offers for a Pop. `inShops` are the shop offers found by the daily update. */
@@ -137,11 +165,13 @@ export async function offersFor(pop, wanted = 5, inShops = []) {
   for (const a of answers) if (a.status === 'rejected') console.warn('market:', a.reason.message);
   if (!inShops.length && answers.every((a) => a.status === 'rejected')) throw new Error('No site answered');
   const offers = [...new Map([...answers.flatMap((a) => a.value ?? []).filter((o) => o.total > 0 && isSamePop(titleWithNumber(o, pop), pop)), ...inShops.map((o) => ({ ...o, about: '' }))].map((o) => [o.url, o])).values()]
-    .sort((a, b) => delivered(a) - delivered(b)).slice(0, LOOKED_AT);
+    .sort((a, b) => delivered(a) - delivered(b));
+  const boxed = offers.filter((o) => !isLoose(`${o.title} ${o.about ?? ''}`)).slice(0, AT_ONCE);
+  const left = offers.filter((o, i) => i < LOOKED_AT || boxed.includes(o));
   const good = [];
-  while (offers.length && good.length < wanted) {
-    const next = offers.splice(0, AT_ONCE), fine = await Promise.all(next.map((o) => holdsUp(o, pop)));
+  while (left.length && (good.length < wanted || good.every((o) => o.loose))) {
+    const next = left.splice(0, AT_ONCE), fine = await Promise.all(next.map((o) => holdsUp(o, pop)));
     good.push(...next.filter((_, n) => fine[n]));
   }
-  return withBestShop(good.slice(0, wanted), inShops, wanted).map(({ about, ...offer }) => offer);
+  return chooseOffers(good, inShops, wanted).map(({ about, ...offer }) => offer);
 }

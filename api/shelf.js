@@ -11,7 +11,8 @@ export default async function handler(req, res) {
     const saved = await read(id, 'data');
     if (req.method === 'GET') {
       const { pops = {}, sales = {} } = await read(id, 'prices') ?? {};
-      return res.status(200).json({ values: saved?.values ?? null, prices: pops, sales });
+      const { list: finds = [] } = await read(id, 'finds') ?? {};
+      return res.status(200).json({ values: saved?.values ?? null, prices: pops, sales, finds });
     }
     if (req.method !== 'PUT') return res.status(405).json({ error: 'Not possible' });
     const { values } = req.body ?? {};

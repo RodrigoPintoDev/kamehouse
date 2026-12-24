@@ -2,6 +2,7 @@
 // that came out or got a date, then copies the photos of owned Pops.
 import { detailsOf, needsDetails } from '../js/games/sources.js';
 import { dealNews, firstState, gameNews, grouped, nextState, popNews, releaseNews, waitingFor } from '../js/notices/news.js';
+import { isCron, sitePops } from '../server/cron.mjs';
 import { keepPhotos } from '../server/kept-photos.mjs';
 import { notify } from '../server/push.mjs';
 import { marked, popsOf } from '../server/shelf-values.mjs';
@@ -31,8 +32,8 @@ async function tell(id, values, pops, deals, today) {
 }
 
 export default async function handler(req, res) {
-  if (!process.env.CRON_SECRET || req.headers.authorization !== `Bearer ${process.env.CRON_SECRET}`) return res.status(401).json({ error: 'Not allowed' });
-  const { items } = await (await fetch(`${DATA}/pops.json`)).json();
+  if (!isCron(req)) return res.status(401).json({ error: 'Not allowed' });
+  const items = await sitePops();
   const deals = await fetch(`${DATA}/deals.json`).then((r) => r.json()).catch(() => []);
   const today = new Date().toISOString().slice(0, 10);
   const sent = [], owned = new Map();

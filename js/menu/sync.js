@@ -26,14 +26,14 @@ export async function ask(path, method = 'GET', body) {
 
 /** Takes over whatever changed more recently elsewhere. */
 async function receive() {
-  const { values, prices = {}, sales = {} } = await ask('shelf');
+  const { values, prices = {}, sales = {}, finds = [] } = await ask('shelf');
   looked = Date.now();
   const newer = PARTS.filter((p) => values?.[p] && values[p].at > (sync.changed[p] ?? 0));
   applying = true;
   for (const p of newer) if (save(KEYS[p], values[p].value)) sync.changed[p] = values[p].at;
   applying = false;
   if (newer.length) { remember(); onReceived(newer.map((p) => KEYS[p])); }
-  onWatched({ prices, sales });
+  onWatched({ prices, sales, finds });
   return values;
 }
 
@@ -105,7 +105,7 @@ export async function receiveSync() {
   } catch { sync = before; toast('That did not work. Check your connection and open the link again.'); }
 }
 
-/** `received(keys)` is called when another device changed something, and `watched({ prices, sales })` with what the daily check found. */
+/** `received(keys)` is called when another device changed something, and `watched({ prices, sales, finds })` with what the daily check found. */
 export function initSync(received, watched) {
   onReceived = received;
   onWatched = watched;
