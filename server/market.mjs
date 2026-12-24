@@ -48,10 +48,14 @@ export function custoJustoOffers(html) {
     .map((a) => ({ site: 'CustoJusto', title: a.title, about: decode(a.body ?? ''), total: a.price, url: `https://www.custojusto.pt${a.url}` }));
 }
 
-/** Local sellers often leave the box number for the description. */
-function titleWithNumber({ title, about }, { number }) {
-  const said = number && about && !/\d{3,4}/.test(title) && new RegExp(`(?<![\\d.,])${number}(?![\\d.,€])`).test(about);
-  return said ? `${title} ${number}` : title;
+const wordsOf = (name) => nameKey(name).split(' ').filter((w) => w.length > 2 && !IGNORED.has(w));
+
+/** Local sellers often leave the box number for the description. The title still has to name the character, or it is an ad for many Pops. */
+export function titleWithNumber({ title, about }, { name, franchise, number }) {
+  const said = new Set(nameKey(title).split(' ')), general = wordsOf(franchise ?? '');
+  const named = wordsOf(name).some((w) => !general.includes(w) && said.has(w));
+  const numbered = named && number && about && !/\d{3,4}/.test(title) && new RegExp(`(?<![\\d.,])${number}(?!\\d|[.,]\\d|\\s?€)`).test(about);
+  return numbered ? `${title} ${number}` : title;
 }
 
 /** Sellers write anything, so a listing only counts when its box number or its whole name says it is this Pop. */
@@ -64,13 +68,13 @@ export function isSamePop(listed, pop) {
     // Sellers often leave the finish out when a box number has only one version.
     if (says ? !has : has && !pop.onlyVersion && !(finish !== FINISHES[0] && FINISHES[0].test(pop.finish ?? ''))) return false;
   }
-  const words = nameKey(pop.name).split(' ').filter((w) => w.length > 2 && !IGNORED.has(w));
+  const words = wordsOf(pop.name);
   const said = new Set(nameKey(title).split(' '));
-  const numbers = title.match(/(?<![\d.,])\d{2,4}(?![\d.,]|\s?(?:cm|€|eur|%))/gi) ?? [];
+  const numbers = title.match(/(?<![\d.,])\d{2,4}(?!\d|[.,]\d|\s?(?:cm|€|eur|%))/gi) ?? [];
   if (pop.number && numbers.includes(String(pop.number))) {
     // Two box numbers in one title are two Pops. Years do not count.
     if (numbers.some((n) => n.length > 2 && n !== String(pop.number) && !/^20[12]\d$/.test(n))) return false;
-    return words.some((w) => said.has(w)) || Boolean(pop.franchise && nameKey(pop.franchise).split(' ').every((w) => said.has(w)));
+    return words.some((w) => said.has(w)) || Boolean(pop.franchise && /funko|\bpop\b/i.test(title) && nameKey(pop.franchise).split(' ').every((w) => said.has(w)));
   }
   return !numbers.length && /\(/.test(pop.name) && words.length > 2 && words.every((w) => said.has(w));
 }

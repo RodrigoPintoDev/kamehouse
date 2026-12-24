@@ -1,4 +1,4 @@
-import { describesSame, isSamePop, vintedOffers } from '../server/market.mjs';
+import { describesSame, isSamePop, vintedOffers, titleWithNumber } from '../server/market.mjs';
 import { matchOffers } from '../sources/offers.mjs';
 import { watchPrices } from '../server/price-watch.mjs';
 import { dealNews, premieres, withNews } from '../js/notices/news.js';
@@ -294,4 +294,13 @@ test('shop listings go with the right version of a Pop', () => {
   const listing = (title) => ({ site: 'S', shipping: 4.5, title, price: 20, url: `https://s/${title}` });
   const offers = matchOffers([listing('Funko Pop Super Vegeta 2646 SE Dragon Ball'), listing('Funko Pop Super Vegeta 2646 Chase'), listing('funko pop 2646 super vegeta opcion chase 16 leer descripcion'), listing('Funko Pop Batman 2646'), listing('Funko Pop Super Vegeta')], pops);
   assert.deepEqual([offers.a.length, offers.b.length, Object.keys(offers).length], [2, 1, 2]);
+});
+
+test('manga volumes and ads for many Pops are not one Pop', () => {
+  const chopper = { name: 'Tony Tony Chopper', franchise: 'One Piece', number: 99, finish: null };
+  const matches = (title, about) => isSamePop(titleWithNumber({ title, about }, chopper), chopper);
+  assert.equal(matches('One piece 99'), false);
+  assert.equal(matches('Funko Pop One Piece', 'Chopper 99, Luffy 98'), false);
+  assert.equal(matches('Funko One Piece 99'), true);
+  assert.equal(matches('Funko Chopper', 'Caixa 99, como nova'), true);
 });
