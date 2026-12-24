@@ -2,6 +2,7 @@
 import { esc } from '../lib/dom.js';
 import { exclusiveText, flagOf, labelOf, seriesAndYear, versionOf } from './catalog.js';
 import { markOf, MARKS } from './marks.js';
+import { priceTag } from './prices.js';
 import { fillStrip, MAX_SWIPES, slidesOf, strip } from './photo.js';
 
 const WIDTH = 400;
@@ -17,7 +18,7 @@ export const markButtons = (p) => `<div class="marks">${Object.entries(MARKS).ma
 /** Without `marks` it is only a picture with text, for a list that belongs to someone else. */
 export const card = (p, { marks = true } = {}) => `<li class="pop" data-id="${esc(p.id)}" data-mark="${marks ? markOf(p.id) : ''}">
   ${marks ? `<button type="button" class="photo" aria-label="Details for ${esc(labelOf(p))}">` : '<div class="photo">'}${strip(p, WIDTH)}${when(p.number, (n) => `<span class="no">${n}</span>`)}${when(flagOf(p), (f) => `<span class="flag">${f}</span>`)}${dots(slidesOf(p).length)}</${marks ? 'button' : 'div'}>
-  <div class="info"><h2>${esc(p.name)}</h2>${when(versionOf(p), (v) => `<p class="version">${v}</p>`)}<p>${esc(seriesAndYear(p))}</p>${paragraph(exclusiveText(p))}</div>
+  <div class="info"><h2>${esc(p.name)}</h2>${when(versionOf(p), (v) => `<p class="version">${v}</p>`)}<p>${esc(seriesAndYear(p))}</p>${paragraph(exclusiveText(p))}${marks ? priceTag(p.id) : ''}</div>
   ${marks ? markButtons(p) : ''}</li>`;
 
 /** Lets the photos on the cards be swiped. */

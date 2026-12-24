@@ -9,13 +9,13 @@ export const MEDIA = {
 
 function timeUntil(airingAt) {
   const hours = (airingAt * 1000 - Date.now()) / 36e5;
-  if (hours < 0) return 'out now';
-  if (hours < 1) return 'in under an hour';
-  return `in ${hours < 24 ? plural(Math.round(hours), 'hour') : plural(Math.round(hours / 24), 'day')}`;
+  if (hours < 0) return 'New episode out';
+  if (hours < 1) return 'Next in under an hour';
+  return `Next in ${hours < 24 ? plural(Math.round(hours), 'hour') : plural(Math.round(hours / 24), 'day')}`;
 }
 
 function progressText({ progress }, total, unit) {
-  if (progress) return `${unit} ${progress}${total ? ` of ${total}` : ''}`;
+  if (progress) return total ? `${progress} of ${total}` : `${unit} ${progress}`;
   return total ? plural(total, unit.toLowerCase()) : '';
 }
 
@@ -32,5 +32,5 @@ export function cover(entry, type) {
     <div class="bar"${total && progress && !done ? '' : ' style="visibility:hidden"'}><i style="width:${percent}%"></i></div>
     <h2>${esc(media.title.userPreferred)}</h2>
     ${text ? `<p>${text}</p>` : ''}${score ? `<p>Scored ${score} out of 10</p>` : ''}
-    ${next ? `<p class="next">Episode ${next.episode} ${timeUntil(next.airingAt)}</p>` : ''}`)}</li>`;
+    ${next ? `<p class="next">${timeUntil(next.airingAt)}</p>` : ''}`)}</li>`;
 }

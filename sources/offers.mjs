@@ -1,13 +1,13 @@
 // What European shops ask for each Pop today. Only shops that send to Portugal and let their lists be read.
 import { priceOf } from '../catalog/prices.mjs';
 import { decode } from '../catalog/text.mjs';
-import { isSamePop, withOnlyVersion } from '../server/market.mjs';
-import { getJson, pause } from './http.mjs';
+import { isSamePop } from '../server/market.mjs';
+import { getJson, getText, pause } from './http.mjs';
 
 const BETWEEN_MS = 1500, SHOPIFY_BETWEEN_MS = 12_000, MAX_PAGES = 12;
 const OURS = ['dragon ball', 'one piece', 'naruto', 'boruto'];
 const isPop = (text) => /funko|\bpop\b/i.test(text);
-const isPreorder = (text) => /pre-?\s?(?:order|pedido|venta|venda|reserva)|fecha estimada/i.test(text);
+const isPreorder = (text) => /pre-?\s?(?:order|pedido|venta|venda|reserva)|\breserva\b|fecha estimada/i.test(text);
 
 /** Shopify shops: only the sections with our Pops, slowly, because they soon ask to wait. */
 async function shopify({ host, sections }) {
@@ -42,17 +42,41 @@ async function woocommerce({ host }) {
   return found;
 }
 
+const ECWID_PAGE = 60;
+/** The product cards on a page of an Ecwid shop. Only what can be bought has the button. */
+export function ecwidCards(html) {
+  return html.split('class="grid-product grid-product--id-').slice(1).flatMap((card) => {
+    const title = decode(card.match(/grid-product__title-inner">([^<]+)/)?.[1] ?? '').trim();
+    const price = Number(card.match(/price-value[^>]*>(?:<!--[^>]*-->)*€([\d.]+)/)?.[1]);
+    const url = card.match(/href="(https:[^"]+)"/)?.[1];
+    if (!url || !price || !/Añadir a la cesta/.test(card) || !isPop(title) || !priceOf({ title, variants: [{ price, available: true }] }, 'EUR')) return [];
+    return [{ title, price, preorder: isPreorder(title), url }];
+  });
+}
+
+async function ecwid({ host, sections }) {
+  const found = [];
+  for (const section of sections) for (let page = 0; page < MAX_PAGES; page++) {
+    const html = await getText(`https://${host}/products/${section}${page ? `?offset=${page * ECWID_PAGE}` : ''}`);
+    found.push(...ecwidCards(html));
+    await pause(BETWEEN_MS);
+    if (html.split('class="grid-product grid-product--id-').length <= ECWID_PAGE) break;
+  }
+  return found;
+}
+
 // `shipping` is what one Pop costs to send to mainland Portugal, from the shop's own page.
 export const SHOPS = [
   { site: 'Grail Empire', read: shopify, host: 'grailempireshop.com', sections: ['dragon-ball', 'one-piece', 'naruto', 'funko-pop-boruto'], shipping: 4.5 },
   { site: 'Versus', read: shopify, host: 'versusgamecenter.pt', sections: ['funko-pop'], shipping: 5.9 },
+  { site: 'Yumbipop', read: ecwid, host: 'yumbipop.com', sections: ['dragon-ball', 'one-piece', 'naruto'], shipping: 6.9 },
   { site: 'FanCity', read: shopify, host: 'fancity.es', sections: ['funkos-dragon-ball', 'funko-one-piece', 'funko-naruto'], shipping: 8.99 },
   { site: 'Dreamspop', read: woocommerce, host: 'dreamspop.com', shipping: 12.29 },
 ];
 
-/** Puts every listing with the Pop it belongs to. Listings without a box number are left out. */
+/** Puts every listing with the Pop it belongs to. Listings without a box number are left out, and shops always name the finish. */
 export function matchOffers(listings, pops) {
-  const byNumber = Map.groupBy(withOnlyVersion(pops, pops).filter((p) => p.number), (p) => String(p.number));
+  const byNumber = Map.groupBy(pops.filter((p) => p.number), (p) => String(p.number));
   const offers = {};
   for (const { site, shipping, title, price, preorder, url } of listings) {
     const numbers = new Set(title.match(/\d{2,4}/g) ?? []);

@@ -9,7 +9,7 @@ export default async function handler(req, res) {
   if (!id) return res.status(401).json({ error: 'No key' });
   try {
     const saved = await read(id, 'data');
-    if (req.method === 'GET') return res.status(200).json({ values: saved?.values ?? null });
+    if (req.method === 'GET') return res.status(200).json({ values: saved?.values ?? null, prices: (await read(id, 'push'))?.state?.prices ?? {} });
     if (req.method !== 'PUT') return res.status(405).json({ error: 'Not possible' });
     const { values } = req.body ?? {};
     if (!values || typeof values !== 'object' || JSON.stringify(values).length > MAX_SIZE) return res.status(400).json({ error: 'Not a shelf' });

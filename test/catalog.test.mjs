@@ -1,7 +1,6 @@
 import { describesSame, isSamePop, vintedOffers, titleWithNumber, withBestShop } from '../server/market.mjs';
-import { ebayOffers, searchEbay } from '../server/ebay.mjs';
 import { priceQuestion } from '../js/pops/price-question.js';
-import { matchOffers } from '../sources/offers.mjs';
+import { ecwidCards, matchOffers } from '../sources/offers.mjs';
 import { watchPrices } from '../server/price-watch.mjs';
 import { dealNews, premieres, withNews } from '../js/notices/news.js';
 import { dealsIn } from '../sources/deals.mjs';
@@ -294,8 +293,8 @@ test('a wanted Pop is announced when it gets clearly cheaper', async () => {
 test('shop listings go with the right version of a Pop', () => {
   const pops = [{ id: 'a', name: 'Super Vegeta', franchise: 'Dragon Ball', line: 'Pop', number: 2646, finish: null }, { id: 'b', name: 'Super Vegeta', franchise: 'Dragon Ball', line: 'Pop', number: 2646, finish: 'Chase' }];
   const listing = (title) => ({ site: 'S', shipping: 4.5, title, price: 20, url: `https://s/${title}` });
-  const offers = matchOffers([listing('Funko Pop Super Vegeta 2646 SE Dragon Ball'), listing('Funko Pop Super Vegeta 2646 Chase'), listing('funko pop 2646 super vegeta opcion chase 16 leer descripcion'), listing('Funko Pop Batman 2646'), listing('Funko Pop Super Vegeta')], pops);
-  assert.deepEqual([offers.a.length, offers.b.length, Object.keys(offers).length], [2, 1, 2]);
+  const offers = matchOffers([listing('Funko Pop Super Vegeta 2646 SE Dragon Ball'), listing('Funko Pop Super Vegeta 2646 Chase'), listing('funko pop 2646 super vegeta opcion chase 16 leer descripcion'), listing('Funko Pop! Super Vegeta 2646 (SE) (chase aleatorio)'), listing('Funko Pop Batman 2646'), listing('Funko Pop Super Vegeta')], pops);
+  assert.deepEqual([offers.a.length, offers.b.length, Object.keys(offers).length], [3, 1, 2]);
 });
 
 test('manga volumes and ads for many Pops are not one Pop', () => {
@@ -323,17 +322,10 @@ test('the question for ChatGPT names the version and the price to beat', () => {
   assert.match(priceQuestion({ ...pop, finish: null }), /ordinary version/);
 });
 
-test('eBay offers carry their shipping, and only euros count', async (t) => {
-  const item = (extra) => ({ title: 'Funko Pop Lunch 1998', price: { value: '9.50', currency: 'EUR' }, itemWebUrl: 'https://www.ebay.es/itm/1?_skw=x', ...extra });
-  const answer = { itemSummaries: [item({ shippingOptions: [{ shippingCost: { value: '7.00', currency: 'EUR' } }, { shippingCost: { value: '4.20', currency: 'EUR' } }] }), item({}), item({ conditionId: '7000' }), item({ price: { value: '5', currency: 'GBP' } })] };
-  assert.deepEqual(ebayOffers(answer).map((o) => [o.total, o.shipping, o.url]), [[9.5, 4.2, 'https://www.ebay.es/itm/1'], [9.5, undefined, 'https://www.ebay.es/itm/1']]);
-  assert.deepEqual(ebayOffers({}), []);
-  const asked = [];
-  t.mock.method(globalThis, 'fetch', async (url, options) => {
-    asked.push([url, options]);
-    return url.includes('oauth2') ? Response.json({ access_token: 'T', expires_in: 7200 }) : options.headers['x-ebay-c-marketplace-id'] === 'EBAY_DE' ? new Response('no', { status: 500 }) : Response.json(answer);
-  });
-  assert.equal((await searchEbay('funko lunch 1998')).length, 4);
-  assert.equal(asked[1][1].headers.authorization, 'Bearer T');
-  assert.match(decodeURIComponent(asked[1][0]), /deliveryCountry:PT/);
+test('Yumbipop cards give the name and price of what can be bought', () => {
+  const card = (title, button) => `<div class="grid-product grid-product--id-1"><a href="https://yumbipop.com/products/x" class="grid-product__image"></a><div class="grid-product__title-inner">${title}</div><s>€32.85</s><div class="grid-product__price-value ec-price-item"><!--[--><!--[-->€15.85<!--]--></div>${button}</div>`;
+  const buy = '<span class="form-control__button-text"><!--[--> Añadir a la cesta</span>';
+  assert.deepEqual(ecwidCards(card('Funko Pop! Jiraiya 2565 - Naruto RESERVA', buy)), [{ title: 'Funko Pop! Jiraiya 2565 - Naruto RESERVA', price: 15.85, preorder: true, url: 'https://yumbipop.com/products/x' }]);
+  assert.deepEqual(ecwidCards(card('Funko Pop! Jiraiya 2565 - Naruto', 'Agotado')), []);
+  assert.equal(isSamePop('Funko Pop! Super Vegeta 2646 (SE) (opción aleatoria de chase) - Dragon Ball Z', { name: 'Super Vegeta', number: 2646, finish: 'Chase' }), false);
 });

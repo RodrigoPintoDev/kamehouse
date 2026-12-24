@@ -27,7 +27,7 @@ export const getPop = (id) => byId.get(id);
 export const versionOf = (p) => joined([p.line !== 'Pop' && p.line, p.finish, p.chaseFinish?.toLowerCase()]);
 export const labelOf = (p) => joined([p.name, p.finish, p.chaseFinish?.toLowerCase()]);
 export const seriesAndYear = (p) => joined([seriesName(p), p.year]);
-export const exclusiveText = (p) => (!p.exclusive || p.exclusive === 'Exclusive' ? p.exclusive ?? '' : `${p.exclusive} exclusive`);
+export const exclusiveText = (p) => (!p.exclusive || /^Exclusive$|Edition$/.test(p.exclusive) ? p.exclusive ?? '' : `${p.exclusive} exclusive`);
 export const flagOf = (p) => (p.preorder ? 'Pre-order' : p.added && Date.now() - Date.parse(p.added) < NEW_FOR_MS ? 'New' : '');
 
 const searchText = (p) => fold(`${p.name} #${p.number ?? ''} ${p.finish ?? ''} ${p.chaseFinish ?? ''} ${p.exclusive ?? ''} ${seriesName(p)} ${p.line} ${p.year ?? ''}`)

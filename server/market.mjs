@@ -2,7 +2,6 @@
 // (see their robots.txt). Wallapop does not allow it, and My Pop Mania refuses the server, so they are not here.
 import { decode } from '../catalog/text.mjs';
 import { nameKey } from '../catalog/title.mjs';
-import { hasEbay, searchEbay } from './ebay.mjs';
 
 const HEADERS = { 'user-agent': 'kamehouse-pop-prices/1.0', 'accept-language': 'pt-PT,pt;q=0.9' };
 const TIMEOUT_MS = 15_000;
@@ -14,7 +13,7 @@ const BOX = '(?:caja|cja|caixa|bo[iî]te|scatola|box|verpackung)';
 /** An empty box, or a figure without one. */
 const NOT_COMPLETE = new RegExp(`^\\W*(?:s[oó] )?${BOX}\\b|${BOX} (?:vac[ií]a|vazia|vide|vuota|only)|empty|(?:no|sem|sin|sans|senza|ohne|without) ${BOX}|\\bloose\\b|\\boob\\b`, 'i');
 /** "Non chase", "no es chase", "possible chase": the word is there, the version is not. */
-const NOT_CHASE = /(?:\b(?:non?|not|n[aã]o|nao|sem|sin|sans|pas|ohne|kein|keine|without|isn.?t|possible|poss[ií]vel|posible|chance|hip[oó]tese|opci[oó]n|op[cç][aã]o)\b)(?:\W+\p{L}+){0,2}?\W*chase\b/giu;
+const NOT_CHASE = /(?:\b(?:non?|not|n[aã]o|nao|sem|sin|sans|pas|ohne|kein|keine|without|isn.?t|possible|poss[ií]vel|posible|chance|hip[oó]tese|opci[oó]n|op[cç][aã]o)\b)(?:\W+\p{L}+){0,2}?\W*chase\b|\bchase\W+(?:is\W+)?(?:aleatori[oa]|al azar|random|pos+i(?:ble|vel))/giu;
 const COMMON = /\b(?:common|comum|com[uú]n|commune?|regular|normale?)\b/i;
 const FINISHES = [/chase/i, /glow|gitd|brilha|fosforesc|leucht/i, /metal/i, /flocked|veludo/i, /chrome|cromad/i, /diamond|diamant/i, /pearl|p[eé]rola/i];
 const IGNORED = new Set(['with', 'the', 'and', 'funko', 'pop']);
@@ -134,7 +133,7 @@ export function withBestShop(offers, inShops, wanted) {
 
 /** The cheapest offers for a Pop. `inShops` are the shop offers found by the daily update. */
 export async function offersFor(pop, wanted = 5, inShops = []) {
-  const answers = await Promise.allSettled([...queriesFor(pop).flatMap((q) => SOURCES.map((read) => read(q))), classifieds(pop), ...(hasEbay() ? [searchEbay(queriesFor(pop)[0])] : [])]);
+  const answers = await Promise.allSettled([...queriesFor(pop).flatMap((q) => SOURCES.map((read) => read(q))), classifieds(pop)]);
   for (const a of answers) if (a.status === 'rejected') console.warn('market:', a.reason.message);
   if (!inShops.length && answers.every((a) => a.status === 'rejected')) throw new Error('No site answered');
   const offers = [...new Map([...answers.flatMap((a) => a.value ?? []).filter((o) => o.total > 0 && isSamePop(titleWithNumber(o, pop), pop)), ...inShops.map((o) => ({ ...o, about: '' }))].map((o) => [o.url, o])).values()]

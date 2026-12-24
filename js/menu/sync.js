@@ -2,6 +2,7 @@
 // Each part (marks, games, ...) carries the time it last changed, and the latest one wins.
 import { $, sendLink, toast } from '../lib/dom.js';
 import { KEYS, load, onSave, save } from '../lib/storage.js';
+import { keepPrices } from '../pops/prices.js';
 
 const LINK = '#sync=';
 const PARTS = ['marks', 'collections', 'user', 'suggestions', 'games', 'timer', 'notices', 'owned', 'shared'];
@@ -26,8 +27,9 @@ export async function ask(path, method = 'GET', body) {
 
 /** Takes over whatever changed more recently elsewhere. */
 async function receive() {
-  const { values } = await ask('shelf');
+  const { values, prices } = await ask('shelf');
   looked = Date.now();
+  keepPrices(prices ?? {});
   const newer = PARTS.filter((p) => values?.[p] && values[p].at > (sync.changed[p] ?? 0));
   applying = true;
   for (const p of newer) if (save(KEYS[p], values[p].value)) sync.changed[p] = values[p].at;
