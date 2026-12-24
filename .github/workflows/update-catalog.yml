@@ -28,4 +28,5 @@ jobs:
           git config user.name "Rodrigo Pinto"
           git config user.email "98023955+RodrigoPintoDev@users.noreply.github.com"
           git commit -m "Update Pop list"
+          git pull -q --rebase # something may have been published meanwhile
           git push
