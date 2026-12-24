@@ -42,7 +42,7 @@ async function woocommerce({ host }) {
   return found;
 }
 
-const ECWID_PAGE = 60;
+const ECWID_PAGE = 60, EMPTY_AGAIN_MS = 8000;
 /** The product cards on a page of an Ecwid shop. Only what can be bought has the button. */
 export function ecwidCards(html) {
   return html.split('class="grid-product grid-product--id-').slice(1).flatMap((card) => {
@@ -54,13 +54,24 @@ export function ecwidCards(html) {
   });
 }
 
+const cardsOn = (html) => html.split('class="grid-product grid-product--id-').length - 1;
+/** The shop sometimes answers with a page without products. That is not the same as having none. */
+async function ecwidPage(url, needsCards) {
+  const html = await getText(url);
+  if (!needsCards || cardsOn(html)) return html;
+  await pause(EMPTY_AGAIN_MS);
+  const again = await getText(url);
+  if (!cardsOn(again)) throw new Error(`no products on ${url}`);
+  return again;
+}
+
 async function ecwid({ host, sections }) {
   const found = [];
   for (const section of sections) for (let page = 0; page < MAX_PAGES; page++) {
-    const html = await getText(`https://${host}/products/${section}${page ? `?offset=${page * ECWID_PAGE}` : ''}`);
+    const html = await ecwidPage(`https://${host}/products/${section}${page ? `?offset=${page * ECWID_PAGE}` : ''}`, page === 0);
     found.push(...ecwidCards(html));
     await pause(BETWEEN_MS);
-    if (html.split('class="grid-product grid-product--id-').length <= ECWID_PAGE) break;
+    if (cardsOn(html) < ECWID_PAGE) break;
   }
   return found;
 }
