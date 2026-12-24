@@ -6,9 +6,10 @@ const words = (p) => encodeURIComponent(['funko', p.name.replace(/\s*\(.*?\)/g, 
 const SITES = [
   ['Wallapop', (q) => `https://pt.wallapop.com/search?keywords=${q}&order_by=price_low_to_high&min_sale_price=${FROM}`],
   ['Vinted', (q) => `https://www.vinted.pt/catalog?search_text=${q}&order=price_low_to_high&price_from=${FROM}&currency=EUR`],
+  ['My Pop Mania', (q, p) => `https://www.mypopmania.pt/search?q=${encodeURIComponent([p.name.replace(/\s*\(.*?\)/g, ''), p.number].filter(Boolean).join(' '))}`],
   ['eBay', (q) => `https://www.ebay.ie/sch/i.html?_nkw=${q}&_sop=15&LH_BIN=1&_udlo=${FROM}`],
 ];
-export const shopLinks = (p) => `<div class="cheapest"><h3>Cheapest now, before shipping</h3><ul id="offers"><li>Looking.</li></ul>${SITES.map(([name, address]) => externalLink(address(words(p)), name)).join('')}</div>`;
+export const shopLinks = (p) => `<div class="cheapest"><h3>Cheapest now, before shipping</h3><ul id="offers"><li>Looking.</li></ul>${SITES.map(([name, address]) => externalLink(address(words(p), p), name)).join('')}</div>`;
 
 const price = (n) => new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR' }).format(n);
 const row = (o) => `<li>${externalLink(o.url, `<b>${price(o.total)}</b><span>${esc(o.site)}<small>${esc(o.title)}</small></span>`)}</li>`;
@@ -20,7 +21,7 @@ export async function loadOffers(p, only) {
   try {
     const res = await fetch(`api/prices?${new URLSearchParams({ name: p.name, number: p.number ?? '', finish: p.finish ?? '', look: p.chaseFinish ?? '', only: only ? '1' : '' })}`);
     if (!res.ok) throw new Error(res.status);
-    html = (await res.json()).offers.map(row).join('') || '<li>None found on Vinted, OLX or My Pop Mania.</li>';
+    html = (await res.json()).offers.map(row).join('') || '<li>None found on Vinted or OLX.</li>';
   } catch { html = '<li>The prices did not load.</li>'; }
   if (list.isConnected) list.innerHTML = html;
 }

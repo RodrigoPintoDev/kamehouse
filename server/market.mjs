@@ -1,5 +1,5 @@
-// The cheapest second-hand and shop offers for one Pop. Reads the ordinary search pages, which these sites allow
-// (see their robots.txt). Wallapop does not allow it, so it is not here.
+// The cheapest second-hand offers for one Pop. Reads the ordinary search pages, which these sites allow
+// (see their robots.txt). Wallapop does not allow it, and My Pop Mania refuses the server, so they are not here.
 import { decode } from '../catalog/text.mjs';
 import { nameKey } from '../catalog/title.mjs';
 
@@ -36,24 +36,6 @@ export function olxOffers(html) {
     .map((a) => ({ site: 'OLX', title: a.title, total: a.price.regularPrice.value, url: a.url }));
 }
 
-const SHOP = 'https://www.mypopmania.pt';
-let shopPages = null; // every product address, kept while the server stays awake
-
-/** The price on a product page, or nothing when it is sold out. */
-export function shopOffer(html, url) {
-  const nodes = [...html.matchAll(/<script[^>]*ld\+json[^>]*>([\s\S]*?)<\/script>/g)].flatMap(([, json]) => { try { const data = JSON.parse(json); return data['@graph'] ?? [data]; } catch { return []; } });
-  const product = nodes.find((n) => n['@type'] === 'Product');
-  const offer = [product?.offers].flat()[0];
-  return offer && /InStock|PreOrder/i.test(offer.availability) ? [{ site: 'My Pop Mania', title: product.name, total: Number(offer.price ?? offer.lowPrice), url }] : [];
-}
-
-/** My Pop Mania has no search that can be read, but its addresses hold the name and the box number. */
-async function shopOffers(pop) {
-  shopPages ??= [...(await page(`${SHOP}/sitemap_products_1.xml`)).matchAll(/<loc>([^<]+)/g)].map(([, url]) => url).filter((url) => url.startsWith(`${SHOP}/products/`));
-  const url = shopPages.find((u) => isSamePop(u.split('/').pop().replaceAll('-', ' '), pop));
-  return url ? shopOffer(await page(url), url) : [];
-}
-
 /** Sellers write anything, so a listing only counts when its box number or its whole name says it is this Pop. */
 export function isSamePop(title, pop) {
   if (SEVERAL.test(title) || OTHER_THING.test(title) || NOT_COMPLETE.test(title)) return false;
@@ -70,9 +52,8 @@ export function isSamePop(title, pop) {
 }
 
 const SOURCES = [
-  async (pop, q) => vintedOffers(await page(`https://www.vinted.pt/catalog?search_text=${encodeURIComponent(q)}`)),
-  async (pop, q) => olxOffers(await page(`https://www.olx.pt/ads/q-${encodeURIComponent(q.replace(/\s+/g, '-'))}/`)),
-  shopOffers,
+  async (q) => vintedOffers(await page(`https://www.vinted.pt/catalog?search_text=${encodeURIComponent(q)}`)),
+  async (q) => olxOffers(await page(`https://www.olx.pt/ads/q-${encodeURIComponent(q.replace(/\s+/g, '-'))}/`)),
 ];
 
 /** Notes which Pops are the only version of their box number. */
@@ -85,7 +66,7 @@ export function withOnlyVersion(pops, all) {
 /** Every offer for a Pop, cheapest first. Shipping is not included, because the sites only work it out at the checkout. */
 export async function offersFor(pop) {
   const query = `funko ${pop.name.replace(/\s*\(.*?\)/g, '')} ${pop.number ?? ''}`.trim().toLowerCase();
-  const answers = await Promise.allSettled(SOURCES.map((read) => read(pop, query)));
+  const answers = await Promise.allSettled(SOURCES.map((read) => read(query)));
   for (const a of answers) if (a.status === 'rejected') console.warn('market:', a.reason.message);
   if (answers.every((a) => a.status === 'rejected')) throw new Error('No site answered');
   return answers.flatMap((a) => a.value ?? []).filter((o) => o.total > 0 && isSamePop(o.title, pop)).sort((a, b) => a.total - b.total);
