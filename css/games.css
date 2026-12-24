@@ -29,8 +29,9 @@
 #game-form > label, #game-form .pair label { display: block; margin-top: 14px; font-weight: 700; }
 #game-form .field { font-weight: 400; }
 #game-form .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-#game-status { display: grid; grid-template-columns: repeat(3, 1fr); }
+#game-status { display: grid; grid-template-columns: repeat(4, auto); }
 #game-status span { padding: 0 6px; }
 textarea.field { height: auto; padding: 10px 14px; }
 
 #game-status label { margin: 0; }
+#game-form #game-sale-row { display: flex; margin-top: 10px; font-size: 1rem; font-weight: 700; }

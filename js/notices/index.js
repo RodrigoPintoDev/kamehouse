@@ -3,6 +3,7 @@ import { $, esc, segments, setMessage, toast } from '../lib/dom.js';
 import { KEYS, load, save } from '../lib/storage.js';
 import { lastTab, rememberTab } from '../lib/tabs.js';
 import { coverAddress } from '../games/card.js';
+import { drawBundles } from './bundles.js';
 import { ask, sendNow } from '../menu/sync.js';
 import { PUSH_PUBLIC_KEY } from './key.js';
 import { CATEGORIES, firstState, gameNews, nextState, popNews, premieres, releaseNews, waitingFor, withNews } from './news.js';
@@ -50,6 +51,8 @@ function drawList(all) {
   const list = category === 'all' ? all : all.filter((n) => CATEGORIES[category][1].test(n.id));
   $('notices').innerHTML = list.map(row).join('');
   setMessage('notices-empty', list.length ? '' : '<p>Nothing new yet.</p>');
+  setMessage('bundles');
+  if (category === 'deals') drawBundles().catch(() => '').then((html) => { if (category === 'deals') { setMessage('bundles', html); if (html) setMessage('notices-empty'); } });
 }
 
 export async function showNotices() {

@@ -107,6 +107,7 @@
       <h1>Alerts</h1>
       <label class="switch">Send to this phone<input type="checkbox" role="switch" id="push"></label>
       <div class="segments" id="notice-kinds" role="radiogroup" aria-label="Show"></div>
+      <div id="bundles" hidden></div>
       <ul class="notices" id="notices"></ul>
       <div class="empty" id="notices-empty" hidden></div>
     </section>
@@ -203,6 +204,7 @@
           <label>Hours<input class="field" type="number" id="game-hours" min="0" max="99999" step="any" inputmode="decimal"></label>
           <label>Notes<input class="field" id="game-notes" maxlength="2000" autocomplete="off"></label>
         </div>
+        <label class="switch" id="game-sale-row">Tell me when it is on sale<input type="checkbox" role="switch" id="game-sale"></label>
         <div class="actions">
           <button type="button" class="plain" id="game-remove" hidden>Remove</button>
           <button class="solid" id="game-save"></button>

@@ -4,7 +4,7 @@ import { customCollections } from './collections.js';
 import { ALL, currentFranchise, seriesName } from './franchises.js';
 
 // The daily update lands in the repo first, so read it there. The copy next to the page is the backup.
-const DATA = 'https://raw.githubusercontent.com/RodrigoPintoDev/kamehouse/main/data';
+export const DATA = 'https://raw.githubusercontent.com/RodrigoPintoDev/kamehouse/main/data';
 const LISTS = [`${DATA}/pops.json`, 'data/pops.json'];
 const LIST_TIMEOUT_MS = 5000;
 const NEW_FOR_MS = 45 * 864e5;

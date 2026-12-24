@@ -11,10 +11,12 @@ import { reloadSuggestions } from './lists/suggestions.js';
 import { initSettings, showSettings } from './menu/settings.js';
 import { showStats } from './menu/stats.js';
 import { initSync, receiveSync } from './menu/sync.js';
+import { saleNews } from './notices/news.js';
 import { checkDeals, checkNews, drawUnread, initNotices, showNotices } from './notices/index.js';
 import { allPops, loadDeals } from './pops/catalog.js';
 import { collectionsChanged, initPops, showPops, showWanted } from './pops/index.js';
 import { markOf, reloadMarks } from './pops/marks.js';
+import { keepPrices } from './pops/prices.js';
 import { initTimer, showTimer } from './timer/index.js';
 
 const VIEWS = {
@@ -62,7 +64,7 @@ initGames();
 initSettings();
 initNotices();
 initTimer();
-initSync((keys) => keys.forEach((key) => RELOAD[key]?.()));
+initSync((keys) => keys.forEach((key) => RELOAD[key]?.()), ({ prices, sales }) => { keepPrices(prices); checkDeals(saleNews(allGames(), sales)); });
 const ready = initPops(news);
 addEventListener('hashchange', route);
 route();

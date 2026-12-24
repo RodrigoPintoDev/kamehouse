@@ -2,6 +2,7 @@
 import { askChat } from '../lib/chat.js';
 import { esc, externalLink } from '../lib/dom.js';
 import { priceQuestion } from './price-question.js';
+import { priceHistory } from './price-history.js';
 import { delivered, euros, keepPrices } from './prices.js';
 
 const FROM = 4; // euros, which leaves out protectors and stickers
@@ -11,7 +12,7 @@ const SITES = [
   ['My Pop Mania', (q, p) => `https://www.mypopmania.pt/search?q=${encodeURIComponent([p.name.replace(/\s*\(.*?\)/g, ''), p.number].filter(Boolean).join(' '))}`],
   ['eBay', (q) => `https://www.ebay.ie/sch/i.html?_nkw=${q}&_sop=15&LH_BIN=1&_udlo=${FROM}`],
 ];
-export const shopLinks = (p) => `<div class="cheapest"><h3>Cheapest now</h3><ul id="offers"><li>Looking.</li></ul>${SITES.map(([name, address]) => externalLink(address(words(p), p), name)).join('')}<button type="button" class="solid" id="ask-price">Ask ChatGPT</button></div>`;
+export const shopLinks = (p) => `<div class="cheapest"><h3>Cheapest now</h3><ul id="offers"><li>Looking.</li></ul>${priceHistory(p.id)}${SITES.map(([name, address]) => externalLink(address(words(p), p), name)).join('')}<button type="button" class="solid" id="ask-price">Ask ChatGPT</button></div>`;
 
 /** Shops say what shipping costs, second-hand sites only at the checkout. */
 const row = (o) => `<li>${externalLink(o.url, `<b>${euros(delivered(o))}</b><span>${esc(o.site)}, ${o.shipping == null ? 'plus shipping' : 'delivered'}${o.preorder ? ', pre-order' : ''}<small>${esc(o.title)}</small></span>`)}</li>`;

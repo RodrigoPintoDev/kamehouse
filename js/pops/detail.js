@@ -4,7 +4,6 @@ import { markButtons, paragraph } from './card.js';
 import { allPops, exclusiveText, getPop, seriesAndYear, versionOf } from './catalog.js';
 import { markOf } from './marks.js';
 import { initOwnForm, ownForm } from './own-form.js';
-import { money } from './owned.js';
 import { loadOffers, shopLinks } from './shop-links.js';
 import { gallery, keptPhoto, placeholder } from './photo.js';
 
@@ -32,7 +31,6 @@ export function openDetail(p) {
     <div class="text"><h2 id="detail-name">${esc(p.name)}</h2>
     ${paragraph(joined([p.number && `#${p.number}`, versionOf(p), seriesAndYear(p)]))}
     ${paragraph(exclusiveText(p))}
-    ${paragraph(p.price && `About ${money(p.price)} in shops`)}
     ${paragraph(p.borrowedPhoto && 'Photo of another version')}
     <p>${sourceLink(p)}</p></div>
     ${markButtons(p)}${shopLinks(p)}${ownForm(p)}`;

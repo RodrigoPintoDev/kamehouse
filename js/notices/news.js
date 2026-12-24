@@ -38,6 +38,12 @@ export function nextState(pops, games, state, today, waiting = []) {
 /** Offers that were not there last time. `told` are the ids already sent. */
 export const dealNews = (deals, told, since) => deals.filter((d) => d.at >= since && !told.includes(d.id));
 
+/** Games to hear about that are on sale. `sales` maps their ids to { store, price, before, url, at }. */
+export const saleNews = (games, sales) => games.filter((g) => g.sale && sales[g.id]).map((g) => {
+  const { store, price, before, url, at } = sales[g.id];
+  return { id: `deal:sale:${g.id}:${price}`, at, title: `${g.title} for €${price.toFixed(2)}`, text: `${store}, was €${before.toFixed(2)}`, image: g.cover, link: url };
+});
+
 /** Anime and films on the list that started in the last month. */
 const PREMIERE_DAYS = 30;
 export function premieres(entries, today) {

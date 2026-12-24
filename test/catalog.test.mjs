@@ -1,8 +1,11 @@
 import { describesSame, isSamePop, vintedOffers, titleWithNumber, withBestShop } from '../server/market.mjs';
+import { bundlesFor } from '../js/pops/bundles.js';
+import { historyLine } from '../js/pops/price-history.js';
+import { watchSales } from '../server/game-sales.mjs';
 import { priceQuestion } from '../js/pops/price-question.js';
 import { ecwidCards, matchOffers } from '../sources/offers.mjs';
 import { watchPrices } from '../server/price-watch.mjs';
-import { dealNews, premieres, withNews } from '../js/notices/news.js';
+import { dealNews, premieres, saleNews, withNews } from '../js/notices/news.js';
 import { dealsIn } from '../sources/deals.mjs';
 import { arrangePhotos } from '../catalog/arrange.mjs';
 import { applyPrices, priceOf } from '../catalog/prices.mjs';
@@ -287,7 +290,9 @@ test('a wanted Pop is announced when it gets clearly cheaper', async () => {
   const cost = { a: 15, b: 19, c: 5 };
   const { news, prices: next } = await watchPrices(pops, prices, '3', 10_000, async (p) => [{ total: cost[p.id], site: 'Vinted', url: 'https://x' }]);
   assert.deepEqual(news.map((n) => n.title), ['a for €15.00']);
-  assert.deepEqual(next.c, { price: 5, at: '3' });
+  assert.deepEqual(next.c, { price: 5, at: '3', past: [['3', 5]] });
+  assert.deepEqual(next.a.past, [['1', 20], ['3', 15]]);
+  assert.deepEqual((await watchPrices([{ id: 'a', name: 'a' }], { a: { price: 90, at: '1' } }, '3', 10_000, async () => [{ total: 60, site: 'Vinted', url: 'https://x' }])).news, []);
 });
 
 test('shop listings go with the right version of a Pop', () => {
@@ -328,4 +333,27 @@ test('Yumbipop cards give the name and price of what can be bought', () => {
   assert.deepEqual(ecwidCards(card('Funko Pop! Jiraiya 2565 - Naruto RESERVA', buy)), [{ title: 'Funko Pop! Jiraiya 2565 - Naruto RESERVA', price: 15.85, preorder: true, url: 'https://yumbipop.com/products/x' }]);
   assert.deepEqual(ecwidCards(card('Funko Pop! Jiraiya 2565 - Naruto', 'Agotado')), []);
   assert.equal(isSamePop('Funko Pop! Super Vegeta 2646 (SE) (opción aleatoria de chase) - Dragon Ball Z', { name: 'Super Vegeta', number: 2646, finish: 'Chase' }), false);
+});
+
+test('Pops are ordered together only where that is cheaper', () => {
+  const at = (site, total, shipping, more) => ({ site, total, shipping, ...more });
+  const offers = { a: [at('G', 15, 5), at('Y', 14, 7)], b: [at('G', 15, 5)], c: [at('G', 40, 5), at('Y', 10, 7)], d: [at('G', 60, 5)], e: [at('G', 10, 5, { preorder: true })] };
+  assert.deepEqual(bundlesFor(['a', 'b', 'c', 'd', 'e'], offers).map((b) => [b.site, b.rows.map((r) => r.id).join(''), b.total, b.saved]), [['Y', 'ac', 31, 6], ['G', 'ab', 35, 5]]);
+  const free = { a: [at('G', 40, 5, { freeFrom: 75 })], b: [at('G', 40, 5, { freeFrom: 75 })] };
+  assert.equal(bundlesFor(['a', 'b'], free)[0].total, 80);
+  assert.deepEqual(bundlesFor(['a'], free), []);
+});
+
+test('the price line needs a change, and says the lowest and highest', () => {
+  assert.equal(historyLine([['2026-12-01', 10]]), '');
+  assert.match(historyLine([['2026-12-01', 10], ['2026-12-10', 8]], '2026-12-20'), /Lowest €8\.00, highest €10\.00 since 1 Dec/);
+});
+
+test('a game sale is told once', async () => {
+  const games = [{ id: 'w1', title: 'Hades', sale: true }], sale = { store: 'Steam', price: 6.12, before: 24.5, url: 'https://s' };
+  const first = await watchSales(games, {}, '1', async () => sale);
+  assert.equal(saleNews(games, first.fresh)[0].title, 'Hades for €6.12');
+  assert.deepEqual((await watchSales(games, first.sales, '2', async () => ({ ...sale }))).fresh, {});
+  assert.deepEqual((await watchSales(games, first.sales, '2', async () => ({ ...sale, price: 24.5 }))).sales, {});
+  assert.deepEqual((await watchSales(games, first.sales, '2', async () => { throw new Error('busy'); })).sales, first.sales);
 });

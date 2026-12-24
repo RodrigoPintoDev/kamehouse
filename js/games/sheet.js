@@ -16,11 +16,15 @@ function drawFacts() {
     ${game.about ? `<div class="about"><p>${esc(game.about)}</p>${game.url ? externalLink(game.url, 'More') : ''}</div>` : ''}`;
 }
 
+/** Only these can be checked: Steam and the Nintendo eShop. */
+const drawSale = () => { $('game-sale-row').hidden = !['', 'PC', 'Switch', 'Switch 2'].includes($('game-platform').value); };
+
 const options = (names) => names.map((n) => `<option>${esc(n)}</option>`).join('');
 function drawConsoles(chosen) {
   const { own, others } = consoleChoices(game.platforms, chosen);
   $('game-platform').innerHTML = `<option value=""></option>${own.length ? `${options(own)}<hr>` : ''}${options(others)}`;
   $('game-platform').value = chosen;
+  drawSale();
 }
 
 export async function openGame(picked) {
@@ -33,6 +37,7 @@ export async function openGame(picked) {
   const only = !saved && game.platforms?.length === 1 ? consoleName(game.platforms[0]) : '';
   drawConsoles(consoleName(game.platform || only));
   $('game-notes').value = game.notes ?? '';
+  $('game-sale').checked = Boolean(game.sale);
   $('game-save').textContent = saved ? 'Save' : 'Add';
   $('game-remove').hidden = !saved;
   drawFacts();
@@ -49,7 +54,7 @@ function saveGame(e) {
   const status = document.querySelector('[name=game-status]:checked').value;
   const saved = putGame({
     ...game, status, hours: Number($('game-hours').value) || null, rating: Number($('game-rating').value) || null,
-    platform: $('game-platform').value, notes: $('game-notes').value.trim(),
+    platform: $('game-platform').value, notes: $('game-notes').value.trim(), sale: ($('game-sale').checked && !$('game-sale-row').hidden) || undefined,
   });
   if (!saved) return toast('This browser is not letting the site save. Check that you are not in a private tab.');
   $('game').close();
@@ -62,6 +67,7 @@ export function initSheet(saved) {
   closeOnOutsideTap('game');
   $('game-rating').innerHTML = `<option value=""></option>${Array.from({ length: MAX_RATING }, (_, i) => MAX_RATING - i).map((n) => `<option value="${n}">${n}/${MAX_RATING}</option>`).join('')}`;
   $('game-form').addEventListener('submit', saveGame);
+  $('game-platform').addEventListener('change', drawSale);
   $('game-remove').addEventListener('click', () => {
     if (!confirm(`Remove ${game.title}, with its hours and notes?`)) return;
     removeGame(game.id);

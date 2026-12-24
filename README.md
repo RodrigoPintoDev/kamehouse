@@ -39,7 +39,7 @@ A shared want list (`wants.html`) has its own random code, which only gives the 
 | `css` | One file per part of the page. Shared pieces are in `components.css` |
 | `catalog` | Cleans titles, recognises versions and merges records. Used by the daily update, the site and the API |
 | `sources` | One reader per kind of source. Add a Shopify shop with one line in `index.mjs` |
-| `api` | `anime.js` is the readable list at `/anime-list`, `collection.js` finds a collection by name, `games.js` searches Steam and older console games, `shelf.js` is the online backup, `wants.js` is the shared want list, `photo.js` the kept photos, `prices.js` the cheapest offers for a Pop (`server/market.mjs` searches second-hand sites live, `sources/offers.mjs` reads shops daily into `data/offers.json`), `push.js` and `daily.js` send notifications |
+| `api` | `anime.js` is the readable list at `/anime-list`, `collection.js` finds a collection by name, `games.js` searches Steam and older console games, `shelf.js` is the online backup, `wants.js` is the shared want list, `photo.js` the kept photos, `prices.js` the cheapest offers for a Pop (`server/market.mjs` searches second-hand sites live, `sources/offers.mjs` reads shops daily into `data/offers.json`), `push.js` and `watch.js` the daily prices of wanted Pops and games on sale, `daily.js` send notifications |
 | `server` | What the API files share |
 | `data` | `pops.json` is updated daily. `consoles.json` is made by `scripts/update-consoles.mjs`, by hand when needed |
 | `sw.js` | Lets the installed app open without a connection |

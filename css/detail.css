@@ -57,3 +57,10 @@ dialog h2 { padding-right: 48px; }
 .thumbs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
 .thumbs img:nth-child(n + 13) { display: none; }
 .thumbs img { width: 100%; aspect-ratio: 1; padding: 4px; object-fit: contain; border-radius: 8px; background: var(--photo); }
+
+/* How the price moved */
+.history { grid-column: 1 / -1; margin: 0; color: var(--soft); font-size: .875rem; }
+.history svg { display: block; width: 100%; height: 48px; }
+.history path { fill: none; stroke: var(--gi); stroke-width: 2; stroke-linejoin: round; }
+.history circle { fill: var(--gi); }
+.history rect { fill: transparent; }

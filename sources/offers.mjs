@@ -65,11 +65,11 @@ async function ecwid({ host, sections }) {
   return found;
 }
 
-// `shipping` is what one Pop costs to send to mainland Portugal, from the shop's own page.
+// `shipping` is what one Pop costs to send to mainland Portugal, from the shop's own page, and `freeFrom` the order that ships free.
 export const SHOPS = [
-  { site: 'Grail Empire', read: shopify, host: 'grailempireshop.com', sections: ['dragon-ball', 'one-piece', 'naruto', 'funko-pop-boruto'], shipping: 4.5 },
-  { site: 'Versus', read: shopify, host: 'versusgamecenter.pt', sections: ['funko-pop'], shipping: 5.9 },
-  { site: 'Yumbipop', read: ecwid, host: 'yumbipop.com', sections: ['dragon-ball', 'one-piece', 'naruto'], shipping: 6.9 },
+  { site: 'Grail Empire', read: shopify, host: 'grailempireshop.com', sections: ['dragon-ball', 'one-piece', 'naruto', 'funko-pop-boruto'], shipping: 4.5, freeFrom: 75 },
+  { site: 'Versus', read: shopify, host: 'versusgamecenter.pt', sections: ['funko-pop'], shipping: 5.9, freeFrom: 100 },
+  { site: 'Yumbipop', read: ecwid, host: 'yumbipop.com', sections: ['dragon-ball', 'one-piece', 'naruto'], shipping: 6.9, freeFrom: 90 },
   { site: 'FanCity', read: shopify, host: 'fancity.es', sections: ['funkos-dragon-ball', 'funko-one-piece', 'funko-naruto'], shipping: 8.99 },
   { site: 'Dreamspop', read: woocommerce, host: 'dreamspop.com', shipping: 12.29 },
 ];
@@ -78,10 +78,10 @@ export const SHOPS = [
 export function matchOffers(listings, pops) {
   const byNumber = Map.groupBy(pops.filter((p) => p.number), (p) => String(p.number));
   const offers = {};
-  for (const { site, shipping, title, price, preorder, url } of listings) {
+  for (const { site, shipping, freeFrom, title, price, preorder, url } of listings) {
     const numbers = new Set(title.match(/\d{2,4}/g) ?? []);
     const pop = [...numbers].flatMap((n) => byNumber.get(n) ?? []).find((p) => isSamePop(title, p));
-    if (pop) (offers[pop.id] ??= []).push({ site, title, total: price, shipping, ...(preorder && { preorder }), url });
+    if (pop) (offers[pop.id] ??= []).push({ site, title, total: price, shipping, ...(freeFrom && { freeFrom }), ...(preorder && { preorder }), url });
   }
   return offers;
 }
@@ -93,8 +93,8 @@ export async function readOffers(pops, saved) {
   const results = await Promise.allSettled(SHOPS.map((shop) => (shop.read === shopify ? (turn = turn.catch(() => {}).then(() => shopify(shop))) : shop.read(shop))));
   const listings = [], failed = new Set();
   results.forEach((result, i) => {
-    const { site, shipping } = SHOPS[i];
-    if (result.status === 'fulfilled') { console.log(`${site}: ${result.value.length}`); listings.push(...result.value.map((l) => ({ ...l, site, shipping }))); return; }
+    const { site, shipping, freeFrom } = SHOPS[i];
+    if (result.status === 'fulfilled') { console.log(`${site}: ${result.value.length}`); listings.push(...result.value.map((l) => ({ ...l, site, shipping, freeFrom }))); return; }
     console.warn(`${site}: failed (${result.reason.message})`);
     failed.add(site);
   });

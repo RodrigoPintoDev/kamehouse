@@ -2,7 +2,6 @@
 // Each part (marks, games, ...) carries the time it last changed, and the latest one wins.
 import { $, sendLink, toast } from '../lib/dom.js';
 import { KEYS, load, onSave, save } from '../lib/storage.js';
-import { keepPrices } from '../pops/prices.js';
 
 const LINK = '#sync=';
 const PARTS = ['marks', 'collections', 'user', 'suggestions', 'games', 'timer', 'notices', 'owned', 'shared'];
@@ -14,7 +13,7 @@ const BACK_AFTER_MS = 5 * 60_000;
 let sync = load(KEYS.sync) ?? { key: null, changed: {}, sent: 0, pending: false };
 let applying = false;
 let timer, looked = 0;
-let onReceived;
+let onReceived, onWatched;
 
 const remember = () => save(KEYS.sync, sync);
 const newKey = () => btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(32)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, '');
@@ -27,14 +26,14 @@ export async function ask(path, method = 'GET', body) {
 
 /** Takes over whatever changed more recently elsewhere. */
 async function receive() {
-  const { values, prices } = await ask('shelf');
+  const { values, prices = {}, sales = {} } = await ask('shelf');
   looked = Date.now();
-  keepPrices(prices ?? {});
   const newer = PARTS.filter((p) => values?.[p] && values[p].at > (sync.changed[p] ?? 0));
   applying = true;
   for (const p of newer) if (save(KEYS[p], values[p].value)) sync.changed[p] = values[p].at;
   applying = false;
   if (newer.length) { remember(); onReceived(newer.map((p) => KEYS[p])); }
+  onWatched({ prices, sales });
   return values;
 }
 
@@ -106,9 +105,10 @@ export async function receiveSync() {
   } catch { sync = before; toast('That did not work. Check your connection and open the link again.'); }
 }
 
-/** `received(keys)` is called when another device changed something. */
-export function initSync(received) {
+/** `received(keys)` is called when another device changed something, and `watched({ prices, sales })` with what the daily check found. */
+export function initSync(received, watched) {
   onReceived = received;
+  onWatched = watched;
   $('sync-link').addEventListener('click', shareLink);
   initMove();
   onSave((key) => {

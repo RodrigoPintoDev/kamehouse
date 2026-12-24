@@ -48,6 +48,6 @@ export function cleanGames(list) {
     id: g.id, title: text(g.title, 160), status: Object.hasOwn(STATUSES, g.status) ? g.status : 'want',
     hours: number(g.hours, 99999), rating: number(g.rating, MAX_RATING), platform: text(g.platform, 60), notes: text(g.notes, 2000), reason: text(g.reason, 240),
     cover: secure(g.cover), url: secure(g.url), about: text(g.about, 600), released: text(g.released, 10), genres: words(g.genres), platforms: words(g.platforms), developer: text(g.developer, 120),
-    checked: text(g.checked, 10), changed: number(g.changed, 1e14) ?? undefined,
+    sale: g.sale === true || undefined, checked: text(g.checked, 10), changed: number(g.changed, 1e14) ?? undefined,
   }));
 }
