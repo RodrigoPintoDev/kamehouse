@@ -22,7 +22,7 @@ const VIEWS = {
   anime: { view: 'view-list', tab: 'anime', show: () => showList('anime') },
   games: { view: 'view-games', tab: 'games', show: showGames },
   menu: { view: 'view-menu', tab: 'menu', show() {} },
-  notices: { view: 'view-notices', tab: 'menu', show: showNotices },
+  notices: { view: 'view-notices', tab: 'notices', show: showNotices },
   timer: { view: 'view-timer', tab: 'menu', show: showTimer },
   stats: { view: 'view-stats', tab: 'menu', show: showStats },
   manga: { view: 'view-list', tab: 'menu', show: () => showList('manga') },

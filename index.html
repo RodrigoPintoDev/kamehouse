@@ -33,7 +33,8 @@
       <a href="#pops" data-tab="pops"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 15h16M8 8h8v7H8z"/></svg>Pops</a>
       <a href="#anime" data-tab="anime"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v12H3zM8 21h8M10.500 8.500v5l4-2.500z"/></svg>Anime</a>
       <a href="#games" data-tab="games"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10a5 5 0 0 1 0 10l-3-2h-4l-3 2A5 5 0 0 1 7 7zM8 10v4M6 12h4M16 11v2"/></svg>Games</a>
-      <a href="#menu" data-tab="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu<b class="unread" data-unread hidden></b></a>
+      <a href="#notices" data-tab="notices"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V10.500a6 6 0 0 1 12 0V17l2 1H4zM10 21h4"/></svg>Alerts<b class="unread" data-unread hidden></b></a>
+      <a href="#menu" data-tab="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu</a>
     </nav>
   </header>
 
@@ -94,7 +95,6 @@
       <h1>Menu</h1>
       <button type="button" class="solid" id="move" hidden>Move to mykamehouse.vercel.app</button>
       <ul class="menu">
-        <li><a href="#notices">Notifications<b class="unread" data-unread hidden></b></a></li>
         <li><a href="#wants">Want list</a></li>
         <li><a href="#stats">Stats</a></li>
         <li><a href="#timer">Voice timer</a></li>
@@ -104,7 +104,7 @@
     </section>
 
     <section id="view-notices" class="page" hidden>
-      <h1>Notifications</h1>
+      <h1>Alerts</h1>
       <label class="switch">On this phone<input type="checkbox" role="switch" id="push"></label>
       <div class="segments" id="notice-kinds" role="radiogroup" aria-label="Show"></div>
       <ul class="notices" id="notices"></ul>
