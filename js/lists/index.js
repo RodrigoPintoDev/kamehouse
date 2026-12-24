@@ -3,7 +3,7 @@ import { $, esc, segments, setMessage, toast } from '../lib/dom.js';
 import { openRecommend } from '../lib/recommend.js';
 import { KEYS, load, save } from '../lib/storage.js';
 import { fetchLists, OWNER, ProfileNotFound, usernameFrom } from './anilist.js';
-import { checkEpisodes } from '../notices/index.js';
+import { checkPremieres } from '../notices/index.js';
 import { cover, MEDIA } from './cover.js';
 import { offerAnime } from './recommend.js';
 import { getSuggestions, onSuggestionsChange, removeSuggestion, suggestionCard } from './suggestions.js';
@@ -49,14 +49,14 @@ async function updateLists() {
   const user = currentUser();
   const data = { ...(await fetchLists(user)), for: user, at: Date.now() };
   save(KEYS.lists, data);
+  checkPremieres(data.anime);
   return data;
 }
 
-/** Notices new episodes, also when the anime page is not opened. */
+/** Notices what premiered, also when the anime page is not opened. */
 export async function checkLists() {
   const cached = cachedLists(currentUser());
   if (!cached || Date.now() - cached.at < STALE_MS) return;
-  checkEpisodes(cached.anime);
   await updateLists();
 }
 
@@ -66,7 +66,7 @@ export async function showList(next = type) {
   $('recommend-open').hidden = type !== 'anime';
   const user = currentUser();
   const cached = cachedLists(user);
-  if (cached) { checkEpisodes(cached.anime); draw(cached); } else clearList(LOADING);
+  if (cached) draw(cached); else clearList(LOADING);
   if (cached?.anime[0]?.media.genres && Date.now() - cached.at < FRESH_MS) return;
   try {
     const data = await updateLists();

@@ -38,22 +38,26 @@ export function nextState(pops, games, state, today, waiting = []) {
 /** Offers that were not there last time. `told` are the ids already sent. */
 export const dealNews = (deals, told, since) => deals.filter((d) => d.at >= since && !told.includes(d.id));
 
-/** The groups in the history, by how an id starts. */
-export const CATEGORIES = { pops: ['Pops', /^(pop|released):/], games: ['Games', /^(out|date):/], deals: ['Offers', /^deal:/], anime: ['Anime', /^ep:/] };
-/** Episodes never ask for attention, because AniList already does that. */
-export const isQuiet = (n) => CATEGORIES.anime[1].test(n.id);
+/** Anime and films on the list that started in the last month. */
+const PREMIERE_DAYS = 30;
+export function premieres(entries, today) {
+  const oldest = new Date(Date.parse(today) - PREMIERE_DAYS * 864e5).toISOString().slice(0, 10);
+  return entries.filter((e) => ['PLANNING', 'CURRENT'].includes(e.status)).flatMap(({ media: m }) => {
+    const { year, month, day } = m.startDate ?? {};
+    const at = year && month && day ? [year, month, day].map((n) => String(n).padStart(2, '0')).join('-') : null;
+    if (!at || at > today || at < oldest) return [];
+    return [{ id: `start:${m.id}`, at, title: `${m.title.userPreferred} is out`, text: m.format === 'MOVIE' ? 'Film' : 'First episode', image: m.coverImage.large, link: '#anime' }];
+  });
+}
 
-const KEEP = 150, KEEP_QUIET = 10;
-const show = (n) => n.id.split(':')[1];
-/** Puts fresh news first. Of the episodes only the latest of each anime stays. */
+/** The groups in the history, by how an id starts. */
+export const CATEGORIES = { pops: ['Pops', /^(pop|released):/], games: ['Games', /^(out|date):/], deals: ['Offers', /^deal:/], anime: ['Anime', /^start:/] };
+
+const KEEP = 150;
+/** Puts fresh news first. Notices of single episodes, from before, are dropped. */
 export function withNews(list, news) {
   const fresh = news.filter((n) => !list.some((old) => old.id === n.id));
-  const quiet = new Set();
-  return [...fresh, ...list].filter((n) => {
-    if (!isQuiet(n)) return true;
-    if (quiet.has(show(n)) || quiet.size === KEEP_QUIET) return false;
-    return quiet.add(show(n));
-  }).slice(0, KEEP);
+  return [...fresh, ...list].filter((n) => !n.id.startsWith('ep:')).slice(0, KEEP);
 }
 
 /** Phones get one notification for many Pops, not one each. */

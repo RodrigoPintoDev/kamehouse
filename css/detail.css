@@ -20,7 +20,13 @@ dialog .text p { color: var(--soft); }
 dialog .marks { padding: 0 18px 20px; }
 .cheapest { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 0 18px 20px; }
 .cheapest h3 { grid-column: 1 / -1; margin: 0; font-size: .875rem; font-weight: 500; }
-.cheapest a { display: grid; place-items: center; min-height: 44px; border: 2px solid var(--line); border-radius: 8px; font-weight: 700; text-decoration: none; }
+.cheapest ul { grid-column: 1 / -1; color: var(--soft); }
+.cheapest li a { display: flex; align-items: center; gap: 14px; min-height: 52px; padding: 6px 0; text-decoration: none; }
+.cheapest li + li { border-top: 1px solid var(--line); }
+.cheapest li b { flex: none; min-width: 4.2em; font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+.cheapest li span { min-width: 0; color: var(--ink); }
+.cheapest li small { display: block; overflow: hidden; color: var(--soft); text-overflow: ellipsis; white-space: nowrap; }
+.cheapest > a { display: grid; place-items: center; min-height: 44px; border: 2px solid var(--line); border-radius: 8px; font-weight: 700; text-decoration: none; }
 
 /* Your copy */
 .own { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 0 18px 20px; }

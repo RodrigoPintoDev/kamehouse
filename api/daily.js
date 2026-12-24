@@ -1,15 +1,17 @@
-// Runs once a day (see vercel.json). Tells phones about new Dragon Ball Pops, wanted Pops that came out, offers and games
+// Runs once a day (see vercel.json). Tells phones about new Dragon Ball Pops, wanted Pops that came out or got cheaper, offers and games
 // that came out or got a date, then copies the photos of owned Pops.
 import { detailsOf, needsDetails } from '../js/games/sources.js';
 import { dealNews, firstState, gameNews, grouped, nextState, popNews, releaseNews, waitingFor } from '../js/notices/news.js';
 import { currentId } from '../js/pops/renamed.js';
 import { keepPhotos } from '../server/kept-photos.mjs';
+import { withOnlyVersion } from '../server/market.mjs';
+import { watchPrices } from '../server/price-watch.mjs';
 import { notify } from '../server/push.mjs';
 import { read, shelvesWith, write } from '../server/store.mjs';
 
 const DATA = `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}/data`; // updated together with the site
 const PHONE_COLLECTION = 'Dragon Ball'; // new Pops of the other collections only show up in the site's own history
-const PHOTOS_MS = 25_000;
+const PHOTOS_MS = 15_000, PRICES_MS = 20_000;
 
 /** Ids with this mark in a backup. */
 const marked = (values, mark) => new Set(Object.entries(values.marks?.value ?? {}).filter(([, m]) => m === mark).map(([id]) => currentId(id)));
@@ -28,8 +30,10 @@ async function tell(id, values, pops, deals, today) {
   const told = state.deals ?? [];
   let { devices } = push;
   const news = [...releaseNews(pops, isWanted, state, today), ...grouped(popNews(forPhone, state)), ...gameNews(games, state, today), ...dealNews(deals, told, state.ran)];
+  const cheaper = await watchPrices(withOnlyVersion(pops.filter((p) => isWanted(p.id) && !p.preorder), pops), state.prices ?? {}, today, PRICES_MS);
+  news.push(...cheaper.news);
   for (const n of news) devices = await notify(devices, n);
-  await write(id, 'push', { devices, state: { ...nextState(forPhone, games, state, today, waiting), deals: deals.map((d) => d.id) } });
+  await write(id, 'push', { devices, state: { ...nextState(forPhone, games, state, today, waiting), deals: deals.map((d) => d.id), prices: cheaper.prices } });
   return news.length;
 }
 

@@ -1,4 +1,6 @@
-import { dealNews, withNews } from '../js/notices/news.js';
+import { isSamePop, vintedOffers } from '../server/market.mjs';
+import { watchPrices } from '../server/price-watch.mjs';
+import { dealNews, premieres, withNews } from '../js/notices/news.js';
 import { dealsIn } from '../sources/deals.mjs';
 import { arrangePhotos } from '../catalog/arrange.mjs';
 import { applyPrices, priceOf } from '../catalog/prices.mjs';
@@ -247,8 +249,37 @@ test('only offers on second-hand sites are picked from a feed', () => {
   assert.deepEqual(titles(item('Vinted com portes grátis até 1 de janeiro'), item('Wallapop dá -100% nos envios'), item('Novo esquema de burla na Vinted'), item('Portes grátis na FNAC'), item('Vinted portes', 'javascript:x')), ['Vinted com portes grátis até 1 de janeiro', 'Wallapop dá -100% nos envios']);
 });
 
-test('the history keeps the latest episode of each anime and all other news', () => {
-  const ids = withNews([{ id: 'ep:1:4' }, { id: 'pop:a' }, { id: 'ep:2:1' }], [{ id: 'ep:1:5' }, { id: 'pop:a' }]).map((n) => n.id);
-  assert.deepEqual(ids, ['ep:1:5', 'pop:a', 'ep:2:1']);
+test('the history drops old episode notices and keeps other news', () => {
+  const ids = withNews([{ id: 'ep:1:4' }, { id: 'pop:a' }], [{ id: 'start:1' }, { id: 'pop:a' }]).map((n) => n.id);
+  assert.deepEqual(ids, ['start:1', 'pop:a']);
   assert.deepEqual(dealNews([{ id: 'deal:a', at: '2026-12-24' }, { id: 'deal:b', at: '2026-12-24' }, { id: 'deal:c', at: '2026-12-01' }], ['deal:a'], '2026-12-23').map((d) => d.id), ['deal:b']);
+});
+
+test('only films and first episodes on the list are announced', () => {
+  const entry = (id, status, date, format = 'TV') => { const [year, month, day] = date; return { status, media: { id, format, title: { userPreferred: `A${id}` }, coverImage: {}, startDate: { year, month, day } } }; };
+  const found = premieres([entry(1, 'PLANNING', [2026, 12, 20]), entry(2, 'CURRENT', [2026, 12, 24], 'MOVIE'), entry(3, 'PLANNING', [2027, 1, 5]), entry(4, 'CURRENT', [2026, 7, 1]), entry(5, 'COMPLETED', [2026, 12, 20]), entry(6, 'PLANNING', [2026, 12, null])], '2026-12-24');
+  assert.deepEqual(found.map((n) => [n.id, n.text]), [['start:1', 'First episode'], ['start:2', 'Film']]);
+});
+
+test('a listing counts only when it is this Pop, complete and alone', () => {
+  const beerus = { name: 'Beerus (Eating Noodles)', number: 1110, finish: null };
+  for (const title of ['Funko Beerus (Eating Noodles) 1110', 'beerus #1110 dbs', 'Funko pop Beerus eating noodles']) assert.ok(isSamePop(title, beerus), title);
+  for (const title of ['Caja Funko Pop Dragon Ball Beerus 1110', 'Beerus 1110 sem caixa', 'Lote funko beerus 1110', 'Beerus 120', 'Funko Beerus', 'Goku 1110', 'Beerus 1110 chase', 'Beerus 1110 empty box']) assert.ok(!isSamePop(title, beerus), title);
+  const metallic = { name: 'Vegeta', number: 10, finish: 'Metallic' };
+  assert.ok(!isSamePop('Funko Vegeta 10', metallic) && isSamePop('Funko Vegeta 10 metallic', metallic) && isSamePop('Funko Vegeta 10', { ...metallic, onlyVersion: true }));
+  assert.ok(!isSamePop('Vegeta 10 Metallic', { ...metallic, finish: null }));
+  assert.ok(isSamePop('Goku 1110 Chase', { name: 'Goku', number: 1110, finish: 'Chase' }));
+});
+
+test('Vinted prices are read with buyer protection', () => {
+  const html = '<a href="/items/12-funko-goku?referrer=catalog" class="x"><span>a</span><div class="y" title="Funko Goku, 9, marca: Funko Pop, estado: Bom, 10,00 €, 11,20 €" aria-hidden="true">';
+  assert.deepEqual(vintedOffers(html), [{ site: 'Vinted', title: 'Funko Goku, 9', total: 11.2, url: 'https://www.vinted.pt/items/12-funko-goku' }]);
+});
+
+test('a wanted Pop is announced when it gets clearly cheaper', async () => {
+  const pops = ['a', 'b', 'c'].map((id) => ({ id, name: id })), prices = { a: { price: 20, at: '1' }, b: { price: 20, at: '2' } };
+  const cost = { a: 15, b: 19, c: 5 };
+  const { news, prices: next } = await watchPrices(pops, prices, '3', 10_000, async (p) => [{ total: cost[p.id], site: 'Vinted', url: 'https://x' }]);
+  assert.deepEqual(news.map((n) => n.title), ['a for €15.00']);
+  assert.deepEqual(next.c, { price: 5, at: '3' });
 });

@@ -8,7 +8,7 @@ const QUERY = `query ($user: String) {
 }
 fragment lists on MediaListCollection {
   lists { isCustomList entries { status score(format: POINT_10_DECIMAL) progress updatedAt
-    media { id siteUrl title { userPreferred } genres seasonYear episodes chapters coverImage { large } nextAiringEpisode { episode airingAt } } } }
+    media { id siteUrl title { userPreferred } genres seasonYear episodes chapters format startDate { year month day } coverImage { large } nextAiringEpisode { episode airingAt } } } }
 }`;
 
 export class ProfileNotFound extends Error {}

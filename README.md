@@ -18,7 +18,7 @@ Entries are never deleted and ids never change, so saved marks keep working.
 
 Everything is kept in the browser and copied to a private Vercel Blob store through `api/shelf.js`. A device makes a random key on its first change and only that key opens its shelf. "Use on another device" in Settings makes a link with the key in it.
 
-The page compares Pops, games and episodes with the last visit and keeps the news under Notifications (`js/notices`). `api/daily.js` runs every morning after the list update and sends new Dragon Ball Pops, game releases and second-hand shipping offers (`data/deals.json`) to phones that turned notifications on.
+The page compares Pops, games and anime premieres with the last visit and keeps the news under Notifications (`js/notices`). `api/daily.js` runs every morning after the list update and sends new Dragon Ball Pops, game releases and second-hand shipping offers (`data/deals.json`) to phones that turned notifications on.
 
 Vercel holds the settings: `BLOB_READ_WRITE_TOKEN`, `PUSH_PUBLIC_KEY`, `PUSH_PRIVATE_KEY` and `CRON_SECRET`.
 
@@ -39,7 +39,7 @@ A shared want list (`wants.html`) has its own random code, which only gives the 
 | `css` | One file per part of the page. Shared pieces are in `components.css` |
 | `catalog` | Cleans titles, recognises versions and merges records. Used by the daily update, the site and the API |
 | `sources` | One reader per kind of source. Add a Shopify shop with one line in `index.mjs` |
-| `api` | `anime.js` is the readable list at `/anime-list`, `collection.js` finds a collection by name, `games.js` searches Steam and older console games, `shelf.js` is the online backup, `wants.js` is the shared want list, `photo.js` the kept photos, `push.js` and `daily.js` send notifications |
+| `api` | `anime.js` is the readable list at `/anime-list`, `collection.js` finds a collection by name, `games.js` searches Steam and older console games, `shelf.js` is the online backup, `wants.js` is the shared want list, `photo.js` the kept photos, `prices.js` the cheapest offers for a Pop (`server/market.mjs`), `push.js` and `daily.js` send notifications |
 | `server` | What the API files share |
 | `data` | `pops.json` is updated daily. `consoles.json` is made by `scripts/update-consoles.mjs`, by hand when needed |
 | `sw.js` | Lets the installed app open without a connection |
