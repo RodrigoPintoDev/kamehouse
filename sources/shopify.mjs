@@ -109,7 +109,11 @@ export const shopify = (shop) => ({
     const sections = shop.sectionFor ? list.map(shop.sectionFor) : shop.collections;
     const paths = sections?.map((c) => `/collections/${c}`) ?? [''];
     const records = [];
-    for (const path of paths) records.push(...await readCollection(shop, path, list));
+    for (const path of paths) {
+      try { records.push(...await readCollection(shop, path, list)); } catch (err) {
+        if (err.status !== 404 || paths.length < 2) throw err; // not every shop has every franchise
+      }
+    }
     return withoutStockPhotos(records);
   },
 });

@@ -37,7 +37,27 @@ export const franchises = [
     // "Naruto" is also a character, so on its own it only goes when a separator follows.
     inTitles: [[/^\s*naruto\s+(?=naruto)/i, ''], [/boruto\s*:?\s*naruto next generations?\s*[:-]?/i, ' '], [/naruto\s*:?\s*shippuden\s*[:-]?/i, ' '], [/(^|\s)naruto\s*(:|\s-)\s/i, ' ']],
   },
+  {
+    name: 'Elder Scrolls',
+    slug: 'elder-scrolls',
+    funkoPage: null, // funko.com has none
+    match: /elder\s*scrolls|skyrim/i,
+    searches: ['skyrim', 'elder scrolls'], // sellers name either
+    series: [[/skyrim/i, 'Skyrim'], [/online|morrowind/i, 'Online']],
+    inTitles: [[/(the\s*)?elder\s*scrolls(\s*v\b)?\s*[:-]?(\s*online)?(\s*[:-]?\s*(skyrim|morrowind))?\s*[:-]?|skyrim\s*[:-]?/gi, ' ']],
+  },
+  {
+    name: 'Elden Ring',
+    slug: 'elden-ring',
+    funkoPage: 'video-games/elden-ring',
+    match: /elden\s*ring/i,
+    series: [[/elden\s*ring/i, 'Elden Ring']],
+    inTitles: [[/elden\s*ring\s*[:-]?/gi, ' ']],
+  },
 ];
+
+/** What to type on other sites to find a franchise. */
+export const searchesFor = (name) => franchises.find((f) => f.name === name)?.searches ?? [name.toLowerCase()];
 
 export const franchiseOf = (text, list = franchises) => list.find((f) => f.match.test(text ?? '')) ?? null;
 

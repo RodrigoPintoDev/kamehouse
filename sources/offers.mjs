@@ -1,11 +1,12 @@
 // What European shops ask for each Pop today. Only shops that send to Portugal and let their lists be read.
+import { franchises, searchesFor } from '../catalog/franchises.mjs';
 import { priceOf } from '../catalog/prices.mjs';
 import { decode } from '../catalog/text.mjs';
 import { isSamePop } from '../server/market.mjs';
 import { getJson, getText, pause } from './http.mjs';
 
 const BETWEEN_MS = 1500, SHOPIFY_BETWEEN_MS = 12_000, MAX_PAGES = 12;
-const OURS = ['dragon ball', 'one piece', 'naruto', 'boruto'];
+const OURS = [...franchises.flatMap((f) => searchesFor(f.name)), 'boruto'];
 const isPop = (text) => /funko|\bpop\b/i.test(text);
 const isPreorder = (text) => /pre-?\s?(?:order|pedido|venta|venda|reserva)|\breserva\b|fecha estimada/i.test(text);
 
@@ -80,7 +81,7 @@ async function ecwid({ host, sections }) {
 export const SHOPS = [
   { site: 'Grail Empire', read: shopify, host: 'grailempireshop.com', sections: ['dragon-ball', 'one-piece', 'naruto', 'funko-pop-boruto'], shipping: 4.5, freeFrom: 75 },
   { site: 'Versus', read: shopify, host: 'versusgamecenter.pt', sections: ['funko-pop'], shipping: 5.9, freeFrom: 100 },
-  { site: 'Yumbipop', read: ecwid, host: 'yumbipop.com', sections: ['dragon-ball', 'one-piece', 'naruto'], shipping: 6.9, freeFrom: 90 },
+  { site: 'Yumbipop', read: ecwid, host: 'yumbipop.com', sections: ['dragon-ball', 'one-piece', 'naruto', 'videojuegos'], shipping: 6.9, freeFrom: 90 },
   { site: 'FanCity', read: shopify, host: 'fancity.es', sections: ['funkos-dragon-ball', 'funko-one-piece', 'funko-naruto'], shipping: 8.99 },
   { site: 'Dreamspop', read: woocommerce, host: 'dreamspop.com', shipping: 12.29 },
 ];

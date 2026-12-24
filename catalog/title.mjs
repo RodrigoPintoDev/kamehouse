@@ -21,7 +21,7 @@ const BRAND = [
   [/^bitty pop!/i, ''],
   [/advent pocket pop!/i, ''],
   [/pocket pop! keychain|pocket keychain/i, ''],
-  [/funko\s*(bitty\s*)?pop!?( & accessory)?:?( anime:| animation| singles:)?/i, ''],
+  [/funko\s*(bitty\s*)?pop!?( & accessory)?:?( anime:| animation| singles:| games:)?/i, ''],
   [/\b(pop!\s*)?vinyl figure\b/gi, ''],
   [/\bpop!/gi, ''],
   [/^\s*bitty\s(?!box)/i, ''],

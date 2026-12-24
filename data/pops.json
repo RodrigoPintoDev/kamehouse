@@ -435,6 +435,139 @@
    "glow": null
   },
   {
+   "id": "games-54-standard",
+   "franchise": "Elder Scrolls",
+   "number": 54,
+   "itemNo": null,
+   "name": "Breton",
+   "series": "Online",
+   "line": "Pop Games",
+   "size": null,
+   "finish": null,
+   "chaseFinish": null,
+   "exclusive": null,
+   "year": 2015,
+   "images": [
+    "https://static.wikia.nocookie.net/funko/images/4/47/71XW1NVmp2L._SL1200_.jpg/revision/latest?cb=20171003192949"
+   ],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "games-55-standard",
+   "franchise": "Elder Scrolls",
+   "number": 55,
+   "itemNo": null,
+   "name": "Nord",
+   "series": "Online",
+   "line": "Pop Games",
+   "size": null,
+   "finish": null,
+   "chaseFinish": null,
+   "exclusive": null,
+   "year": 2015,
+   "images": [
+    "https://static.wikia.nocookie.net/funko/images/7/7d/5270_ElderScrolls_Nord_hires_1024x1024.jpg/revision/latest?cb=20171003193025"
+   ],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "games-56-standard",
+   "franchise": "Elder Scrolls",
+   "number": 56,
+   "itemNo": null,
+   "name": "High Elf",
+   "series": "Online",
+   "line": "Pop Games",
+   "size": null,
+   "finish": null,
+   "chaseFinish": null,
+   "exclusive": null,
+   "year": 2015,
+   "images": [
+    "https://static.wikia.nocookie.net/funko/images/9/92/Etc-figure-eso-pophighelf.jpg/revision/latest?cb=20171003193135"
+   ],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "games-57-standard",
+   "franchise": "Elder Scrolls",
+   "number": 57,
+   "itemNo": null,
+   "name": "Dovahkiin",
+   "series": "Skyrim",
+   "line": "Pop Games",
+   "size": null,
+   "finish": null,
+   "chaseFinish": null,
+   "exclusive": null,
+   "year": 2015,
+   "images": [
+    "https://static.wikia.nocookie.net/funko/images/8/85/Etc-figure-eso-popdovahkin.jpg/revision/latest?cb=20171003193230"
+   ],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "games-58-standard",
+   "franchise": "Elder Scrolls",
+   "number": 58,
+   "itemNo": null,
+   "name": "Alduin 6\"",
+   "series": "Skyrim",
+   "line": "Pop Games",
+   "size": null,
+   "finish": null,
+   "chaseFinish": null,
+   "exclusive": null,
+   "year": 2015,
+   "images": [
+    "https://static.wikia.nocookie.net/funko/images/2/22/71iYSwNqZ8L._SL1200_.jpg/revision/latest?cb=20171003193603"
+   ],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "games-59-standard",
+   "franchise": "Elder Scrolls",
+   "number": 59,
+   "itemNo": null,
+   "name": "Daedric Warrior",
+   "series": "Skyrim",
+   "line": "Pop Games",
+   "size": null,
+   "finish": null,
+   "chaseFinish": null,
+   "exclusive": null,
+   "year": 2015,
+   "images": [
+    "https://static.wikia.nocookie.net/funko/images/c/cc/Etc-figure-eso-popdeadric.jpg/revision/latest?cb=20171003193244"
+   ],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "games-60-standard",
+   "franchise": "Elder Scrolls",
+   "number": 60,
+   "itemNo": null,
+   "name": "Whiterun Guard",
+   "series": "Skyrim",
+   "line": "Pop Games",
+   "size": null,
+   "finish": null,
+   "chaseFinish": null,
+   "exclusive": "GameStop",
+   "year": 2015,
+   "images": [
+    "https://static.wikia.nocookie.net/funko/images/7/72/112816b.jpg/revision/latest?cb=20171003193437"
+   ],
+   "url": null,
+   "added": null
+  },
+  {
    "id": "pop-71-standard",
    "franchise": "Naruto",
    "number": 71,
@@ -1277,6 +1410,25 @@
    "price": 29
   },
   {
+   "id": "games-135-standard",
+   "franchise": "Elder Scrolls",
+   "number": 135,
+   "itemNo": null,
+   "name": "M'aiq the Liar",
+   "series": "Skyrim",
+   "line": "Pop Games",
+   "size": null,
+   "finish": null,
+   "chaseFinish": null,
+   "exclusive": "GameStop",
+   "year": 2020,
+   "images": [
+    "https://static.wikia.nocookie.net/funko/images/8/8b/Fun47094-the-elder-scrolls-v-skyrim-maiq-pop-vinyl-figure-popcultcha-01.1585524017_1450x.png/revision/latest?cb=20200819030637"
+   ],
+   "url": null,
+   "added": null
+  },
+  {
    "id": "ride-141-standard",
    "franchise": "One Piece",
    "number": 141,
@@ -1852,6 +2004,99 @@
    "crop": null,
    "glow": null,
    "price": 57
+  },
+  {
+   "id": "games-219-standard",
+   "franchise": "Elder Scrolls",
+   "number": 219,
+   "itemNo": null,
+   "name": "Naryu",
+   "series": "Online",
+   "line": "Pop Games",
+   "size": null,
+   "finish": null,
+   "chaseFinish": null,
+   "exclusive": null,
+   "year": 2017,
+   "images": [
+    "https://static.wikia.nocookie.net/funko/images/c/c1/S-l300-1597850397.jpg/revision/latest?cb=20200819151958"
+   ],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "games-220-standard",
+   "franchise": "Elder Scrolls",
+   "number": 220,
+   "itemNo": null,
+   "name": "Warden",
+   "series": "Online",
+   "line": "Pop Games",
+   "size": null,
+   "finish": null,
+   "chaseFinish": null,
+   "exclusive": null,
+   "year": 2017,
+   "images": [
+    "https://static.wikia.nocookie.net/funko/images/5/5d/Funko-pop-pop-games-220-the-elder-scrolls-online-morrowind-warden-25867391108_1024x1024.jpg/revision/latest?cb=20200819152224"
+   ],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "games-221-glow",
+   "franchise": "Elder Scrolls",
+   "number": 221,
+   "itemNo": null,
+   "name": "Vivec",
+   "series": "Online",
+   "line": "Pop Games",
+   "size": null,
+   "finish": "Glow",
+   "chaseFinish": null,
+   "exclusive": "GameStop",
+   "year": 2017,
+   "images": [],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "games-221-standard",
+   "franchise": "Elder Scrolls",
+   "number": 221,
+   "itemNo": null,
+   "name": "Vivec",
+   "series": "Online",
+   "line": "Pop Games",
+   "size": null,
+   "finish": null,
+   "chaseFinish": null,
+   "exclusive": null,
+   "year": 2017,
+   "images": [
+    "https://static.wikia.nocookie.net/funko/images/0/0d/71ntoSY624L._AC_SL1200_.jpg/revision/latest?cb=20200819180839"
+   ],
+   "url": null,
+   "added": null
+  },
+  {
+   "id": "games-222-standard",
+   "franchise": "Elder Scrolls",
+   "number": 222,
+   "itemNo": null,
+   "name": "Dwarven Colossus 6\"",
+   "series": "Online",
+   "line": "Pop Games",
+   "size": null,
+   "finish": null,
+   "chaseFinish": null,
+   "exclusive": "Convention",
+   "year": 2017,
+   "images": [
+    "https://static.wikia.nocookie.net/funko/images/6/61/10881_dwarvencolossus_1498277207_grande.jpg/revision/latest?cb=20200819181016"
+   ],
+   "url": null,
+   "added": null
   },
   {
    "id": "pop-260-standard",
@@ -3399,6 +3644,25 @@
    "size": null,
    "crop": null,
    "glow": null
+  },
+  {
+   "id": "games-587-standard",
+   "franchise": "Elder Scrolls",
+   "number": 587,
+   "itemNo": null,
+   "name": "Sheogorath",
+   "series": "Skyrim",
+   "line": "Pop Games",
+   "size": null,
+   "finish": null,
+   "chaseFinish": null,
+   "exclusive": "GameStop",
+   "year": 2020,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0293/1857/8251/products/Sheogorath.jpg?v=1617175597"
+   ],
+   "url": null,
+   "added": null
   },
   {
    "id": "pop-613-standard",
@@ -10527,6 +10791,26 @@
    "price": 14
   },
   {
+   "id": "games-1382-standard",
+   "franchise": "Elden Ring",
+   "number": 1382,
+   "itemNo": "96263",
+   "name": "Malenia, Blade of Miquella",
+   "series": "Elden Ring",
+   "line": "Pop Games",
+   "size": null,
+   "finish": null,
+   "chaseFinish": null,
+   "exclusive": null,
+   "year": null,
+   "images": [
+    "https://funko.com/dw/image/v2/BGTS_PRD/on/demandware.static/-/Sites-funko-master-catalog/default/dw0a4d6718/images/funko/upload/1/96263_EldenRing_S1_Malenia_POP_Glam-WEB.png?sw=346&sh=346"
+   ],
+   "url": "https://funko.com/pop-malenia-blade-of-miquella/96263.html",
+   "added": null,
+   "preorder": true
+  },
+  {
    "id": "pop-1382-chase",
    "franchise": "Naruto",
    "number": 1382,
@@ -10591,6 +10875,26 @@
    "glow": null
   },
   {
+   "id": "games-1383-standard",
+   "franchise": "Elden Ring",
+   "number": 1383,
+   "itemNo": "96264",
+   "name": "Ranni the Witch",
+   "series": "Elden Ring",
+   "line": "Pop Games",
+   "size": null,
+   "finish": null,
+   "chaseFinish": null,
+   "exclusive": null,
+   "year": null,
+   "images": [
+    "https://funko.com/dw/image/v2/BGTS_PRD/on/demandware.static/-/Sites-funko-master-catalog/default/dw65a14aaa/images/funko/upload/1/96264_EldenRing_S1_Ranni_POP_Glam-WEB.png?sw=346&sh=346"
+   ],
+   "url": "https://funko.com/pop-ranni-the-witch/96264.html",
+   "added": null,
+   "preorder": true
+  },
+  {
    "id": "pop-1383-chase",
    "franchise": "Naruto",
    "number": 1383,
@@ -10653,6 +10957,26 @@
    "price": 12
   },
   {
+   "id": "games-1384-standard",
+   "franchise": "Elden Ring",
+   "number": 1384,
+   "itemNo": "96262",
+   "name": "Blaidd the Half-Wolf",
+   "series": "Elden Ring",
+   "line": "Pop Games",
+   "size": null,
+   "finish": null,
+   "chaseFinish": null,
+   "exclusive": null,
+   "year": null,
+   "images": [
+    "https://funko.com/dw/image/v2/BGTS_PRD/on/demandware.static/-/Sites-funko-master-catalog/default/dw3d522fb3/images/funko/upload/1/96262_EldenRing_S1_Blaidd_POP_Glam-WEB.png?sw=346&sh=346"
+   ],
+   "url": "https://funko.com/pop-blaidd-the-half-wolf/96262.html",
+   "added": null,
+   "preorder": true
+  },
+  {
    "id": "pop-1384-glow",
    "franchise": "Naruto",
    "number": 1384,
@@ -10686,6 +11010,26 @@
    "price": 17
   },
   {
+   "id": "games-1385-standard",
+   "franchise": "Elden Ring",
+   "number": 1385,
+   "itemNo": "96261",
+   "name": "Alexander, Warrior Jar",
+   "series": "Elden Ring",
+   "line": "Pop Games",
+   "size": null,
+   "finish": null,
+   "chaseFinish": null,
+   "exclusive": null,
+   "year": null,
+   "images": [
+    "https://funko.com/dw/image/v2/BGTS_PRD/on/demandware.static/-/Sites-funko-master-catalog/default/dwd88d6660/images/funko/upload/1/96261_EldenRing_S1_Alexander_POP-HORIZONTAL_Glam-WEB.png?sw=346&sh=346"
+   ],
+   "url": "https://funko.com/pop-alexander-warrior-jar/96261.html",
+   "added": null,
+   "preorder": true
+  },
+  {
    "id": "pop-1385-standard",
    "franchise": "Dragon Ball",
    "number": 1385,
@@ -10708,6 +11052,26 @@
    "size": null,
    "crop": null,
    "glow": null
+  },
+  {
+   "id": "games-1386-standard",
+   "franchise": "Elden Ring",
+   "number": 1386,
+   "itemNo": "96265",
+   "name": "Starscourge Radahn",
+   "series": "Elden Ring",
+   "line": "Pop Games",
+   "size": null,
+   "finish": null,
+   "chaseFinish": null,
+   "exclusive": null,
+   "year": null,
+   "images": [
+    "https://funko.com/dw/image/v2/BGTS_PRD/on/demandware.static/-/Sites-funko-master-catalog/default/dwab2df707/images/funko/upload/1/96265_EldenRing_S1_Radahn_POP-PREMIUM_Glam-WEB.png?sw=346&sh=346"
+   ],
+   "url": "https://funko.com/pop-premium-starscourge-radahn/96265.html",
+   "added": null,
+   "preorder": true
   },
   {
    "id": "pop-1400-standard",

@@ -13,13 +13,18 @@ export const separateLineOf = firstMatch([
   [/live action|netflix|\blive s\d/i, 'Live action'],
 ]);
 
-export const lineOf = firstMatch([
+/** The ordinary Pops. Those of games have their own run of box numbers. */
+export const GAMES = 'Pop Games';
+export const isMainLine = (line) => line === 'Pop' || line === GAMES;
+
+const lineRule = firstMatch([
   [/bitty/i, 'Bitty Pop'],
   [/key\s*chain/i, 'Keychain'],
   [/advent|pocket pop/i, 'Pocket Pop'],
   [/build a scene|\bmoment\b/i, 'Moment'],
   [/[24][\s-]*pack|two[\s-]pack|\bvs\b/i, 'Multi-pack'],
-], 'Pop');
+]);
+export const lineOf = (text, isGame = false) => lineRule(text) ?? (isGame ? GAMES : 'Pop');
 
 /** Bigger than usual. "Pop! Super" is a size, "Super Saiyan" is not. */
 export const sizeOf = firstMatch([

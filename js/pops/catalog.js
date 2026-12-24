@@ -1,6 +1,7 @@
 // Loads the Pop list and knows how to describe a Pop in words.
 import { fold, joined } from '../lib/dom.js';
 import { customCollections } from './collections.js';
+import { isMainLine } from '../../catalog/traits.mjs';
 import { ALL, currentFranchise, seriesName } from './franchises.js';
 
 // The daily update lands in the repo first, so read it there. The copy next to the page is the backup.
@@ -24,7 +25,7 @@ export function lastAdded() {
 }
 export const getPop = (id) => byId.get(id);
 
-export const versionOf = (p) => joined([p.line !== 'Pop' && p.line, p.finish, p.chaseFinish?.toLowerCase()]);
+export const versionOf = (p) => joined([!isMainLine(p.line) && p.line, p.finish, p.chaseFinish?.toLowerCase()]);
 export const labelOf = (p) => joined([p.name, p.finish, p.chaseFinish?.toLowerCase()]);
 export const seriesAndYear = (p) => joined([seriesName(p), p.year]);
 export const exclusiveText = (p) => (!p.exclusive || /^Exclusive$|Edition$/.test(p.exclusive) ? p.exclusive ?? '' : `${p.exclusive} exclusive`);

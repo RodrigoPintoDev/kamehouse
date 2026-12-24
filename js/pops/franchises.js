@@ -14,6 +14,8 @@ const FRANCHISES = {
   },
   'One Piece': { 'One Piece': ['One Piece', 'One Piece'] },
   Naruto: { Naruto: ['Naruto', 'Classic'], Shippuden: ['Naruto Shippuden', 'Shippuden'], Boruto: ['Boruto', 'Boruto'] },
+  'Elder Scrolls': { Skyrim: ['Skyrim', 'Skyrim'], Online: ['Elder Scrolls Online', 'Online'] },
+  'Elden Ring': { 'Elden Ring': ['Elden Ring', 'Elden Ring'] },
 };
 export const builtIn = Object.keys(FRANCHISES);
 export const ALL = 'All'; // every collection together

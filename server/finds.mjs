@@ -1,10 +1,15 @@
 // Looks through the latest second-hand ads of whole collections for very cheap Pops, and for packs with a wanted one.
+import { franchiseFromName, franchises, searchesFor } from '../catalog/franchises.mjs';
 import { nameKey } from '../catalog/title.mjs';
-import { classifiedsFor, finishFits, holdsUp, isLoose, isSamePop, isSound, latestOnVinted, NOT_A_POP, onOlx, titleWithNumber, vintedAbout, wordsOf } from './market.mjs';
+import { classifiedsFor, finishFits, holdsUp, isLoose, isSamePop, isSound, latestOnVinted, NOT_A_POP, onAliExpress, onOlx, titleWithNumber, vintedAbout, wordsOf } from './market.mjs';
 
-const CHEAP = 0.5; // of what shops ask
+/** How much of the shop price is very cheap, and how much is good for a pack with a wanted Pop. */
+const LIMITS = { usual: { cheap: 0.5, pack: 1 }, strict: { cheap: 0.35, pack: 0.7 } };
 const LEAST = 2.5; // below this the price is only there to get attention
 const NORMAL = 12; // a new Pop, for those no shop sells any more
+const FEW = 50; // a collection this small needs fewer searches
+const MANY = 40; // Pops in one pack
+const MIXED = ''; // ads that name no collection
 const PAGES = 10, PAUSE_MS = 500, LATE_MS = 6000;
 const PACK_TITLE = /\blotes?\b|\bpacks?\b|\bfunkos\b|\bpops\b|cole[cç]|conjunto|\blot\b|bundle|\+|&/i;
 const EACH = /\bcada\b|\beach\b|unit[aá]ri|\bunidade\b|\bunidad\b|\buno\b|l['’ ]unit|\bla pi[eè]ce\b|a partir|\b(?:desde|from|ab) \d|cadauno|separad|suelt[oa]s|\/\s?un/i;
@@ -54,13 +59,20 @@ export const usualPrices = (pops, inShops) => Object.fromEntries(pops.flatMap((p
   return Number.isFinite(usual) ? [[p.id, usual]] : [];
 }));
 
-const isCheap = (price, usual = NORMAL) => price >= LEAST && price <= usual * CHEAP;
+/** How many Pops of a collection a title offers when it does not name them: "Lote 10 funkos One Piece". */
+function countIn(title, franchise) {
+  const count = Number(title.match(/(?<![\p{L}\d.,#])(\d{1,2})\s*(?:x\s*)?(?:funkos|pops|figuras|bonecos|figures|funko pops)\b/iu)?.[1]);
+  const { match } = franchises.find((f) => f.name === franchise) ?? franchiseFromName(franchise);
+  return count > 2 && count <= MANY && match.test(title) && !/\d{3}/.test(title) ? count : 0;
+}
 
 /**
- * What an ad is good for: [{ pops, total, wanted }]. `have` and `want` are sets of ids, `usual` maps ids to shop prices.
+ * What an ad is good for: [{ pops, total, wanted }], or [{ pops: [], count, franchise, total }] for a pack that does not say which. `have` and `want` are sets of ids, `usual` maps ids to shop prices.
  * A pack with a wanted Pop only has to cost less than its missing Pops in shops. Anything else has to be very cheap.
  */
-export function judge(ad, pops, { have, want, usual }) {
+export function judge(ad, pops, { have, want, usual, strict = false }, franchise = MIXED) {
+  const { cheap, pack } = LIMITS[strict ? 'strict' : 'usual'];
+  const isCheap = (price, shops = NORMAL) => price >= LEAST && price <= shops * cheap;
   const text = `${ad.title}\n${ad.about ?? ''}`;
   if (NOT_A_POP.test(ad.title) || !isSound(ad.title)) return [];
   const inside = popsIn(text, pops, PACK_TITLE.test(ad.title)), priced = inside.filter((i) => i.price);
@@ -70,9 +82,11 @@ export function judge(ad, pops, { have, want, usual }) {
     const missing = inside.map((i) => i.pop).filter((p) => !have.has(p.id));
     const worth = missing.reduce((sum, p) => sum + (usual[p.id] ?? NORMAL), 0), wanted = missing.filter((p) => want.has(p.id));
     if (!isSound(text)) return [];
-    if (ad.total < LEAST * inside.length || !(wanted.length ? ad.total < worth : ad.total <= worth * CHEAP)) return [];
+    if (ad.total < LEAST * inside.length || !(wanted.length ? ad.total < worth * pack : ad.total <= worth * cheap)) return [];
     return [{ pops: inside.map((i) => i.pop), total: ad.total, wanted }];
   }
+  const count = franchise && countIn(ad.title, franchise);
+  if (count) return isCheap(ad.total / count) && isSound(text) && !EACH.test(text) && !NOT_A_POP.test(text) ? [{ pops: [], count, franchise, total: ad.total }] : [];
   const same = pops.filter((p) => isSamePop(titleWithNumber(ad, p), p)).sort((a, b) => (usual[a.id] ?? 0) - (usual[b.id] ?? 0))[0];
   return same && !have.has(same.id) && isCheap(ad.total, usual[same.id]) && !EACH.test(text) ? [{ pops: [same], total: ad.total }] : [];
 }
@@ -81,7 +95,8 @@ const euros = (n) => `€${n.toFixed(2)}`;
 const label = (p) => `${p.name}${p.finish ? `, ${p.finish}` : ''}${p.number ? ` #${p.number}` : ''}`;
 
 /** A find as a notice. The price is part of the id, so a lower one is news again. */
-export function findNews({ site, url, title, about = '', loose = isLoose(`${title} ${about}`) }, { pops, total, wanted = [] }, usual, today, boxed) {
+export function findNews({ site, url, title, about = '', loose = isLoose(`${title} ${about}`) }, { pops, total, wanted = [], count, franchise }, usual, today, boxed) {
+  if (count) return { id: `deal:find:${url}:${count}:${total}`, at: today, image: null, link: url, title: `Pack of ${count} ${franchise} Pops for ${euros(total)}`, text: `${site}, ${euros(total / count)} each. ${loose ? 'No box. ' : ''}Shipping not included. The ad does not say which Pops` };
   const sorted = [...wanted, ...pops.filter((p) => !wanted.includes(p))], [first] = sorted, pack = pops.length > 1;
   const inShops = pops.every((p) => usual[p.id]) ? `, ${euros(pops.reduce((sum, p) => sum + usual[p.id], 0))} in shops` : '';
   return { id: `deal:find:${url}:${first.id}:${total}`, at: today, image: first.images?.[0] ?? null, link: url,
@@ -90,7 +105,8 @@ export function findNews({ site, url, title, about = '', loose = isLoose(`${titl
 }
 
 /** Boxes do not matter, so ads for figures without one are searched too. */
-const vintedSearches = (words) => ['funko pop', 'lote funko', 'pack funko', 'funko loose', 'funko sin caja'].map((start) => () => latestOnVinted(`${start} ${words}`));
+const vintedSearches = (words, few) => (few ? words.map((w) => `funko ${w}`) : words.flatMap((w) => ['funko pop', 'lote funko', 'pack funko', 'funko loose', 'funko sin caja'].map((start) => `${start} ${w}`))).map((q) => () => latestOnVinted(q));
+const mixedSearches = ['lote funko pop', 'pack funko pop', 'lote funkos anime'].map((q) => () => latestOnVinted(q));
 
 /** One site gets one question at a time. */
 async function inTurn(reads, end) {
@@ -102,9 +118,11 @@ async function inTurn(reads, end) {
   }
   return ads;
 }
-const adsOf = async (franchise, end) => {
-  const words = franchise.toLowerCase();
-  return (await Promise.all([inTurn(vintedSearches(words), end), inTurn([() => onOlx(`funko ${words}`)], end), inTurn([() => classifiedsFor(words)], end)])).flat();
+const adsOf = async (franchise, end, few) => {
+  const words = franchise === MIXED ? [] : searchesFor(franchise);
+  const reads = words.length ? [vintedSearches(words, few), words.map((w) => () => onOlx(`funko ${w}`)), words.map((w) => () => classifiedsFor(w)), words.map((w) => () => onAliExpress(w))]
+    : [mixedSearches, [() => onOlx('lote funko')], [() => classifiedsFor('lote')]];
+  return (await Promise.all(reads.map((r) => inTurn(r, end)))).flat();
 };
 
 /** The cheapest other ad for the same Pop that has a box. Its page can still say that there is none. */
@@ -117,14 +135,15 @@ async function withBox(pop, ads, not) {
 /** Reads the latest ads until time is up. `seen` are the pages opened and the finds told before. Returns { news, seen }. */
 export async function findCheap(pops, marks, seen, today, budgetMs, read = adsOf) {
   const end = Date.now() + budgetMs, known = new Set(seen), news = new Map();
-  const byFranchise = Map.groupBy(pops.filter((p) => p.number && !p.preorder), (p) => p.franchise);
+  const all = pops.filter((p) => p.number && !p.preorder), byFranchise = Map.groupBy(all, (p) => p.franchise);
+  if (all.length) byFranchise.set(MIXED, all);
   let pages = 0;
-  // The franchises take turns going first, in case time runs out.
-  const names = [...byFranchise.keys()], first = new Date(`${today}T00:00Z`).getUTCDate() % Math.max(1, names.length);
+  // The franchises take turns going first, in case time runs out. There are two searches a day.
+  const names = [...byFranchise.keys()], first = Math.floor(Date.now() / 432e5) % Math.max(1, names.length);
   for (const franchise of [...names.slice(first), ...names.slice(0, first)]) {
     if (Date.now() > end) break;
     const own = byFranchise.get(franchise);
-    const ads = [...new Map((await read(franchise, end)).map((a) => [a.url, a])).values()];
+    const ads = [...new Map((await read(franchise, end, own.length < FEW)).map((a) => [a.url, a])).values()];
     for (const ad of ads) {
       if (Date.now() > end + LATE_MS) break;
       const key = `${ad.url} ${ad.total}`;
@@ -141,17 +160,20 @@ export async function findCheap(pops, marks, seen, today, budgetMs, read = adsOf
         if (about === null) continue; // sold
         full = { ...ad, about };
       }
-      for (const find of judge(full, own, marks)) {
+      // A pack can have Pops of more than one collection.
+      for (const find of judge(full, PACK_TITLE.test(full.title) ? all : own, marks, franchise)) {
         const [only, ...others] = find.pops;
         // The page of the ad can still say that it is something else, or that there is no box.
-        if (known.has(findNews(full, find, marks.usual, today).id) || (!others.length && !await holdsUp(full, only))) continue;
-        const boxed = !others.length && full.loose ? await withBox(only, ads, full) : null;
+        if (known.has(findNews(full, find, marks.usual, today).id) || (only && !others.length && !await holdsUp(full, only))) continue;
+        const boxed = only && !others.length && full.loose ? await withBox(only, ads, full) : null;
         if (boxed && boxed.total <= find.total) continue; // that one is told by itself when it is cheap
         const notice = findNews(full, find, marks.usual, today, boxed);
         known.add(notice.id);
-        news.set(notice.id, notice);
+        // Several ads for one Pop: only the cheapest is told.
+        const about = only && !others.length ? only.id : notice.id;
+        if (!(news.get(about)?.total <= find.total)) news.set(about, { notice, total: find.total });
       }
     }
   }
-  return { news: [...news.values()], seen: [...known].slice(-1500) };
+  return { news: [...news.values()].map((n) => n.notice), seen: [...known].slice(-1500) };
 }

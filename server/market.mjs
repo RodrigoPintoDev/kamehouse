@@ -1,7 +1,9 @@
 // The cheapest offers for one Pop, second-hand and in shops. Reads the ordinary search pages, which these sites allow
-// (see their robots.txt). Wallapop does not allow it, and My Pop Mania refuses the server, so they are not here.
+// (see their robots.txt). Wallapop does not allow it, Temu only answers with a puzzle, and My Pop Mania refuses the server, so they are not here.
+import { franchiseOf, searchesFor } from '../catalog/franchises.mjs';
 import { decode } from '../catalog/text.mjs';
 import { nameKey } from '../catalog/title.mjs';
+import { aliExpressOffers, aliExpressPage, IN_PORTUGAL } from './aliexpress.mjs';
 
 const HEADERS = { 'user-agent': 'kamehouse-pop-prices/1.0', 'accept-language': 'pt-PT,pt;q=0.9' };
 const TIMEOUT_MS = 15_000;
@@ -23,8 +25,8 @@ const COMMON = /\b(?:common|comum|com[uú]n|commune?|regular|normale?)\b/i;
 const FINISHES = [/chase/i, /glow|gitd|brilha|fosforesc|leucht/i, /metal/i, /flocked|veludo/i, /chrome|cromad/i, /diamond|diamant/i, /pearl|p[eé]rola/i];
 const IGNORED = new Set(['with', 'the', 'and', 'funko', 'pop']);
 
-async function page(url) {
-  const res = await fetch(url, { headers: HEADERS, signal: AbortSignal.timeout(TIMEOUT_MS) });
+async function page(url, more) {
+  const res = await fetch(url, { headers: { ...HEADERS, ...more }, signal: AbortSignal.timeout(TIMEOUT_MS) });
   if (!res.ok) throw new Error(`${res.status} ${new URL(url).host}`);
   return res.text();
 }
@@ -92,7 +94,7 @@ export function isSamePop(listed, pop) {
   if (pop.number && numbers.includes(String(pop.number))) {
     // Two box numbers in one title are two Pops. Years do not count.
     if (numbers.some((n) => n.length > 2 && n !== String(pop.number) && !/^20[12]\d$/.test(n))) return false;
-    return words.some((w) => said.has(w)) || Boolean(pop.franchise && /funko|\bpop\b/i.test(title) && nameKey(pop.franchise).split(' ').every((w) => said.has(w)));
+    return words.some((w) => said.has(w)) || Boolean(pop.franchise && /funko|\bpop\b/i.test(title) && (franchiseOf(title)?.name === pop.franchise || nameKey(pop.franchise).split(' ').every((w) => said.has(w))));
   }
   return !numbers.length && /\(/.test(pop.name) && words.length > 2 && words.every((w) => said.has(w));
 }
@@ -105,7 +107,8 @@ const SOURCES = [
 export const onOlx = SOURCES[1];
 export const latestOnVinted = async (q) => vintedOffers(await page(`https://www.vinted.pt/catalog?search_text=${encodeURIComponent(q)}&order=newest_first`));
 export const classifiedsFor = async (words) => custoJustoOffers(await page(`https://www.custojusto.pt/portugal/q/${encodeURIComponent(`funko ${words}`.toLowerCase())}`));
-const classifieds = (pop) => classifiedsFor(pop.franchise ?? pop.name);
+const classifieds = (pop) => classifiedsFor(pop.franchise ? searchesFor(pop.franchise)[0] : pop.name);
+export const onAliExpress = async (words) => aliExpressOffers(await page(aliExpressPage(`funko pop ${words}`), IN_PORTUGAL));
 
 /** Notes which Pops are the only version of their box number. */
 export function withOnlyVersion(pops, all) {
@@ -136,10 +139,12 @@ export async function holdsUp(offer, pop) {
   return about != null && describesSame(about, pop);
 }
 
+/** Without what is in brackets and the size. */
+const plainName = (pop) => pop.name.replace(/\s*\(.*?\)|\s*\d+"/g, '');
 /** Searches by name, by collection and by version, because many sellers leave some of them out. */
 function queriesFor(pop) {
-  const name = pop.name.replace(/\s*\(.*?\)/g, '');
-  const about = pop.number ? [`${name} ${pop.number}`, `${pop.franchise ?? ''} ${pop.number}`] : [name];
+  const name = plainName(pop);
+  const about = pop.number ? [`${name} ${pop.number}`, ...searchesFor(pop.franchise ?? '').map((words) => `${words} ${pop.number}`)] : [name];
   if (pop.number && pop.finish) about.push(`${pop.number} ${pop.finish}`);
   return about.map((words) => `funko ${words}`.replace(/\s+/g, ' ').trim().toLowerCase());
 }
@@ -161,7 +166,7 @@ export function chooseOffers(good, inShops, wanted) {
 
 /** The cheapest offers for a Pop. `inShops` are the shop offers found by the daily update. */
 export async function offersFor(pop, wanted = 5, inShops = []) {
-  const answers = await Promise.allSettled([...queriesFor(pop).flatMap((q) => SOURCES.map((read) => read(q))), classifieds(pop)]);
+  const answers = await Promise.allSettled([...queriesFor(pop).flatMap((q) => SOURCES.map((read) => read(q))), classifieds(pop), onAliExpress(`${plainName(pop)} ${pop.number ?? ''}`)]);
   for (const a of answers) if (a.status === 'rejected') console.warn('market:', a.reason.message);
   if (!inShops.length && answers.every((a) => a.status === 'rejected')) throw new Error('No site answered');
   const offers = [...new Map([...answers.flatMap((a) => a.value ?? []).filter((o) => o.total > 0 && isSamePop(titleWithNumber(o, pop), pop)), ...inShops.map((o) => ({ ...o, about: '' }))].map((o) => [o.url, o])).values()]

@@ -6,7 +6,7 @@ import { shopOffers } from '../server/shop-offers.mjs';
 import { marked, popsOf } from '../server/shelf-values.mjs';
 import { read, shelvesWith, write } from '../server/store.mjs';
 
-const SEARCH_MS = 35_000, KEEP_DAYS = 14, ONE_BY_ONE = 3;
+const SEARCH_MS = 42_000, KEEP_DAYS = 14, ONE_BY_ONE = 3;
 
 /** More than a few at once become one notification. */
 const forPhone = (news) => (news.length > ONE_BY_ONE ? [{ title: `${news.length} very cheap Pops and packs`, text: news.map((n) => n.title).join(' · ').slice(0, 300), link: '#notices' }] : news);
@@ -15,7 +15,7 @@ async function look(id, items, inShops, today, budgetMs) {
   const { values = {} } = await read(id, 'data') ?? {};
   const { list = [], seen = [] } = await read(id, 'finds') ?? {};
   const pops = popsOf(values, items);
-  const marks = { have: marked(values, 'have'), want: marked(values, 'want'), usual: usualPrices(pops, inShops) };
+  const marks = { have: marked(values, 'have'), want: marked(values, 'want'), usual: usualPrices(pops, inShops), strict: Boolean(values.alerts?.value?.strict) };
   const found = await findCheap(withOnlyVersion(pops, pops), marks, seen, today, budgetMs);
   const news = found.news.filter((n) => !list.some((old) => old.id === n.id));
   const oldest = new Date(Date.parse(today) - KEEP_DAYS * 864e5).toISOString().slice(0, 10);

@@ -2,13 +2,13 @@
 import { franchiseOf, franchises } from '../catalog/franchises.mjs';
 import { createRecord } from '../catalog/record.mjs';
 import { fixSpelling, squash, stripTags } from '../catalog/text.mjs';
-import { CHASE, chaseFinishOf, exclusiveOf, finishOf, seriesOf } from '../catalog/traits.mjs';
+import { CHASE, chaseFinishOf, exclusiveOf, finishOf, GAMES, seriesOf } from '../catalog/traits.mjs';
 import { getJson } from './http.mjs';
 
 const API = 'https://funko.fandom.com/api.php?format=json&action=';
 const PAGE = `${API}parse&prop=wikitext&page=`;
 // Each table has its own box numbers, so each is a line of its own.
-const MAIN_TABLES = { 'Pop!_Animation': 'Pop', 'Pop!_Rides': 'Pop Ride', 'Pop!_Television': 'Live action', 'Pop!_Town': 'Pop Town' };
+const MAIN_TABLES = { 'Pop!_Animation': 'Pop', 'Pop!_Games': GAMES, 'Pop!_Rides': 'Pop Ride', 'Pop!_Television': 'Live action', 'Pop!_Town': 'Pop Town' };
 const FILES = `${API}query&prop=imageinfo&iiprop=url&titles=`;
 const FILES_PER_REQUEST = 50; // the most the API allows
 const PACKS_HEADING = /==\s*Pop![^=]*Multi-packs? List\s*==/i;
@@ -111,10 +111,10 @@ async function tablesFor(list) {
   return tables;
 }
 
-/** Every title in the main table, to suggest while someone types. */
+/** Every title in the anime and games tables, to suggest while someone types. */
 export async function wikiTitles() {
-  const text = (await getJson(`${PAGE}Pop!_Animation`)).parse.wikitext['*'];
-  const titles = splitRows(text).map((row) => cleanMarkup(row.match(/^\|\s*''([^\n]+)/m)?.[1] ?? '').replace(/^Shonen Jump /, '')).filter((t) => t.length > 2);
+  const pages = await Promise.all(['Pop!_Animation', 'Pop!_Games'].map((page) => getJson(PAGE + page)));
+  const titles = pages.flatMap((page) => splitRows(page.parse.wikitext['*'])).map((row) => cleanMarkup(row.match(/^\|\s*''([^\n]+)/m)?.[1] ?? '').replace(/^Shonen Jump /, '')).filter((t) => t.length > 2);
   return [...new Set(titles)].sort((a, b) => a.localeCompare(b));
 }
 

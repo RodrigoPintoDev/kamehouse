@@ -19,7 +19,9 @@ import { finishOf, seriesOf, sizeOf } from '../catalog/traits.mjs';
 import { parseProduct } from '../sources/shopify.mjs';
 import { parseWiki } from '../sources/wiki.mjs';
 import { parseFunkoPage } from '../sources/funko.mjs';
-import { franchiseFromName, franchises } from '../catalog/franchises.mjs';
+import { createRecord } from '../catalog/record.mjs';
+import { aliExpressOffers } from '../server/aliexpress.mjs';
+import { franchiseFromName, franchiseOf, franchises } from '../catalog/franchises.mjs';
 import { merge } from '../catalog/merge.mjs';
 
 const wiki = `
@@ -266,6 +268,37 @@ test('only films and first episodes on the list are announced', () => {
   const entry = (id, status, date, format = 'TV') => { const [year, month, day] = date; return { status, media: { id, format, title: { userPreferred: `A${id}` }, coverImage: {}, startDate: { year, month, day } } }; };
   const found = premieres([entry(1, 'PLANNING', [2026, 12, 20]), entry(2, 'CURRENT', [2026, 12, 24], 'MOVIE'), entry(3, 'PLANNING', [2027, 1, 5]), entry(4, 'CURRENT', [2026, 7, 1]), entry(5, 'COMPLETED', [2026, 12, 20]), entry(6, 'PLANNING', [2026, 12, null])], '2026-12-24');
   assert.deepEqual(found.map((n) => [n.id, n.text]), [['start:1', 'First episode'], ['start:2', 'Film']]);
+});
+
+test('packs that do not name their Pops, and the stricter limit', () => {
+  const pop = (id, name, number, franchise) => ({ id, name, number, franchise, line: 'Pop', finish: null, images: [] });
+  const pops = [pop('g', 'Gaara', 728, 'Naruto'), pop('z', 'Zoro', 923, 'One Piece'), pop('t', 'Tsunade', 730, 'Naruto')];
+  const marks = { have: new Set(), want: new Set(['t']), usual: { g: 12, z: 12, t: 12 } };
+  const look = (title, total, about = '', more = {}, franchise = 'Naruto') => judge({ title, total, about, site: 'OLX', url: 'https://x' }, pops, { ...marks, ...more }, franchise);
+  const [many] = look('Lote 10 Funkos Naruto', 45);
+  assert.deepEqual([many.count, many.pops.length], [10, 0]);
+  assert.match(findNews({ site: 'OLX', url: 'https://x' }, many, marks.usual, '2026-12-24').title, /^Pack of 10 Naruto Pops for €45\.00$/);
+  for (const [title, total, about] of [['Lote 10 Funkos Naruto', 90], ['Lote 10 Funkos Naruto', 10], ['Lote 10 Funkos Marvel', 40], ['Lote 10 Funkos Naruto', 40, 'porta-chaves'], ['Lote 10 Funkos Naruto', 40, 'preço de cada'], ['Nb6 funko pop Naruto 2476', 18]]) assert.deepEqual(look(title, total, about), [], title);
+  assert.deepEqual(look('Lote 10 Funkos Naruto', 45, '', { strict: true }), []);
+  assert.deepEqual(look('Pack funkos anime', 12, 'Gaara 728 e Zoro 923', {}, '')[0].pops.map((p) => p.id), ['g', 'z']);
+  assert.deepEqual([look('Funko Naruto Gaara 728', 5).length, look('Funko Naruto Gaara 728', 5, '', { strict: true }).length], [1, 0]);
+  assert.deepEqual([look('Pack Funko Naruto', 20, 'Tsunade 730 e Gaara 728').length, look('Pack Funko Naruto', 20, 'Tsunade 730 e Gaara 728', { strict: true }).length], [1, 0]);
+});
+
+test('AliExpress counts only sellers in Europe with official Pops', () => {
+  const item = (productId, displayTitle, ...sources) => ({ productId, title: { displayTitle }, prices: { salePrice: { minPrice: 14.49, currencyCode: 'EUR' } }, sellingPoints: sources.map((source) => ({ source })) });
+  const html = `x"itemList":{"content":${JSON.stringify([item('1', 'Funko pop! Gaara [728] "official" merchandise', 'localplus_flag', 'Free_Shipping_atm'), item('2', 'Funko pop Gaara 728', 'localplus_flag'), item('3', 'Funko pop Gaara 728 genuine', 'FAB')])}},"more":1`;
+  assert.deepEqual(aliExpressOffers(html).map((o) => [o.url, o.total, o.shipping]), [['https://www.aliexpress.com/item/1.html', 14.49, 0]]);
+  assert.deepEqual(aliExpressOffers('<html>'), []);
+});
+
+test('games have their own box numbers, and Skyrim is part of Elder Scrolls', () => {
+  assert.equal(franchiseOf('The Elder Scrolls V: Skyrim').name, 'Elder Scrolls');
+  assert.equal(cleanName('Funko Pop! Games: Skyrim - Dovahkiin #57'), 'Dovahkiin');
+  assert.equal(cleanName('Funko Pop! Elden Ring #1383 Ranni the Witch'), 'Ranni the Witch');
+  assert.ok(isSamePop('Funko Pop Skyrim 57', { name: 'Dovahkiin', number: 57, franchise: 'Elder Scrolls', finish: null }));
+  const goku = createRecord({ franchise: 'Dragon Ball', number: 57, name: 'Goku' }), hero = createRecord({ franchise: 'Elder Scrolls', number: 57, name: 'Dovahkiin', line: 'Pop Games' });
+  assert.equal(merge([], [goku, hero], '2026-12-24').items.length, 2);
 });
 
 test('a listing counts only when it is this Pop, complete and alone', () => {

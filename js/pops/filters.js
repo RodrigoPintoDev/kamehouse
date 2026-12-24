@@ -1,5 +1,5 @@
 // Search, filters and sorting. Reads the controls and returns the Pops to show.
-import { sizeOf } from '../../catalog/traits.mjs';
+import { isMainLine, sizeOf } from '../../catalog/traits.mjs';
 import { $, checks, closeOnOutsideTap, esc, fold, plural } from '../lib/dom.js';
 import { flagOf } from './catalog.js';
 import { markOf } from './marks.js';
@@ -37,7 +37,7 @@ const GROUPS = {
     ['keychain', 'Keychains', isLine('Keychain')],
     ['bitty', 'Bitty Pops', isLine('Bitty Pop')],
     ['pocket', 'Pocket Pops', isLine('Pocket Pop')],
-    ['standard', 'Standard', (p) => p.line === 'Pop' && !['Super sized', 'Jumbo', 'Deluxe'].some((s) => isSize(s)(p))],
+    ['standard', 'Standard', (p) => isMainLine(p.line) && !['Super sized', 'Jumbo', 'Deluxe'].some((s) => isSize(s)(p))],
   ],
   only: [
     ['new', 'New', (p) => flagOf(p) === 'New'],

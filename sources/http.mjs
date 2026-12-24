@@ -7,7 +7,7 @@ export const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 async function get(url, retries = 1) {
   try {
     const res = await fetch(url, { headers: HEADERS, signal: AbortSignal.timeout(TIMEOUT_MS) });
-    if (!res.ok) throw Object.assign(new Error(`${res.status} ${url}`), { waitMs: Number(res.headers.get('retry-after')) * 1000 || 0 });
+    if (!res.ok) throw Object.assign(new Error(`${res.status} ${url}`), { status: res.status, waitMs: Number(res.headers.get('retry-after')) * 1000 || 0 });
     return res;
   } catch (err) {
     // A shop that says how long to wait gets that long.

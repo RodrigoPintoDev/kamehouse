@@ -1,4 +1,5 @@
 // The question for ChatGPT about the lowest price of one Pop.
+import { isMainLine } from '../../catalog/traits.mjs';
 const euros = (n) => `€${n.toFixed(2)}`;
 
 function versionOf(p) {
@@ -11,7 +12,7 @@ function versionOf(p) {
 export function priceQuestion(p, offers = []) {
   const [best] = offers;
   return [
-    `Search the web for the lowest price today for this Funko Pop, delivered to Portugal: ${p.name}${p.number ? ` #${p.number}` : ''}, ${p.franchise}${p.line && p.line !== 'Pop' ? `, ${p.line}` : ''}${p.exclusive ? `, ${p.exclusive}` : ''}.`,
+    `Search the web for the lowest price today for this Funko Pop, delivered to Portugal: ${p.name}${p.number ? ` #${p.number}` : ''}, ${p.franchise}${p.line && !isMainLine(p.line) ? `, ${p.line}` : ''}${p.exclusive ? `, ${p.exclusive}` : ''}.`,
     versionOf(p),
     'Look at Wallapop, eBay, Vinted, OLX, My Pop Mania, Amazon, Fnac and trustworthy European shops. New or used, with or without its box, but official and in good condition.',
     best && `Best I have so far: ${euros(best.total + (best.shipping ?? 0))} at ${best.site}, ${best.shipping == null ? 'shipping not included' : 'shipping included'} (${best.url}). Try to beat it.`,

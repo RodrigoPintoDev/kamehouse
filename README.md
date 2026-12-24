@@ -1,6 +1,6 @@
 # Kame House
 
-A personal hub: every Dragon Ball, One Piece and Naruto Funko Pop with Have and Want buttons, an AniList anime list, a games list and a voice timer.
+A personal hub: every Dragon Ball, One Piece, Naruto, Elder Scrolls and Elden Ring Funko Pop with Have and Want buttons, an AniList anime list, a games list and a voice timer.
 
 Live at https://mykamehouse.vercel.app
 
