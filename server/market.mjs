@@ -178,5 +178,7 @@ export async function offersFor(pop, wanted = 5, inShops = []) {
     const next = left.splice(0, AT_ONCE), fine = await Promise.all(next.map((o) => holdsUp(o, pop)));
     good.push(...next.filter((_, n) => fine[n]));
   }
-  return chooseOffers(good, inShops, wanted).map(({ about, ...offer }) => offer);
+  // An AliExpress price is delivered too, so it competes with the shops for the place kept for them.
+  const delivers = [...inShops, ...offers.filter((o) => o.site === 'AliExpress' && o.shipping === 0)];
+  return chooseOffers(good, delivers, wanted).map(({ about, ...offer }) => offer);
 }
