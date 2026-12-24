@@ -138,6 +138,14 @@
    "shipping": 4.5,
    "freeFrom": 75,
    "url": "https://grailempireshop.com/products/funko-pop-dragon-ball-1925-chichi-kid"
+  },
+  {
+   "site": "Yumbipop",
+   "title": "Funko Pop! Chichi 1925 - Dragon Ball",
+   "total": 13.1,
+   "shipping": 6.9,
+   "freeFrom": 90,
+   "url": "https://yumbipop.com/products/funko-pop-chichi-1925-dragon-ball"
   }
  ],
  "pop-1924-standard": [
@@ -2066,7 +2074,7 @@
   {
    "site": "Grail Empire",
    "title": "Funko POP! Naruto Shippuden #1849 Itachi Uchiha Exclusivo",
-   "total": 17.5,
+   "total": 24.5,
    "shipping": 4.5,
    "freeFrom": 75,
    "url": "https://grailempireshop.com/products/funko-pop-naruto-shippuden-1849-itachi-uchiha-exclusivo"
@@ -2721,6 +2729,16 @@
    "url": "https://dreamspop.com/product/funko-pop-code-boruto-1917/"
   }
  ],
+ "pop-1652-standard": [
+  {
+   "site": "Grail Empire",
+   "title": "Funko POP! Boruto #1652 Mirai Sarutobi",
+   "total": 14.5,
+   "shipping": 4.5,
+   "freeFrom": 75,
+   "url": "https://grailempireshop.com/products/funko-pop-boruto-1652-mirai-sarutobi"
+  }
+ ],
  "pop-1356-standard": [
   {
    "site": "Grail Empire",
@@ -3287,6 +3305,16 @@
    "shipping": 6.9,
    "freeFrom": 90,
    "url": "https://yumbipop.com/products/funko-pop-gamma-1-1701-dragon-ball-super-super-hero"
+  }
+ ],
+ "pop-1495-glow": [
+  {
+   "site": "Yumbipop",
+   "title": "Funko Pop! Jiece 1495 (GITD) (Special Edition) - Dragon Ball Z",
+   "total": 18.06,
+   "shipping": 6.9,
+   "freeFrom": 90,
+   "url": "https://yumbipop.com/products/funko-pop-jiece-1495-gitd-special-edition-dragon-ball-z"
   }
  ],
  "pop-1493-glow": [
@@ -4678,6 +4706,101 @@
    "shipping": 6.9,
    "freeFrom": 90,
    "url": "https://yumbipop.com/products/funko-pop-naruto-rasengan-181-naruto-shippiden"
+  }
+ ],
+ "games-1385-standard": [
+  {
+   "site": "Yumbipop",
+   "title": "Funko Pop! Alexander Warrior Jar 1385 - Elden Ring RESERVA",
+   "total": 12.27,
+   "shipping": 6.9,
+   "freeFrom": 90,
+   "preorder": true,
+   "url": "https://yumbipop.com/products/funko-pop-alexander-warrior-jar-1385-elden-ring"
+  },
+  {
+   "site": "Dreamspop",
+   "title": "Funko Pop Alexander, Warrior Jar 1385 Elden Ring",
+   "total": 15.9,
+   "shipping": 12.29,
+   "preorder": true,
+   "url": "https://dreamspop.com/product/funko-pop-alexander-warrior-jar-1385-elden-ring/"
+  }
+ ],
+ "games-1386-standard": [
+  {
+   "site": "Yumbipop",
+   "title": "Funko Pop! Starscourge Radahn 1386 Premium - Elden Ring RESERVA",
+   "total": 17.23,
+   "shipping": 6.9,
+   "freeFrom": 90,
+   "preorder": true,
+   "url": "https://yumbipop.com/products/funko-pop-starscourge-radahn-1386-premium-elden-ring"
+  },
+  {
+   "site": "Dreamspop",
+   "title": "Funko Pop Premium Starscourge Radahn 1386 Elden Ring",
+   "total": 20.9,
+   "shipping": 12.29,
+   "preorder": true,
+   "url": "https://dreamspop.com/product/funko-pop-premium-starscourge-radahn-1386-elden-ring/"
+  }
+ ],
+ "games-1384-standard": [
+  {
+   "site": "Yumbipop",
+   "title": "Funko Pop! Blaidd The Half-Wolf 1384 - Elden Ring RESERVA",
+   "total": 12.27,
+   "shipping": 6.9,
+   "freeFrom": 90,
+   "preorder": true,
+   "url": "https://yumbipop.com/products/funko-pop-blaidd-the-half-wolf-1384-elden-ring"
+  },
+  {
+   "site": "Dreamspop",
+   "title": "Funko Pop Blaidd The Half-Wolf 1384 Elden Ring",
+   "total": 15.9,
+   "shipping": 12.29,
+   "preorder": true,
+   "url": "https://dreamspop.com/product/funko-pop-blaidd-the-half-wolf-1384-elden-ring/"
+  }
+ ],
+ "games-1383-standard": [
+  {
+   "site": "Yumbipop",
+   "title": "Funko Pop! Ranni The Witch 1383 - Elden Ring RESERVA",
+   "total": 12.27,
+   "shipping": 6.9,
+   "freeFrom": 90,
+   "preorder": true,
+   "url": "https://yumbipop.com/products/funko-pop-ranni-the-witch-1383-elden-ring"
+  },
+  {
+   "site": "Dreamspop",
+   "title": "Funko Pop Ranni The Witch 1383 Elden Ring",
+   "total": 15.9,
+   "shipping": 12.29,
+   "preorder": true,
+   "url": "https://dreamspop.com/product/funko-pop-ranni-the-witch-1383-elden-ring/"
+  }
+ ],
+ "games-1382-standard": [
+  {
+   "site": "Yumbipop",
+   "title": "Funko Pop! Malenia Blade of Miquella 1382 - Elden Ring RESERVA",
+   "total": 12.27,
+   "shipping": 6.9,
+   "freeFrom": 90,
+   "preorder": true,
+   "url": "https://yumbipop.com/products/funko-pop-malenia-blade-of-miquella-1382-elden-ring"
+  },
+  {
+   "site": "Dreamspop",
+   "title": "Funko Pop Malenia, Blade of Miquella 1382 Elden Ring",
+   "total": 15.9,
+   "shipping": 12.29,
+   "preorder": true,
+   "url": "https://dreamspop.com/product/funko-pop-malenia-blade-of-miquella-1382-elden-ring/"
   }
  ],
  "pop-948-standard": [

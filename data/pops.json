@@ -451,7 +451,9 @@
     "https://static.wikia.nocookie.net/funko/images/4/47/71XW1NVmp2L._SL1200_.jpg/revision/latest?cb=20171003192949"
    ],
    "url": null,
-   "added": null
+   "added": null,
+   "crop": null,
+   "glow": null
   },
   {
    "id": "games-55-standard",
@@ -470,7 +472,9 @@
     "https://static.wikia.nocookie.net/funko/images/7/7d/5270_ElderScrolls_Nord_hires_1024x1024.jpg/revision/latest?cb=20171003193025"
    ],
    "url": null,
-   "added": null
+   "added": null,
+   "crop": null,
+   "glow": null
   },
   {
    "id": "games-56-standard",
@@ -489,7 +493,9 @@
     "https://static.wikia.nocookie.net/funko/images/9/92/Etc-figure-eso-pophighelf.jpg/revision/latest?cb=20171003193135"
    ],
    "url": null,
-   "added": null
+   "added": null,
+   "crop": null,
+   "glow": null
   },
   {
    "id": "games-57-standard",
@@ -508,7 +514,9 @@
     "https://static.wikia.nocookie.net/funko/images/8/85/Etc-figure-eso-popdovahkin.jpg/revision/latest?cb=20171003193230"
    ],
    "url": null,
-   "added": null
+   "added": null,
+   "crop": null,
+   "glow": null
   },
   {
    "id": "games-58-standard",
@@ -527,7 +535,9 @@
     "https://static.wikia.nocookie.net/funko/images/2/22/71iYSwNqZ8L._SL1200_.jpg/revision/latest?cb=20171003193603"
    ],
    "url": null,
-   "added": null
+   "added": null,
+   "crop": null,
+   "glow": null
   },
   {
    "id": "games-59-standard",
@@ -546,7 +556,9 @@
     "https://static.wikia.nocookie.net/funko/images/c/cc/Etc-figure-eso-popdeadric.jpg/revision/latest?cb=20171003193244"
    ],
    "url": null,
-   "added": null
+   "added": null,
+   "crop": null,
+   "glow": null
   },
   {
    "id": "games-60-standard",
@@ -565,7 +577,9 @@
     "https://static.wikia.nocookie.net/funko/images/7/72/112816b.jpg/revision/latest?cb=20171003193437"
    ],
    "url": null,
-   "added": null
+   "added": null,
+   "crop": null,
+   "glow": null
   },
   {
    "id": "pop-71-standard",
@@ -1426,7 +1440,9 @@
     "https://static.wikia.nocookie.net/funko/images/8/8b/Fun47094-the-elder-scrolls-v-skyrim-maiq-pop-vinyl-figure-popcultcha-01.1585524017_1450x.png/revision/latest?cb=20200819030637"
    ],
    "url": null,
-   "added": null
+   "added": null,
+   "crop": null,
+   "glow": null
   },
   {
    "id": "ride-141-standard",
@@ -2022,7 +2038,9 @@
     "https://static.wikia.nocookie.net/funko/images/c/c1/S-l300-1597850397.jpg/revision/latest?cb=20200819151958"
    ],
    "url": null,
-   "added": null
+   "added": null,
+   "crop": null,
+   "glow": null
   },
   {
    "id": "games-220-standard",
@@ -2041,7 +2059,9 @@
     "https://static.wikia.nocookie.net/funko/images/5/5d/Funko-pop-pop-games-220-the-elder-scrolls-online-morrowind-warden-25867391108_1024x1024.jpg/revision/latest?cb=20200819152224"
    ],
    "url": null,
-   "added": null
+   "added": null,
+   "crop": null,
+   "glow": null
   },
   {
    "id": "games-221-glow",
@@ -2058,7 +2078,9 @@
    "year": 2017,
    "images": [],
    "url": null,
-   "added": null
+   "added": null,
+   "crop": null,
+   "glow": null
   },
   {
    "id": "games-221-standard",
@@ -2077,7 +2099,9 @@
     "https://static.wikia.nocookie.net/funko/images/0/0d/71ntoSY624L._AC_SL1200_.jpg/revision/latest?cb=20200819180839"
    ],
    "url": null,
-   "added": null
+   "added": null,
+   "crop": null,
+   "glow": null
   },
   {
    "id": "games-222-standard",
@@ -2096,7 +2120,9 @@
     "https://static.wikia.nocookie.net/funko/images/6/61/10881_dwarvencolossus_1498277207_grande.jpg/revision/latest?cb=20200819181016"
    ],
    "url": null,
-   "added": null
+   "added": null,
+   "crop": null,
+   "glow": null
   },
   {
    "id": "pop-260-standard",
@@ -3662,7 +3688,14 @@
     "https://cdn.shopify.com/s/files/1/0293/1857/8251/products/Sheogorath.jpg?v=1617175597"
    ],
    "url": null,
-   "added": null
+   "added": null,
+   "crop": [
+    27.6,
+    0,
+    3.2,
+    49.2
+   ],
+   "glow": null
   },
   {
    "id": "pop-613-standard",
@@ -10808,7 +10841,9 @@
    ],
    "url": "https://funko.com/pop-malenia-blade-of-miquella/96263.html",
    "added": null,
-   "preorder": true
+   "preorder": false,
+   "crop": null,
+   "glow": null
   },
   {
    "id": "pop-1382-chase",
@@ -10892,7 +10927,9 @@
    ],
    "url": "https://funko.com/pop-ranni-the-witch/96264.html",
    "added": null,
-   "preorder": true
+   "preorder": false,
+   "crop": null,
+   "glow": null
   },
   {
    "id": "pop-1383-chase",
@@ -10974,7 +11011,9 @@
    ],
    "url": "https://funko.com/pop-blaidd-the-half-wolf/96262.html",
    "added": null,
-   "preorder": true
+   "preorder": false,
+   "crop": null,
+   "glow": null
   },
   {
    "id": "pop-1384-glow",
@@ -11027,7 +11066,9 @@
    ],
    "url": "https://funko.com/pop-alexander-warrior-jar/96261.html",
    "added": null,
-   "preorder": true
+   "preorder": false,
+   "crop": null,
+   "glow": null
   },
   {
    "id": "pop-1385-standard",
@@ -11071,7 +11112,9 @@
    ],
    "url": "https://funko.com/pop-premium-starscourge-radahn/96265.html",
    "added": null,
-   "preorder": true
+   "preorder": true,
+   "crop": null,
+   "glow": null
   },
   {
    "id": "pop-1400-standard",
