@@ -1,4 +1,5 @@
 import { describesSame, isSamePop, vintedOffers, titleWithNumber, withBestShop } from '../server/market.mjs';
+import { ebayOffers, searchEbay } from '../server/ebay.mjs';
 import { priceQuestion } from '../js/pops/price-question.js';
 import { matchOffers } from '../sources/offers.mjs';
 import { watchPrices } from '../server/price-watch.mjs';
@@ -320,4 +321,19 @@ test('the question for ChatGPT names the version and the price to beat', () => {
   assert.match(text, /must be the Chase/);
   assert.match(text, /€24\.50 at Grail Empire, shipping included/);
   assert.match(priceQuestion({ ...pop, finish: null }), /ordinary version/);
+});
+
+test('eBay offers carry their shipping, and only euros count', async (t) => {
+  const item = (extra) => ({ title: 'Funko Pop Lunch 1998', price: { value: '9.50', currency: 'EUR' }, itemWebUrl: 'https://www.ebay.es/itm/1?_skw=x', ...extra });
+  const answer = { itemSummaries: [item({ shippingOptions: [{ shippingCost: { value: '7.00', currency: 'EUR' } }, { shippingCost: { value: '4.20', currency: 'EUR' } }] }), item({}), item({ conditionId: '7000' }), item({ price: { value: '5', currency: 'GBP' } })] };
+  assert.deepEqual(ebayOffers(answer).map((o) => [o.total, o.shipping, o.url]), [[9.5, 4.2, 'https://www.ebay.es/itm/1'], [9.5, undefined, 'https://www.ebay.es/itm/1']]);
+  assert.deepEqual(ebayOffers({}), []);
+  const asked = [];
+  t.mock.method(globalThis, 'fetch', async (url, options) => {
+    asked.push([url, options]);
+    return url.includes('oauth2') ? Response.json({ access_token: 'T', expires_in: 7200 }) : options.headers['x-ebay-c-marketplace-id'] === 'EBAY_DE' ? new Response('no', { status: 500 }) : Response.json(answer);
+  });
+  assert.equal((await searchEbay('funko lunch 1998')).length, 4);
+  assert.equal(asked[1][1].headers.authorization, 'Bearer T');
+  assert.match(decodeURIComponent(asked[1][0]), /deliveryCountry:PT/);
 });

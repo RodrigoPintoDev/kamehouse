@@ -21,7 +21,7 @@ function question() {
     `Recommend 6 ${subject.noun} for me.`,
     wish ? `What I feel like: ${wish}.` : 'Surprise me, based on my taste.',
     ...subject.about(),
-    `Write one line per suggestion, exactly like this: Title | short reason why it suits me`,
+    `For each one, show a picture of its cover, and below it one line exactly like this: Title | short reason why it suits me`,
     `Then finish with one link that saves them to my site, in this form, with %20 for spaces: ${location.origin}/${subject.link}Title~reason|Title~reason`,
   ].filter(Boolean).join('\n');
 }

@@ -9,6 +9,7 @@ test('reads an AI answer as lines, a table or a link', () => {
   assert.deepEqual(parseAnswer('| Title | Why |\n|---|---|\n| Celeste | tough |\n| Hades | fast |'), pairs);
   assert.deepEqual(parseAnswer('Save: https://x.app/#suggest-games=Celeste~tough|Hades~fast'), pairs);
   assert.deepEqual(parseAnswer('[Save](https://x.app/#suggest=Celeste~tough%7CHades~fast)'), pairs);
+  assert.deepEqual(parseAnswer('![a|b](https://x/1.jpg)\n**Celeste** | tough\n![Hades cover](https://x/2.jpg) Hades | fast'), pairs);
   assert.deepEqual(parseAnswer('Nothing useful here'), []);
 });
 

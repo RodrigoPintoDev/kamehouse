@@ -2,6 +2,7 @@
 // (see their robots.txt). Wallapop does not allow it, and My Pop Mania refuses the server, so they are not here.
 import { decode } from '../catalog/text.mjs';
 import { nameKey } from '../catalog/title.mjs';
+import { hasEbay, searchEbay } from './ebay.mjs';
 
 const HEADERS = { 'user-agent': 'kamehouse-pop-prices/1.0', 'accept-language': 'pt-PT,pt;q=0.9' };
 const TIMEOUT_MS = 15_000;
@@ -133,7 +134,7 @@ export function withBestShop(offers, inShops, wanted) {
 
 /** The cheapest offers for a Pop. `inShops` are the shop offers found by the daily update. */
 export async function offersFor(pop, wanted = 5, inShops = []) {
-  const answers = await Promise.allSettled([...queriesFor(pop).flatMap((q) => SOURCES.map((read) => read(q))), classifieds(pop)]);
+  const answers = await Promise.allSettled([...queriesFor(pop).flatMap((q) => SOURCES.map((read) => read(q))), classifieds(pop), ...(hasEbay() ? [searchEbay(queriesFor(pop)[0])] : [])]);
   for (const a of answers) if (a.status === 'rejected') console.warn('market:', a.reason.message);
   if (!inShops.length && answers.every((a) => a.status === 'rejected')) throw new Error('No site answered');
   const offers = [...new Map([...answers.flatMap((a) => a.value ?? []).filter((o) => o.total > 0 && isSamePop(titleWithNumber(o, pop), pop)), ...inShops.map((o) => ({ ...o, about: '' }))].map((o) => [o.url, o])).values()]
