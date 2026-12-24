@@ -1,3 +1,5 @@
+import { dealNews, withNews } from '../js/notices/news.js';
+import { dealsIn } from '../sources/deals.mjs';
 import { arrangePhotos } from '../catalog/arrange.mjs';
 import { applyPrices, priceOf } from '../catalog/prices.mjs';
 import { shapeOf } from '../catalog/photo-shape.mjs';
@@ -237,4 +239,16 @@ test('bundles, signed and sold out listings have no price', () => {
   assert.deepEqual(at('Goku #9'), { amount: 12.5, currency: 'USD' });
   for (const title of ['Goku (Chance at Chase)', 'Goku Bundle of 3', 'Goku signed by the actor', 'Goku 2-Pack']) assert.equal(at(title), null);
   assert.equal(at('Goku #9', false), null);
+});
+
+test('only offers on second-hand sites are picked from a feed', () => {
+  const item = (title, link = 'https://a.pt/x') => `<item><title><![CDATA[${title}]]></title><link>${link}</link><pubDate>Wed, 23 Dec 2026 10:00:00 +0000</pubDate></item>`;
+  const titles = (...list) => dealsIn(list.join('')).map((d) => d.title);
+  assert.deepEqual(titles(item('Vinted com portes grátis até 1 de janeiro'), item('Wallapop dá -100% nos envios'), item('Novo esquema de burla na Vinted'), item('Portes grátis na FNAC'), item('Vinted portes', 'javascript:x')), ['Vinted com portes grátis até 1 de janeiro', 'Wallapop dá -100% nos envios']);
+});
+
+test('the history keeps the latest episode of each anime and all other news', () => {
+  const ids = withNews([{ id: 'ep:1:4' }, { id: 'pop:a' }, { id: 'ep:2:1' }], [{ id: 'ep:1:5' }, { id: 'pop:a' }]).map((n) => n.id);
+  assert.deepEqual(ids, ['ep:1:5', 'pop:a', 'ep:2:1']);
+  assert.deepEqual(dealNews([{ id: 'deal:a', at: '2026-12-24' }, { id: 'deal:b', at: '2026-12-24' }, { id: 'deal:c', at: '2026-12-01' }], ['deal:a'], '2026-12-23').map((d) => d.id), ['deal:b']);
 });

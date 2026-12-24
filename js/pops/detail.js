@@ -5,6 +5,7 @@ import { exclusiveText, getPop, seriesAndYear, versionOf } from './catalog.js';
 import { markOf } from './marks.js';
 import { initOwnForm, ownForm } from './own-form.js';
 import { money } from './owned.js';
+import { shopLinks } from './shop-links.js';
 import { gallery, keptPhoto, placeholder } from './photo.js';
 
 const WIKI = 'https://funko.fandom.com/wiki/Pop!_Animation';
@@ -34,7 +35,7 @@ export function openDetail(p) {
     ${paragraph(p.price && `About ${money(p.price)} in shops`)}
     ${paragraph(p.borrowedPhoto && 'Photo of another version')}
     <p>${sourceLink(p)}</p></div>
-    ${markButtons(p)}${ownForm(p)}`;
+    ${markButtons(p)}${shopLinks(p)}${ownForm(p)}`;
   $('detail').showModal();
   drawPosition();
   slides()?.addEventListener('scroll', drawPosition, { passive: true });

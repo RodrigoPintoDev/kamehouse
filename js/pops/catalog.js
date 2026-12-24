@@ -4,8 +4,8 @@ import { customCollections } from './collections.js';
 import { ALL, currentFranchise, seriesName } from './franchises.js';
 
 // The daily update lands in the repo first, so read it there. The copy next to the page is the backup.
-// The repository is being renamed, so both names have to work.
-const LISTS = [...['shelf', 'kamehouse'].map((repo) => `https://raw.githubusercontent.com/RodrigoPintoDev/${repo}/main/data/pops.json`), 'data/pops.json'];
+const DATA = 'https://raw.githubusercontent.com/RodrigoPintoDev/kamehouse/main/data';
+const LISTS = [`${DATA}/pops.json`, 'data/pops.json'];
 const LIST_TIMEOUT_MS = 5000;
 const NEW_FOR_MS = 45 * 864e5;
 let listed = []; // the list that comes with the site
@@ -46,6 +46,9 @@ async function fetchList([url, ...backups]) {
     return fetchList(backups);
   }
 }
+
+/** Offers on second-hand sites. Nothing depends on them, so a failure is just no offers. */
+export const loadDeals = () => fetch(`${DATA}/deals.json`, { cache: 'no-cache', signal: AbortSignal.timeout(LIST_TIMEOUT_MS) }).then((res) => (res.ok ? res.json() : [])).catch(() => []);
 
 /** Box numbers go up over time, so a Pop with no known year is sorted with its neighbours. Only for sorting, never shown. */
 function estimateRelease(list) {

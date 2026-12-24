@@ -18,7 +18,7 @@ Entries are never deleted and ids never change, so saved marks keep working.
 
 Everything is kept in the browser and copied to a private Vercel Blob store through `api/shelf.js`. A device makes a random key on its first change and only that key opens its shelf. "Use on another device" in Settings makes a link with the key in it.
 
-The page compares Pops, games and episodes with the last visit and keeps the news under Notifications (`js/notices`). `api/daily.js` runs every morning after the list update and sends new Dragon Ball Pops and game releases to phones that turned notifications on.
+The page compares Pops, games and episodes with the last visit and keeps the news under Notifications (`js/notices`). `api/daily.js` runs every morning after the list update and sends new Dragon Ball Pops, game releases and second-hand shipping offers (`data/deals.json`) to phones that turned notifications on.
 
 Vercel holds the settings: `BLOB_READ_WRITE_TOKEN`, `PUSH_PUBLIC_KEY`, `PUSH_PRIVATE_KEY` and `CRON_SECRET`.
 

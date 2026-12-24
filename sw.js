@@ -1,5 +1,5 @@
 // Lets the app open without a connection. Always asks the network first, so updates show straight away.
-const CACHE = 'shelf-8';
+const CACHE = 'shelf-9';
 const COVERS = 'shelf-covers'; // game covers never change, so each is only fetched once
 const SLOW_MS = 4000;
 const FONTS = ['https://fonts.googleapis.com', 'https://fonts.gstatic.com'];
@@ -43,10 +43,11 @@ addEventListener('push', (e) => {
 });
 addEventListener('notificationclick', (e) => {
   e.notification.close();
-  const address = `/${e.notification.data ?? ''}`;
+  const link = e.notification.data ?? '', outside = link.startsWith('https://');
+  const address = outside ? link : `/${link}`;
   e.waitUntil((async () => {
     const [open] = await clients.matchAll({ type: 'window' });
-    if (!open) return clients.openWindow(address);
+    if (!open || outside) return clients.openWindow(address);
     await open.focus();
     return open.navigate(address);
   })());

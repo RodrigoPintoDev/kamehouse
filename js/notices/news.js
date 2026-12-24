@@ -35,6 +35,27 @@ export function nextState(pops, games, state, today, waiting = []) {
   return { waiting, ran: today, since, seen: pops.filter((p) => p.added === since).map((p) => p.id), dates: datesOf(games) };
 }
 
+/** Offers that were not there last time. `told` are the ids already sent. */
+export const dealNews = (deals, told, since) => deals.filter((d) => d.at >= since && !told.includes(d.id));
+
+/** The groups in the history, by how an id starts. */
+export const CATEGORIES = { pops: ['Pops', /^(pop|released):/], games: ['Games', /^(out|date):/], deals: ['Offers', /^deal:/], anime: ['Anime', /^ep:/] };
+/** Episodes never ask for attention, because AniList already does that. */
+export const isQuiet = (n) => CATEGORIES.anime[1].test(n.id);
+
+const KEEP = 150, KEEP_QUIET = 10;
+const show = (n) => n.id.split(':')[1];
+/** Puts fresh news first. Of the episodes only the latest of each anime stays. */
+export function withNews(list, news) {
+  const fresh = news.filter((n) => !list.some((old) => old.id === n.id));
+  const quiet = new Set();
+  return [...fresh, ...list].filter((n) => {
+    if (!isQuiet(n)) return true;
+    if (quiet.has(show(n)) || quiet.size === KEEP_QUIET) return false;
+    return quiet.add(show(n));
+  }).slice(0, KEEP);
+}
+
 /** Phones get one notification for many Pops, not one each. */
 export const grouped = (news) => (news.length > 3
   ? [{ title: `${news.length} ${news[0].title.replace(/^New/, 'new').replace(/Pop$/, 'Pops')}`, text: news.map((n) => n.text).join(' · ').slice(0, 300), link: '#notices' }]

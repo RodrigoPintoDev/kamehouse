@@ -18,6 +18,9 @@ dialog .actions { margin-top: 12px; }
 dialog textarea.field { height: auto; padding: 10px 14px; margin-top: 10px; resize: vertical; }
 dialog .text p { color: var(--soft); }
 dialog .marks { padding: 0 18px 20px; }
+.cheapest { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 0 18px 20px; }
+.cheapest h3 { grid-column: 1 / -1; margin: 0; font-size: .875rem; font-weight: 500; }
+.cheapest a { display: grid; place-items: center; min-height: 44px; border: 2px solid var(--line); border-radius: 8px; font-weight: 700; text-decoration: none; }
 
 /* Your copy */
 .own { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 0 18px 20px; }

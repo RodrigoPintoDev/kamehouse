@@ -21,7 +21,7 @@ export function showSettings() {
 export function initSettings() {
   initInstall();
   // The wiki and Wikipedia let anyone use their texts as long as they are named.
-  $('sources').textContent = 'Data: Funko Wiki and Wikipedia (CC BY-SA), Funko, shops, Steam, AniList, libretro. Kame House painting: wallpapers.com.';
+  $('sources').textContent = 'Data: Funko Wiki and Wikipedia (CC BY-SA), Funko, shops, Steam, AniList, libretro.';
   $('stop-sharing').addEventListener('click', async () => { await stopSharing(); showSettings(); });
   $('save-backup').addEventListener('click', saveFile);
   $('load-backup').addEventListener('click', () => $('backup-file').click());
