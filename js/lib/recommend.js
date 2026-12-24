@@ -2,9 +2,9 @@
 // Anime and games each describe themselves with addSubject, and share this dialog.
 import { $, closeOnOutsideTap, copyText, joined, plural, toast } from './dom.js';
 import { parseAnswer } from './answers.js';
+import { askChat, isChat } from './chat.js';
 import { KEYS, load, save } from './storage.js';
 
-const CHATS = { chatgpt: 'https://chatgpt.com/?q=', claude: 'https://claude.ai/new?q=' };
 const subjects = {};
 let subject;
 
@@ -66,13 +66,9 @@ export function receiveSuggestions() {
 export function initRecommend() {
   closeOnOutsideTap('recommend');
   $('recommend').addEventListener('click', async ({ target }) => {
-    const chat = CHATS[target.dataset.chat];
-    if (chat || target.id === 'copy-question') save(KEYS.asked, subject.name);
-    if (chat) {
-      // Copied too, because the chat apps do not always fill the question in.
-      navigator.clipboard?.writeText(question()).catch(() => {});
-      window.open(chat + encodeURIComponent(question()), '_blank', 'noopener');
-    }
+    const { chat } = target.dataset, asks = isChat(chat);
+    if (asks || target.id === 'copy-question') save(KEYS.asked, subject.name);
+    if (asks) askChat(chat, question());
     if (target.id === 'copy-question') {
       const list = subject.fullList();
       if (list == null) return toast('Your list is still loading. Try again in a moment.');

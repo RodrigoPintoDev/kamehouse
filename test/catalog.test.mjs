@@ -1,4 +1,5 @@
 import { describesSame, isSamePop, vintedOffers, titleWithNumber, withBestShop } from '../server/market.mjs';
+import { priceQuestion } from '../js/pops/price-question.js';
 import { matchOffers } from '../sources/offers.mjs';
 import { watchPrices } from '../server/price-watch.mjs';
 import { dealNews, premieres, withNews } from '../js/notices/news.js';
@@ -310,4 +311,13 @@ test('the best shop price is always among the offers', () => {
   assert.deepEqual(withBestShop(used, shops, 3).map((o) => o.total), [10, 11, 16]);
   assert.deepEqual(withBestShop(used, [], 3), used);
   assert.deepEqual(withBestShop(used.slice(0, 1), shops, 1), used.slice(0, 1));
+});
+
+test('the question for ChatGPT names the version and the price to beat', () => {
+  const pop = { name: 'Lunch', number: 1998, franchise: 'Dragon Ball', line: 'Pop', finish: 'Chase' };
+  const text = priceQuestion(pop, [{ total: 20, shipping: 4.5, site: 'Grail Empire', url: 'https://g/x' }]);
+  assert.match(text, /Lunch #1998, Dragon Ball\./);
+  assert.match(text, /must be the Chase/);
+  assert.match(text, /€24\.50 at Grail Empire, shipping included/);
+  assert.match(priceQuestion({ ...pop, finish: null }), /ordinary version/);
 });
