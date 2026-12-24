@@ -1,4 +1,4 @@
-// The cheapest second-hand offers for one Pop. Reads the ordinary search pages, which these sites allow
+// The cheapest offers for one Pop, second-hand and in shops. Reads the ordinary search pages, which these sites allow
 // (see their robots.txt). Wallapop does not allow it, and My Pop Mania refuses the server, so they are not here.
 import { decode } from '../catalog/text.mjs';
 import { nameKey } from '../catalog/title.mjs';
@@ -13,7 +13,7 @@ const BOX = '(?:caja|cja|caixa|bo[iî]te|scatola|box|verpackung)';
 /** An empty box, or a figure without one. */
 const NOT_COMPLETE = new RegExp(`^\\W*(?:s[oó] )?${BOX}\\b|${BOX} (?:vac[ií]a|vazia|vide|vuota|only)|empty|(?:no|sem|sin|sans|senza|ohne|without) ${BOX}|\\bloose\\b|\\boob\\b`, 'i');
 /** "Non chase", "no es chase", "possible chase": the word is there, the version is not. */
-const NOT_CHASE = /(?:\b(?:non?|not|n[aã]o|nao|sem|sin|sans|pas|ohne|kein|keine|without|isn.?t|possible|poss[ií]vel|posible|chance|hip[oó]tese)\b)(?:\W+\p{L}+){0,2}?\W*chase\b/giu;
+const NOT_CHASE = /(?:\b(?:non?|not|n[aã]o|nao|sem|sin|sans|pas|ohne|kein|keine|without|isn.?t|possible|poss[ií]vel|posible|chance|hip[oó]tese|opci[oó]n|op[cç][aã]o)\b)(?:\W+\p{L}+){0,2}?\W*chase\b/giu;
 const COMMON = /\b(?:common|comum|com[uú]n|commune?|regular|normale?)\b/i;
 const FINISHES = [/chase/i, /glow|gitd|brilha|fosforesc|leucht/i, /metal/i, /flocked|veludo/i, /chrome|cromad/i, /diamond|diamant/i, /pearl|p[eé]rola/i];
 const IGNORED = new Set(['with', 'the', 'and', 'funko', 'pop']);
@@ -39,6 +39,19 @@ export function olxOffers(html) {
   const { ads } = JSON.parse(JSON.parse(state[1])).listing.listing;
   return ads.filter((a) => a.isActive && a.price?.regularPrice?.currencyCode === 'EUR' && a.url.startsWith('https://www.olx.pt/'))
     .map((a) => ({ site: 'OLX', title: a.title, about: decode(a.description ?? '').replace(/<[^>]*>/g, ' '), total: a.price.regularPrice.value, url: a.url }));
+}
+
+export function custoJustoOffers(html) {
+  const data = html.match(/__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/);
+  const { listItems } = data ? JSON.parse(data[1]).props.pageProps : {};
+  return (listItems ?? []).filter((a) => a.type === 'sell' && a.price > 0 && a.url?.startsWith('/'))
+    .map((a) => ({ site: 'CustoJusto', title: a.title, about: decode(a.body ?? ''), total: a.price, url: `https://www.custojusto.pt${a.url}` }));
+}
+
+/** Local sellers often leave the box number for the description. */
+function titleWithNumber({ title, about }, { number }) {
+  const said = number && about && !/\d{3,4}/.test(title) && new RegExp(`(?<![\\d.,])${number}(?![\\d.,€])`).test(about);
+  return said ? `${title} ${number}` : title;
 }
 
 /** Sellers write anything, so a listing only counts when its box number or its whole name says it is this Pop. */
@@ -67,6 +80,8 @@ const SOURCES = [
   async (q) => olxOffers(await page(`https://www.olx.pt/ads/q-${encodeURIComponent(q.replace(/\s+/g, '-'))}/`)),
 ];
 
+const classifieds = async (pop) => custoJustoOffers(await page(`https://www.custojusto.pt/portugal/q/${encodeURIComponent(`funko ${pop.franchise ?? pop.name}`.toLowerCase())}`));
+
 /** Notes which Pops are the only version of their box number. */
 export function withOnlyVersion(pops, all) {
   const box = (p) => `${p.franchise} ${p.line} ${p.number}`, versions = new Map();
@@ -93,21 +108,25 @@ async function holdsUp(offer, pop) {
   return about != null && describesSame(about, pop);
 }
 
-/** Searches both by name and by collection, because many sellers leave one of them out. */
+/** Searches by name, by collection and by version, because many sellers leave some of them out. */
 function queriesFor(pop) {
   const name = pop.name.replace(/\s*\(.*?\)/g, '');
   const about = pop.number ? [`${name} ${pop.number}`, `${pop.franchise ?? ''} ${pop.number}`] : [name];
+  if (pop.number && pop.finish) about.push(`${pop.number} ${pop.finish}`);
   return about.map((words) => `funko ${words}`.replace(/\s+/g, ' ').trim().toLowerCase());
 }
 
-const LOOKED_AT = 9, AT_ONCE = 3;
-/** The cheapest offers for a Pop. Shipping is not included, because the sites only work it out at the checkout. */
-export async function offersFor(pop, wanted = 3) {
-  const answers = await Promise.allSettled(queriesFor(pop).flatMap((q) => SOURCES.map((read) => read(q))));
+const LOOKED_AT = 15, AT_ONCE = 5;
+/** What it costs delivered, as far as known. Second-hand sites only work out the shipping at the checkout. */
+export const delivered = (o) => o.total + (o.shipping ?? 0);
+
+/** The cheapest offers for a Pop. `inShops` are the shop offers found by the daily update. */
+export async function offersFor(pop, wanted = 5, inShops = []) {
+  const answers = await Promise.allSettled([...queriesFor(pop).flatMap((q) => SOURCES.map((read) => read(q))), classifieds(pop)]);
   for (const a of answers) if (a.status === 'rejected') console.warn('market:', a.reason.message);
-  if (answers.every((a) => a.status === 'rejected')) throw new Error('No site answered');
-  const offers = [...new Map(answers.flatMap((a) => a.value ?? []).map((o) => [o.url, o])).values()]
-    .filter((o) => o.total > 0 && isSamePop(o.title, pop)).sort((a, b) => a.total - b.total).slice(0, LOOKED_AT);
+  if (!inShops.length && answers.every((a) => a.status === 'rejected')) throw new Error('No site answered');
+  const offers = [...new Map([...answers.flatMap((a) => a.value ?? []).filter((o) => o.total > 0 && isSamePop(titleWithNumber(o, pop), pop)), ...inShops.map((o) => ({ ...o, about: '' }))].map((o) => [o.url, o])).values()]
+    .sort((a, b) => delivered(a) - delivered(b)).slice(0, LOOKED_AT);
   const good = [];
   while (offers.length && good.length < wanted) {
     const next = offers.splice(0, AT_ONCE), fine = await Promise.all(next.map((o) => holdsUp(o, pop)));

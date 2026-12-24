@@ -1,4 +1,5 @@
 import { describesSame, isSamePop, vintedOffers } from '../server/market.mjs';
+import { matchOffers } from '../sources/offers.mjs';
 import { watchPrices } from '../server/price-watch.mjs';
 import { dealNews, premieres, withNews } from '../js/notices/news.js';
 import { dealsIn } from '../sources/deals.mjs';
@@ -286,4 +287,11 @@ test('a wanted Pop is announced when it gets clearly cheaper', async () => {
   const { news, prices: next } = await watchPrices(pops, prices, '3', 10_000, async (p) => [{ total: cost[p.id], site: 'Vinted', url: 'https://x' }]);
   assert.deepEqual(news.map((n) => n.title), ['a for €15.00']);
   assert.deepEqual(next.c, { price: 5, at: '3' });
+});
+
+test('shop listings go with the right version of a Pop', () => {
+  const pops = [{ id: 'a', name: 'Super Vegeta', franchise: 'Dragon Ball', line: 'Pop', number: 2646, finish: null }, { id: 'b', name: 'Super Vegeta', franchise: 'Dragon Ball', line: 'Pop', number: 2646, finish: 'Chase' }];
+  const listing = (title) => ({ site: 'S', shipping: 4.5, title, price: 20, url: `https://s/${title}` });
+  const offers = matchOffers([listing('Funko Pop Super Vegeta 2646 SE Dragon Ball'), listing('Funko Pop Super Vegeta 2646 Chase'), listing('funko pop 2646 super vegeta opcion chase 16 leer descripcion'), listing('Funko Pop Batman 2646'), listing('Funko Pop Super Vegeta')], pops);
+  assert.deepEqual([offers.a.length, offers.b.length, Object.keys(offers).length], [2, 1, 2]);
 });
