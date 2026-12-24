@@ -1,4 +1,4 @@
-import { describesSame, isSamePop, vintedOffers, titleWithNumber } from '../server/market.mjs';
+import { describesSame, isSamePop, vintedOffers, titleWithNumber, withBestShop } from '../server/market.mjs';
 import { matchOffers } from '../sources/offers.mjs';
 import { watchPrices } from '../server/price-watch.mjs';
 import { dealNews, premieres, withNews } from '../js/notices/news.js';
@@ -303,4 +303,11 @@ test('manga volumes and ads for many Pops are not one Pop', () => {
   assert.equal(matches('Funko Pop One Piece', 'Chopper 99, Luffy 98'), false);
   assert.equal(matches('Funko One Piece 99'), true);
   assert.equal(matches('Funko Chopper', 'Caixa 99, como nova'), true);
+});
+
+test('the best shop price is always among the offers', () => {
+  const used = [10, 11, 12].map((total) => ({ total })), shops = [{ total: 15, shipping: 9 }, { total: 16, shipping: 4.5 }];
+  assert.deepEqual(withBestShop(used, shops, 3).map((o) => o.total), [10, 11, 16]);
+  assert.deepEqual(withBestShop(used, [], 3), used);
+  assert.deepEqual(withBestShop(used.slice(0, 1), shops, 1), used.slice(0, 1));
 });

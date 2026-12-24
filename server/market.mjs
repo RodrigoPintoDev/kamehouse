@@ -124,6 +124,13 @@ const LOOKED_AT = 15, AT_ONCE = 5;
 /** What it costs delivered, as far as known. Second-hand sites only work out the shipping at the checkout. */
 export const delivered = (o) => o.total + (o.shipping ?? 0);
 
+/** Second-hand prices lack the shipping, so the best shop price always gets a place next to them. */
+export function withBestShop(offers, inShops, wanted) {
+  if (wanted < 2 || !inShops.length || offers.some((o) => o.shipping != null)) return offers;
+  const [best] = [...inShops].sort((a, b) => delivered(a) - delivered(b));
+  return [...offers.slice(0, wanted - 1), best];
+}
+
 /** The cheapest offers for a Pop. `inShops` are the shop offers found by the daily update. */
 export async function offersFor(pop, wanted = 5, inShops = []) {
   const answers = await Promise.allSettled([...queriesFor(pop).flatMap((q) => SOURCES.map((read) => read(q))), classifieds(pop)]);
@@ -136,5 +143,5 @@ export async function offersFor(pop, wanted = 5, inShops = []) {
     const next = offers.splice(0, AT_ONCE), fine = await Promise.all(next.map((o) => holdsUp(o, pop)));
     good.push(...next.filter((_, n) => fine[n]));
   }
-  return good.slice(0, wanted).map(({ about, ...offer }) => offer);
+  return withBestShop(good.slice(0, wanted), inShops, wanted).map(({ about, ...offer }) => offer);
 }
