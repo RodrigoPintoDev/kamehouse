@@ -299,6 +299,9 @@ test('games have their own box numbers, and Skyrim is part of Elder Scrolls', ()
   assert.ok(isSamePop('Funko Pop Skyrim 57', { name: 'Dovahkiin', number: 57, franchise: 'Elder Scrolls', finish: null }));
   const goku = createRecord({ franchise: 'Dragon Ball', number: 57, name: 'Goku' }), hero = createRecord({ franchise: 'Elder Scrolls', number: 57, name: 'Dovahkiin', line: 'Pop Games' });
   assert.equal(merge([], [goku, hero], '2026-12-24').items.length, 2);
+  // Funko knows best what is still a pre-order, and the same number in another collection says nothing.
+  const listed = [{ ...hero, from: 'funko', preorder: true }, { ...hero, preorder: false }, { ...goku, preorder: false }];
+  assert.deepEqual(merge([], listed, '2026-12-24').items.map((i) => [i.name, i.preorder]).sort(), [['Dovahkiin', true], ['Goku', false]]);
 });
 
 test('a listing counts only when it is this Pop, complete and alone', () => {

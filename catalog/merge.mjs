@@ -6,7 +6,7 @@ const MAX_PHOTOS = 10;
 const FILL_IF_MISSING = ['number', 'itemNo', 'finish', 'chaseFinish', 'size', 'series', 'year', 'url'];
 const photoKey = (src) => src.split('?')[0]; // shops change the query without changing the photo
 const isWikiPhoto = (src) => src.includes('nocookie.net') || src.startsWith('File:');
-const saleKey = (i) => i.number ?? i.id;
+const saleKey = (i) => (i.number ? `${i.franchise} ${i.number}` : i.id);
 
 function uniqueId(p, taken, prefix) {
   let id = prefix + idFor(p);
@@ -43,10 +43,11 @@ function orderPhotos(items) {
   }
 }
 
-/** A box number is a pre-order only while nobody sells any version of it. */
+/** A box number is a pre-order while Funko says so, or else while nobody sells any version of it. Some shops forget to say it. */
 function applyPreorders(items, listings) {
   const state = new Map();
   for (const [entry, preorder] of listings) state.set(saleKey(entry), (state.get(saleKey(entry)) ?? true) && preorder);
+  for (const [entry, preorder, from] of listings) if (from === 'funko' && preorder) state.set(saleKey(entry), true);
   for (const i of items) if (state.has(saleKey(i))) i.preorder = state.get(saleKey(i));
 }
 
@@ -81,7 +82,7 @@ export function merge(saved, incoming, today, prefix = '', rates = {}) {
       items.push(entry = createEntry(p, uniqueId(p, taken, prefix), addedOn(p)));
     }
     if (p.price) offers.push([entry, p.price]);
-    if (p.preorder != null) listings.push([entry, p.preorder]);
+    if (p.preorder != null) listings.push([entry, p.preorder, p.from]);
   }
   applyPreorders(items, listings);
   applyPrices(items, offers, rates);
