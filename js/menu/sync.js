@@ -4,7 +4,7 @@ import { $, sendLink, toast } from '../lib/dom.js';
 import { KEYS, load, onSave, save } from '../lib/storage.js';
 
 const LINK = '#sync=';
-const PARTS = ['marks', 'collections', 'user', 'suggestions', 'games', 'timer', 'notices', 'owned', 'shared', 'alerts'];
+const PARTS = ['marks', 'collections', 'user', 'suggestions', 'games', 'timer', 'notices', 'owned', 'shared', 'alerts', 'refused'];
 const partOf = (key) => PARTS.find((p) => KEYS[p] === key);
 const WAIT_MS = 30_000; // several changes in a row are sent together
 const BACK_AFTER_MS = 5 * 60_000;

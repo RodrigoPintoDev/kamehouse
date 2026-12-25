@@ -17,14 +17,19 @@ export function closeFinder() {
   clearTimeout(timer);
   request?.abort();
   $('game-q').value = '';
-  $('results').hidden = true;
+  showResults(false);
   setMessage('results-note');
 }
 
+function showResults(shown) {
+  $('results').hidden = $('results-title').hidden = !shown;
+}
+
+/** Games on the list already show above. */
 function drawResults(games) {
-  results = games;
-  $('results').hidden = !results.length;
-  $('results').innerHTML = results.map((g) => resultRow(g, getGame(g.id))).join('');
+  results = games.filter((g) => !getGame(g.id));
+  showResults(results.length > 0);
+  $('results').innerHTML = results.map((g) => resultRow(g)).join('');
 }
 
 async function find(text) {
@@ -32,15 +37,15 @@ async function find(text) {
   const { signal } = request = new AbortController();
   let done = false;
   const early = (games) => { if (!done && !signal.aborted && games.length) drawResults(games); };
-  if (!cache.has(text)) { $('results').hidden = true; setMessage('results-note', '<p>Searching.</p>'); }
+  if (!cache.has(text)) { showResults(false); setMessage('results-note', '<p>Searching.</p>'); }
   try {
     if (!cache.has(text)) cache.set(text, await searchGames(text, signal, early));
     if (signal.aborted) return;
     drawResults(cache.get(text));
-    setMessage('results-note', `${results.length ? '' : `<p>No game found for ${esc(text)}.</p>`}${byHand(text)}`);
+    setMessage('results-note', `${cache.get(text).length ? '' : `<p>No game found for ${esc(text)}.</p>`}${byHand(text)}`);
   } catch {
     if (signal.aborted) return;
-    $('results').hidden = true;
+    showResults(false);
     setMessage('results-note', `<p>The search did not answer. Wait a minute and try again.</p>${byHand(text)}`);
   } finally { done = true; }
 }
@@ -50,7 +55,7 @@ export function initFinder(onPick) {
   $('game-q').addEventListener('input', () => {
     clearTimeout(timer);
     const text = $('game-q').value.trim();
-    if (text.length < MIN) { request?.abort(); $('results').hidden = true; return setMessage('results-note'); }
+    if (text.length < MIN) { request?.abort(); showResults(false); return setMessage('results-note'); }
     timer = setTimeout(find, TYPING_MS, text);
   });
   $('finder').addEventListener('submit', (e) => {

@@ -1,7 +1,6 @@
 // Draws a game, on the list and among the search results.
 import { esc, joined, plural } from '../lib/dom.js';
 import { standIn } from '../lib/images.js';
-import { STATUSES } from './games.js';
 
 export const hoursText = (hours) => (hours ? plural(hours, 'hour') : '');
 export const isUpcoming = (g) => Boolean(g.released) && g.released > new Date().toISOString().slice(0, g.released.length);
@@ -31,13 +30,14 @@ export const replaceBrokenCovers = () => document.addEventListener('error', ({ t
 
 const capital = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
-export const gameCard = (g) => `<li><button type="button" class="open" data-game="${esc(g.id)}">
+/** `label` says where it is on the list, for search results. */
+export const gameCard = (g, label = '') => `<li><button type="button" class="open" data-game="${esc(g.id)}">
   ${picture(g)}
   <span class="name">${esc(g.title)}</span>
-  <span>${esc(capital(joined([releaseText(g), g.platform])))}</span>
+  ${label ? `<span>${label}</span>` : ''}<span>${esc(capital(joined([releaseText(g), g.platform])))}</span>
   ${g.hours || g.rating ? `<span>${joined([hoursText(g.hours), g.rating && `${g.rating}/10`])}</span>` : ''}
   ${g.reason && g.status === 'want' ? `<span class="next">${esc(g.reason)}</span>` : ''}</button></li>`;
 
-export const resultRow = (g, saved) => `<li><button type="button" data-result="${esc(g.id)}">
+export const resultRow = (g) => `<li><button type="button" data-result="${esc(g.id)}">
   ${picture(g)}
-  <span><b>${esc(g.title)}</b>${esc(joined([releaseText(g), saved ? STATUSES[saved.status] : g.id[0] === 's' && 'Steam']))}</span></button></li>`;
+  <span><b>${esc(g.title)}</b>${esc(joined([releaseText(g), g.id[0] === 's' && 'Steam']))}</span></button></li>`;

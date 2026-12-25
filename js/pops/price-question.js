@@ -10,7 +10,7 @@ function versionOf(p) {
 
 /** `offers` are the ones the site found, cheapest first. */
 export function priceQuestion(p, offers = []) {
-  const [best] = offers;
+  const best = offers.find((o) => !o.unsure);
   return [
     `Search the web for the lowest price today for this Funko Pop, delivered to Portugal: ${p.name}${p.number ? ` #${p.number}` : ''}, ${p.franchise}${p.line && !isMainLine(p.line) ? `, ${p.line}` : ''}${p.exclusive ? `, ${p.exclusive}` : ''}.`,
     versionOf(p),

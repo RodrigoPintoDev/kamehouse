@@ -1,4 +1,5 @@
 /* AniList */
+#view-list > .search { max-width: 520px; margin-bottom: 16px; }
 #list-status { margin-bottom: 20px; }
 .covers { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 24px var(--gap); }
 .covers a { display: block; text-decoration: none; border-radius: 8px; }

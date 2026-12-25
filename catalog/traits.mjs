@@ -15,7 +15,9 @@ export const separateLineOf = firstMatch([
 
 /** The ordinary Pops. Those of games have their own run of box numbers. */
 export const GAMES = 'Pop Games';
-export const isMainLine = (line) => line === 'Pop' || line === GAMES;
+const NOT_MAIN = /town|ride|cover|tees|pins|rocks|moment|deluxe|pez|minis|ornament|album|poster/i;
+/** "Pop Movies" and "Pop Halo" are ordinary Pops too. */
+export const isMainLine = (line) => line === 'Pop' || (line.startsWith('Pop ') && !NOT_MAIN.test(line));
 
 const lineRule = firstMatch([
   [/bitty/i, 'Bitty Pop'],

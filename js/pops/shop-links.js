@@ -16,7 +16,7 @@ const SITES = [
 export const shopLinks = (p) => `<div class="cheapest"><h3>Cheapest now</h3><ul id="offers"><li>Looking.</li></ul>${priceHistory(p.id)}${SITES.map(([name, address]) => externalLink(address(words(p), p), name)).join('')}<button type="button" class="solid" id="ask-price">Ask ChatGPT</button></div>`;
 
 /** Shops say what shipping costs, second-hand sites only at the checkout. */
-const row = (o) => `<li>${externalLink(o.url, `<b>${euros(delivered(o))}</b><span>${esc(o.site)}, ${o.shipping == null ? 'plus shipping' : 'delivered'}${o.preorder ? ', pre-order' : ''}${o.loose ? ', no box' : ''}<small>${esc(o.title)}</small></span>`)}</li>`;
+const row = (o) => `<li>${externalLink(o.url, `<b>${euros(delivered(o))}</b><span>${esc(o.site)}, ${o.shipping == null ? 'plus shipping' : 'delivered'}${o.preorder ? ', pre-order' : ''}${o.loose ? ', no box' : ''}${o.far ? ', from outside Europe' : ''}${o.unsure ? ', may be a copy' : ''}<small>${esc(o.title)}</small></span>`)}</li>`;
 
 /** Fills in the prices, unless another Pop was opened in the meantime. `only` says no other version has its box number. */
 export async function loadOffers(p, only) {
@@ -27,7 +27,7 @@ export async function loadOffers(p, only) {
     const res = await fetch(`api/prices?${new URLSearchParams({ id: p.id, name: p.name, from: p.franchise, number: p.number ?? '', finish: p.finish ?? '', look: p.chaseFinish ?? '', only: only ? '1' : '' })}`);
     if (!res.ok) throw new Error(res.status);
     ({ offers } = await res.json());
-    if (offers.length) keepPrices({ [p.id]: { ...lowestOf(offers), at: new Date().toISOString().slice(0, 10) } }, true);
+    if (lowestOf(offers)) keepPrices({ [p.id]: { ...lowestOf(offers), at: new Date().toISOString().slice(0, 10) } }, true);
     html = offers.map(row).join('') || '<li>None for sale right now.</li>';
   } catch { html = '<li>The prices did not load.</li>'; }
   if (list.isConnected) list.innerHTML = html;

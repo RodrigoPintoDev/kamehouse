@@ -67,6 +67,7 @@
         <h1 id="list-title"></h1>
         <button type="button" class="solid" id="recommend-open">Get recommendations</button>
       </div>
+      <input class="field" type="search" id="list-q" aria-label="Search your list" placeholder="Search" autocomplete="off" enterkeyhint="search">
       <div class="segments wide" id="list-status" role="radiogroup" aria-label="Show"></div>
       <ul class="covers" id="covers"></ul>
       <div class="empty" id="list-empty" hidden></div>
@@ -78,10 +79,8 @@
         <button type="button" class="solid" id="games-recommend">Get recommendations</button>
       </div>
       <form id="finder" role="search">
-        <input class="field" type="search" id="game-q" aria-label="Find a game to add" placeholder="Find a game to add" autocomplete="off" maxlength="80" enterkeyhint="search">
+        <input class="field" type="search" id="game-q" aria-label="Search your games or find one to add" placeholder="Search or add a game" autocomplete="off" maxlength="80" enterkeyhint="search">
       </form>
-      <ul class="results" id="results" hidden></ul>
-      <div id="results-note" role="status" hidden></div>
       <div class="row" id="games-tools" hidden>
         <div class="segments wide" id="games-status" role="radiogroup" aria-label="Show"></div>
         <select class="field" id="games-sort" aria-label="Sort by">
@@ -89,6 +88,9 @@
         </select>
       </div>
       <ul class="covers" id="games-list"></ul>
+      <h2 id="results-title" hidden>Add a game</h2>
+      <ul class="results" id="results" hidden></ul>
+      <div id="results-note" role="status" hidden></div>
     </section>
 
     <section id="view-menu" class="page" hidden>
@@ -223,6 +225,7 @@
         <button type="button" class="solid" data-chat="chatgpt">Ask ChatGPT</button>
         <button type="button" class="solid" data-chat="claude">Ask Claude</button>
         <button type="button" class="plain" id="copy-question">Copy question</button>
+        <button type="button" class="plain" id="ask-more" hidden>Copy a request for more</button>
       </div>
       <h3>Bring the answer back</h3>
       <textarea class="field" id="answer" rows="3" aria-label="Answer from the chat" placeholder="Paste the answer"></textarea>

@@ -8,7 +8,7 @@ const QUERY = `query ($user: String) {
 }
 fragment lists on MediaListCollection {
   lists { isCustomList entries { status score(format: POINT_10_DECIMAL) progress updatedAt
-    media { id siteUrl title { userPreferred } genres seasonYear episodes chapters format startDate { year month day } coverImage { large } nextAiringEpisode { episode airingAt } } } }
+    media { id siteUrl popularity title { userPreferred english } genres seasonYear episodes chapters format startDate { year month day } coverImage { large } nextAiringEpisode { episode airingAt } } } }
 }`;
 
 export class ProfileNotFound extends Error {}
@@ -40,7 +40,7 @@ export async function findAnime(titles) {
   const names = titles.map((_, i) => `$t${i}: String`).join(', ');
   const searches = titles.map((_, i) => `r${i}: Page(perPage: 1) { media(search: $t${i}, type: ANIME) { ...found } }`).join('\n');
   const { res, data } = await ask(`query (${names}) { ${searches} }
-    fragment found on Media { id siteUrl title { userPreferred } genres seasonYear episodes averageScore coverImage { large } }`,
+    fragment found on Media { id siteUrl title { userPreferred english } genres seasonYear episodes averageScore coverImage { large } relations { edges { relationType node { id } } } }`,
   Object.fromEntries(titles.map((title, i) => [`t${i}`, title])));
   if (!res.ok || !data) throw new Error(`AniList answered ${res.status}`);
   return titles.map((_, i) => data[`r${i}`]?.media[0] ?? null);

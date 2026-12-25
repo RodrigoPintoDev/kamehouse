@@ -1,6 +1,7 @@
-// Offers on AliExpress. Most figures there are copies, so only sellers inside Europe who say it is official count.
+// Offers on AliExpress. Sellers outside Europe are often cheaper, but most of their figures are copies. Those who do not
+// even say that theirs is official are marked `unsure`, and only shown, never counted as the lowest price.
 const OFFICIAL = /\bofficial|\bgenuine\b|\blicen[sc]ed?\b/i;
-const LOCAL = /localplus|miravia/; // how the site marks sellers that send from Europe
+const EUROPE = /^(?:AT|BE|BG|CY|CZ|DE|DK|EE|ES|FI|FR|GR|HR|HU|IE|IT|LT|LU|LV|MT|NL|PL|PT|RO|SE|SI|SK)$/;
 const FREE = /free_?shipping/i;
 
 /** The JSON value that starts at `from`, which sits inside a longer script. */
@@ -17,11 +18,14 @@ function jsonAt(text, from) {
 
 export function aliExpressOffers(html) {
   const start = '"itemList":{"content":', at = html.indexOf(start);
-  return (at < 0 ? [] : jsonAt(html, at + start.length) ?? []).flatMap(({ productId, title, prices, sellingPoints = [] }) => {
+  return (at < 0 ? [] : jsonAt(html, at + start.length) ?? []).flatMap((item) => {
+    const { productId, title, prices, sellingPoints = [] } = item;
     const name = title?.displayTitle ?? '', { minPrice, currencyCode } = prices?.salePrice ?? {};
     const says = sellingPoints.map((p) => p.source).join(' ');
-    if (!/^\d+$/.test(productId) || !minPrice || currencyCode !== 'EUR' || !/funko/i.test(name) || !OFFICIAL.test(name) || !LOCAL.test(says)) return [];
-    return [{ site: 'AliExpress', title: name, about: '', total: minPrice, ...(FREE.test(says) && { shipping: 0 }), url: `https://www.aliexpress.com/item/${productId}.html` }];
+    if (!/^\d+$/.test(productId) || !minPrice || currencyCode !== 'EUR' || !/funko/i.test(name)) return [];
+    const from = decodeURIComponent(item.trace?.pdpParams?.pdp_cdi ?? '').match(/"shipFrom":"([A-Z]{2})"/)?.[1];
+    const far = !EUROPE.test(from), unsure = !OFFICIAL.test(name);
+    return [{ site: 'AliExpress', title: name, about: '', total: minPrice, ...(FREE.test(says) && { shipping: 0 }), ...(far && { far }), ...(unsure && { unsure }), url: `https://www.aliexpress.com/item/${productId}.html` }];
   });
 }
 

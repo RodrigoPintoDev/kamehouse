@@ -16,7 +16,8 @@ export function lowestPrice(id) {
 /** [[day, price], ...] from the daily check, oldest first. */
 export const pastPrices = (id) => known[id]?.past ?? [];
 /** What to remember of the offers: the lowest price, and the lowest with a box when that one has none. */
-export function lowestOf(offers) {
+export function lowestOf(all) {
+  const offers = all.filter((o) => !o.unsure);
   const lowest = (list) => [...list].sort((a, b) => delivered(a) - delivered(b))[0];
   const best = lowest(offers), boxed = lowest(offers.filter((o) => !o.loose));
   return best && { price: delivered(best), loose: Boolean(best.loose), boxed: best.loose && boxed ? delivered(boxed) : null };

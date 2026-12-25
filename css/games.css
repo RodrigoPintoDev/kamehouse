@@ -1,5 +1,6 @@
 /* Finding a game */
-#finder { max-width: 520px; }
+#finder { max-width: 520px; margin-bottom: 20px; }
+#results-title { margin: 28px 0 0; }
 .results { max-width: 520px; margin-top: 8px; border: 2px solid var(--line); border-radius: 8px; background: var(--card); overflow: hidden; }
 .results li + li { border-top: 1px solid var(--line); }
 .results button { display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: center; width: 100%; padding: 8px 12px; border: 0; background: none; text-align: left; }
@@ -7,7 +8,7 @@
 .results img, .results .no-cover { width: 44px; height: 58px; object-fit: cover; border-radius: 4px; background: var(--line); }
 .results .no-cover { font-size: 0; }
 .results b { display: block; }
-#games-tools { justify-content: space-between; margin: 20px 0; }
+#games-tools { justify-content: space-between; margin: 0 0 20px; }
 .results .title { grid-template-columns: 1fr auto; min-height: 46px; font-weight: 500; }
 .results .title:disabled { color: var(--soft); }
 

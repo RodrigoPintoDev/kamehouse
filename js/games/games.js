@@ -1,4 +1,5 @@
 // The saved games.
+import { refuse } from '../lib/refused.js';
 import { KEYS, load, save } from '../lib/storage.js';
 import { consoleName } from './consoles.js';
 
@@ -24,7 +25,11 @@ function store(games) {
 
 /** Adds a game or updates it. The latest change comes first. */
 export const putGame = (game) => store([{ ...game, changed: Date.now() }, ...allGames().filter((g) => g.id !== game.id)]);
-export const removeGame = (id) => store(allGames().filter((g) => g.id !== id));
+export function removeGame(id) {
+  const gone = getGame(id);
+  if (gone?.reason && gone.status === 'want') refuse('games', gone); // a suggestion that was not for me
+  store(allGames().filter((g) => g.id !== id));
+}
 
 /** Adds games that are not saved yet. Returns how many. */
 export function addGames(games) {

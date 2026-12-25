@@ -13,7 +13,7 @@ const FILES = `${API}query&prop=imageinfo&iiprop=url&titles=`;
 const FILES_PER_REQUEST = 50; // the most the API allows
 const PACKS_HEADING = /==\s*Pop![^=]*Multi-packs? List\s*==/i;
 
-const NOT_A_VERSION = /^(or\w*inal|ori\w+|regular|standard|normal|build-a-scene|shelf sitter|\w{1,2}|.*collector box)$/i;
+const NOT_A_VERSION = /^(or\w*inal|ori\w+|regular|standard|normal|confirmed|build-a-scene|shelf sitter|\w{1,2}|.*collector box)$/i;
 
 const splitRows = (table) => table.split(/^\|-.*$/m);
 const cleanMarkup = (text) => squash(fixSpelling(stripTags(text.replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, '$1').replace(/'{2,}/g, ''))));
@@ -101,28 +101,55 @@ async function findPhotos(files) {
   return urls;
 }
 
-/** The tables above, plus any other Pop! page that mentions a franchise the updater does not know. */
-async function tablesFor(list) {
-  const tables = { ...MAIN_TABLES };
-  for (const { name } of list.filter((f) => !franchises.includes(f))) {
-    const { query } = await getJson(`${API}query&list=search&srlimit=50&srsearch=${encodeURIComponent(`"${name}"`)}`);
-    for (const { title } of query.search) if (/^Pop! /.test(title)) tables[title.replace(/ /g, '_')] ??= title.replace('!', '');
-  }
-  return tables;
+/** Read for every series nobody described, because the wiki's search takes months to notice something new. */
+const BIG_TABLES = ['Pop!_Movies', 'Pop!_Marvel', 'Pop!_Heroes', 'Pop!_Disney', 'Pop!_Star_Wars'];
+const lineOfPage = (title) => title.replace('!', '').replace(/_/g, ' ');
+
+/** Reads a table as text. A page that does not exist is empty. */
+async function readTable(page) {
+  const { parse, error } = await getJson(PAGE + encodeURIComponent(page));
+  if (!parse && error?.code !== 'missingtitle') throw new Error(`${error?.code} on ${page}`);
+  return parse?.wikitext['*'] ?? '';
 }
 
-/** Every title in the anime and games tables, to suggest while someone types. */
+/**
+ * Some series have a page of their own, where the last cell is a part of the series ("Halo 4") or is missing.
+ * Its header cells can be ordinary bold cells.
+ */
+const ownTable = (text, { name }) => splitRows(text.replace(/^\|\s*(?:rowspan="?\d+"?\s*\|)?\s*'''(.*?)'''\s*$/gm, '!$1')).map((row) => {
+  if (!/^!/m.test(row)) return row;
+  const inside = row.split(/^\|\}/m)[0].trimEnd(), cells = inside.split(/^\|/m);
+  if (/''/.test(cells.at(-1))) cells.pop();
+  return `${cells.join('|').trimEnd()}\n|''${name}''\n`;
+}).join('\n|-\n');
+
+/** [page, line, text] of every table to read for these franchises. */
+async function tablesFor(list) {
+  const lines = { ...MAIN_TABLES }, own = new Map(), added = list.filter((f) => !franchises.includes(f));
+  for (const f of added) {
+    for (const page of BIG_TABLES) lines[page] ??= lineOfPage(page);
+    own.set(`Pop!_${f.name.replace(/ /g, '_')}`, f);
+    const { query } = await getJson(`${API}query&list=search&srlimit=50&srsearch=${encodeURIComponent(`"${f.name}"`)}`);
+    for (const { title } of query.search) if (/^Pop! (?!Coming Soon|Pins)/.test(title)) lines[title.replace(/ /g, '_')] ??= lineOfPage(title);
+  }
+  for (const page of own.keys()) lines[page] ??= lineOfPage(page);
+  return Promise.all(Object.entries(lines).map(async ([page, line]) => {
+    const text = await readTable(page);
+    return [line, own.has(page) ? ownTable(text, own.get(page)) : text];
+  }));
+}
+
+/** Every title in the biggest tables, to suggest while someone types. */
 export async function wikiTitles() {
-  const pages = await Promise.all(['Pop!_Animation', 'Pop!_Games'].map((page) => getJson(PAGE + page)));
-  const titles = pages.flatMap((page) => splitRows(page.parse.wikitext['*'])).map((row) => cleanMarkup(row.match(/^\|\s*''([^\n]+)/m)?.[1] ?? '').replace(/^Shonen Jump /, '')).filter((t) => t.length > 2);
+  const pages = await Promise.all(['Pop!_Animation', 'Pop!_Games', 'Pop!_Movies', 'Pop!_Television'].map(readTable));
+  const titles = pages.flatMap(splitRows).map((row) => cleanMarkup(row.match(/^\|\s*''([^\n]+)/m)?.[1] ?? '').replace(/^Shonen Jump /, '')).filter((t) => t.length > 2);
   return [...new Set(titles)].sort((a, b) => a.localeCompare(b));
 }
 
 export const wiki = {
   name: 'Funko Wiki',
   async read(list) {
-    const tables = await Promise.all(Object.entries(await tablesFor(list)).map(async ([page, line]) => parseWiki((await getJson(PAGE + page)).parse.wikitext['*'], line, list)));
-    const records = tables.flat();
+    const records = (await tablesFor(list)).flatMap(([line, text]) => parseWiki(text, line, list));
     const urls = await findPhotos([...new Set(records.flatMap((r) => r.images))]);
     return records.map((r) => ({ ...r, images: r.images.map((file) => urls.get(file)).filter(Boolean) }));
   },

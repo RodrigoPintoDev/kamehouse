@@ -1,5 +1,5 @@
 // The Games view.
-import { $, segments } from '../lib/dom.js';
+import { $, fold, segments } from '../lib/dom.js';
 import { lastTab, rememberTab } from '../lib/tabs.js';
 import { openRecommend } from '../lib/recommend.js';
 import { gameCard, replaceBrokenCovers } from './card.js';
@@ -25,9 +25,12 @@ function draw() {
   const tabs = [[ALL, 'All'], ...Object.entries(STATUSES)].filter(([s]) => inTab(s).length);
   if (!tabs.some(([s]) => s === status)) status = ALL;
   rememberTab('games', status);
-  $('games-tools').hidden = !games.length;
+  const words = fold($('game-q').value.trim()).split(/\s+/).filter(Boolean);
+  $('games-tools').hidden = !games.length || words.length > 0;
   $('games-status').innerHTML = segments('games', tabs, status);
-  $('games-list').innerHTML = [...inTab(status)].sort(SORTS[$('games-sort').value]).map(gameCard).join('');
+  // A search looks everywhere, so its cards say where each game is.
+  const shown = words.length ? games.filter((g) => words.every((w) => fold(g.title).includes(w))) : inTab(status);
+  $('games-list').innerHTML = [...shown].sort(SORTS[$('games-sort').value]).map((g) => gameCard(g, words.length ? STATUSES[g.status] : '')).join('');
 }
 
 let looking = false;
@@ -55,6 +58,7 @@ function afterAdding() {
 
 export function initGames() {
   offerGames(afterAdding);
+  $('game-q').addEventListener('input', draw);
   initFinder(openGame);
   initSheet(afterAdding);
   replaceBrokenCovers();

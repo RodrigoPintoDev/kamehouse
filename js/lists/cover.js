@@ -19,7 +19,8 @@ function progressText({ progress }, total, unit) {
   return total ? plural(total, unit.toLowerCase()) : '';
 }
 
-export function cover(entry, type) {
+/** `label` says where it is on the list, for search results. */
+export function cover(entry, type, label = '') {
   const { media, status, progress, score } = entry;
   const { unit, total: totalOf } = MEDIA[type];
   const total = totalOf(media);
@@ -31,6 +32,6 @@ export function cover(entry, type) {
     <img src="${esc(media.coverImage.large)}" alt="" loading="lazy" decoding="async">
     <div class="bar"${total && progress && !done ? '' : ' style="visibility:hidden"'}><i style="width:${percent}%"></i></div>
     <h2>${esc(media.title.userPreferred)}</h2>
-    ${text ? `<p>${text}</p>` : ''}${score ? `<p>Scored ${score} out of 10</p>` : ''}
+    ${label ? `<p>${label}</p>` : ''}${text ? `<p>${text}</p>` : ''}${score ? `<p>Scored ${score} out of 10</p>` : ''}
     ${next ? `<p class="next">${timeUntil(next.airingAt)}</p>` : ''}`)}</li>`;
 }

@@ -7,7 +7,7 @@ import { finishOf, lineOf, separateLineOf, seriesOf } from '../catalog/traits.mj
 import { getText } from './http.mjs';
 
 const PAGES = 'https://funko.com/fandoms/';
-const GROUPS = ['anime-manga', 'video-games']; // where a series nobody described may be
+const GROUPS = ['anime-manga', 'video-games', 'movies-tv', 'animation-cartoons', 'comics-superheroes', 'horror', 'music']; // where a series nobody described may be
 const NOT_A_POP = /tee\b|t-shirt|\bpin\b|wallet|ornament|advent|backpack|plush|blind|mystery/i;
 
 const parseJson = (text) => { try { return JSON.parse(text); } catch { return null; } };

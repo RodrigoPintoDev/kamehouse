@@ -21,7 +21,7 @@ async function drawTitles() {
   const matching = text ? titles.filter((t) => fold(t).includes(fold(text))) : [];
   matching.sort((a, b) => fold(b).startsWith(fold(text)) - fold(a).startsWith(fold(text)));
   const names = matching.slice(0, TITLES);
-  // The titles only cover anime and games, so anything else can still be looked up as typed.
+  // The titles do not cover everything, so anything else can still be looked up as typed.
   if (text.length > 1 && !names.some((n) => fold(n) === fold(text))) names.push(text);
   $('add-titles').hidden = !names.length;
   $('add-titles').innerHTML = names.map((n) => `<li><button type="button" class="title" data-title="${esc(n)}"${isAdded(n) ? ' disabled' : ''}>${esc(n)}${isAdded(n) ? '<small>Added</small>' : ''}</button></li>`).join('');
@@ -37,7 +37,7 @@ async function preview(name) {
   if (turn !== asked) return;
   if (!found) return setMessage('add-preview', '<p>No answer. Try again in a moment.</p>');
   const { items } = found;
-  if (!items.length) return setMessage('add-preview', `<p>No Pops found for ${esc(name)}.</p>`);
+  if (!items.length) return setMessage('add-preview', `<p>No Pops found for ${esc(name)}. Try a shorter or the English name.</p>`);
   const newest = [...items].sort((a, b) => (b.year ?? 0) - (a.year ?? 0)).filter((p) => p.images.length);
   setMessage('add-preview', `<p><b>${esc(name)}</b>, ${plural(items.length, 'Pop')}</p><div class="thumbs">${newest.slice(0, PHOTOS + SPARE).map(thumb).join('')}</div>
     <div class="actions"><button type="button" class="solid" id="add-confirm">Add ${plural(items.length, 'Pop')}</button></div>`);

@@ -108,6 +108,8 @@ export const onOlx = SOURCES[1];
 export const latestOnVinted = async (q) => vintedOffers(await page(`https://www.vinted.pt/catalog?search_text=${encodeURIComponent(q)}&order=newest_first`));
 export const classifiedsFor = async (words) => custoJustoOffers(await page(`https://www.custojusto.pt/portugal/q/${encodeURIComponent(`funko ${words}`.toLowerCase())}`));
 const classifieds = (pop) => classifiedsFor(pop.franchise ? searchesFor(pop.franchise)[0] : pop.name);
+/** For news about an offer from outside Europe. */
+export const farNote = (o) => (o.far ? ' Sent from outside Europe, so check that it is official.' : '');
 export const onAliExpress = async (words) => aliExpressOffers(await page(aliExpressPage(`funko pop ${words}`), IN_PORTUGAL));
 
 /** Notes which Pops are the only version of their box number. */
@@ -169,8 +171,9 @@ export async function offersFor(pop, wanted = 5, inShops = []) {
   const answers = await Promise.allSettled([...queriesFor(pop).flatMap((q) => SOURCES.map((read) => read(q))), classifieds(pop), onAliExpress(`${plainName(pop)} ${pop.number ?? ''}`)]);
   for (const a of answers) if (a.status === 'rejected') console.warn('market:', a.reason.message);
   if (!inShops.length && answers.every((a) => a.status === 'rejected')) throw new Error('No site answered');
-  const offers = [...new Map([...answers.flatMap((a) => a.value ?? []).filter((o) => o.total > 0 && isSamePop(titleWithNumber(o, pop), pop)), ...inShops.map((o) => ({ ...o, about: '' }))].map((o) => [o.url, o])).values()]
+  const found = [...new Map([...answers.flatMap((a) => a.value ?? []).filter((o) => o.total > 0 && isSamePop(titleWithNumber(o, pop), pop)), ...inShops.map((o) => ({ ...o, about: '' }))].map((o) => [o.url, o])).values()]
     .sort((a, b) => delivered(a) - delivered(b));
+  const offers = found.filter((o) => !o.unsure);
   const boxed = offers.filter((o) => !isLoose(`${o.title} ${o.about ?? ''}`)).slice(0, AT_ONCE);
   const left = offers.filter((o, i) => i < LOOKED_AT || boxed.includes(o));
   const good = [];
@@ -178,7 +181,9 @@ export async function offersFor(pop, wanted = 5, inShops = []) {
     const next = left.splice(0, AT_ONCE), fine = await Promise.all(next.map((o) => holdsUp(o, pop)));
     good.push(...next.filter((_, n) => fine[n]));
   }
+  // Shown last, so it can be checked: it may be a copy.
+  const doubtful = found.filter((o) => o.unsure).slice(0, 1);
   // An AliExpress price is delivered too, so it competes with the shops for the place kept for them.
   const delivers = [...inShops, ...offers.filter((o) => o.site === 'AliExpress' && o.shipping === 0)];
-  return chooseOffers(good, delivers, wanted).map(({ about, ...offer }) => offer);
+  return [...chooseOffers(good, delivers, wanted), ...doubtful].map(({ about, ...offer }) => offer);
 }

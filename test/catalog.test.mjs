@@ -19,6 +19,7 @@ import { finishOf, seriesOf, sizeOf } from '../catalog/traits.mjs';
 import { parseProduct } from '../sources/shopify.mjs';
 import { parseWiki } from '../sources/wiki.mjs';
 import { parseFunkoPage } from '../sources/funko.mjs';
+import { recordOf } from '../sources/listings.mjs';
 import { createRecord } from '../catalog/record.mjs';
 import { aliExpressOffers } from '../server/aliexpress.mjs';
 import { franchiseFromName, franchiseOf, franchises } from '../catalog/franchises.mjs';
@@ -186,6 +187,14 @@ test('any franchise can be read from its name alone', () => {
   const table = "|-\n!#1980\n!Sung Jinwoo\n|[[File:S.png]]\n|2025\n|\n#Original\n#GITD - Chase\n|''Solo Leveling''\n";
   const { items } = merge([], parseWiki(table, 'Pop', [solo]), '2026-01-01', `${solo.slug}-`);
   assert.deepEqual(items.map((i) => i.id).sort(), ['solo-leveling-pop-1980-chase', 'solo-leveling-pop-1980-standard']);
+  assert.ok(franchiseFromName('Pokemon').match.test('Pokémon') && franchiseFromName('Pokémon').match.test('Pokemon'));
+  const elden = franchiseFromName('Elden Ring');
+  const record = recordOf({ title: 'Funko Pop Premium Starscourge Radahn 1386 Elden Ring', preorder: true, url: 'https://x' }, elden);
+  assert.deepEqual([record.name, record.number, record.preorder], ['Starscourge Radahn', 1386, true]);
+  assert.equal(recordOf({ title: 'Youtooz Ranni 3 Elden Ring', url: 'https://x' }, elden), null);
+  // Funko names it first, then a shop knows the number.
+  const named = createRecord({ franchise: 'Elden Ring', name: 'Starscourge Radahn', line: 'Pop Games', from: 'funko' });
+  assert.deepEqual(merge([], [named, record], '2026-12-25').items.map((i) => i.number), [1386]);
   assert.ok(!franchiseFromName('Bleach').match.test('Unbleached'));
   assert.ok(franchiseFromName('Spider-Man').match.test('Marvel Spider Man 2'));
 });
@@ -285,10 +294,12 @@ test('packs that do not name their Pops, and the stricter limit', () => {
   assert.deepEqual([look('Pack Funko Naruto', 20, 'Tsunade 730 e Gaara 728').length, look('Pack Funko Naruto', 20, 'Tsunade 730 e Gaara 728', { strict: true }).length], [1, 0]);
 });
 
-test('AliExpress counts only sellers in Europe with official Pops', () => {
-  const item = (productId, displayTitle, ...sources) => ({ productId, title: { displayTitle }, prices: { salePrice: { minPrice: 14.49, currencyCode: 'EUR' } }, sellingPoints: sources.map((source) => ({ source })) });
-  const html = `x"itemList":{"content":${JSON.stringify([item('1', 'Funko pop! Gaara [728] "official" merchandise', 'localplus_flag', 'Free_Shipping_atm'), item('2', 'Funko pop Gaara 728', 'localplus_flag'), item('3', 'Funko pop Gaara 728 genuine', 'FAB')])}},"more":1`;
-  assert.deepEqual(aliExpressOffers(html).map((o) => [o.url, o.total, o.shipping]), [['https://www.aliexpress.com/item/1.html', 14.49, 0]]);
+test('AliExpress offers say where they come from and whether they claim to be official', () => {
+  const item = (productId, from, displayTitle, ...sources) => ({ trace: { pdpParams: { pdp_cdi: encodeURIComponent(JSON.stringify({ shipFrom: from })) } }, productId, title: { displayTitle }, prices: { salePrice: { minPrice: 14.49, currencyCode: 'EUR' } }, sellingPoints: sources.map((source) => ({ source })) });
+  const html = `x"itemList":{"content":${JSON.stringify([item('1', 'ES', 'Funko pop! Gaara [728] "official" merchandise', 'Free_Shipping_atm'), item('2', 'CN', 'Funko pop Gaara 728'), item('3', 'CN', 'Funko pop Gaara 728 genuine')])}},"more":1`;
+  assert.deepEqual(aliExpressOffers(html).map((o) => [o.url.at(-6), o.shipping, o.far, o.unsure]), [['1', 0, undefined, undefined], ['2', undefined, true, true], ['3', undefined, true, undefined]]);
+  assert.deepEqual(lowestOf([{ total: 5, unsure: true }, { total: 9 }]).price, 9);
+  assert.equal(lowestOf([{ total: 5, unsure: true }]), undefined);
   assert.deepEqual(aliExpressOffers('<html>'), []);
 });
 

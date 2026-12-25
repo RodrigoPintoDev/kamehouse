@@ -1,7 +1,7 @@
 // Decides whether a fresh record is something the catalogue already lists.
 import { slug } from './text.mjs';
 import { nameKey } from './title.mjs';
-import { CHASE } from './traits.mjs';
+import { CHASE, isMainLine } from './traits.mjs';
 
 export const IGNORE = Symbol('too vague to use');
 
@@ -42,7 +42,7 @@ function matchByNumber(items, p) {
     // or to a ride or live-action figure that this shop did not label as one.
     const alike = items.filter((i) => sameFinish(i, p) && similarNames(i.name, p.name));
     const sameName = alike.filter((i) => nameKey(i.name) === nameKey(p.name));
-    return alike.find((i) => i.number === p.number) ?? sameName.find((i) => i.number == null && [p.line, 'Live action'].includes(i.line)) ?? null;
+    return alike.find((i) => i.number === p.number) ?? sameName.find((i) => i.number == null && ([p.line, 'Live action'].includes(i.line) || (isMainLine(p.line) && isMainLine(i.line)))) ?? null;
   }
   // A chase is always its own entry, and so is each version the wiki lists separately.
   if (isChase(p) || (p.from === 'wiki' && !p.onlyVersion)) return null;

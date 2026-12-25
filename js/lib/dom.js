@@ -47,5 +47,5 @@ export function toast(message) {
   $('toast').textContent = message;
   $('toast').classList.add('on');
   clearTimeout(timer);
-  timer = setTimeout(() => $('toast').classList.remove('on'), 3500);
+  timer = setTimeout(() => $('toast').classList.remove('on'), Math.max(3500, message.length * 60));
 }

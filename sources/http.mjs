@@ -11,7 +11,7 @@ async function get(url, retries = 1) {
     return res;
   } catch (err) {
     // A shop that says how long to wait gets that long.
-    if (!retries || err.waitMs > LONGEST_WAIT_MS) throw err;
+    if (!retries || err.status === 404 || err.waitMs > LONGEST_WAIT_MS) throw err;
     await pause(Math.max(RETRY_AFTER_MS, (err.waitMs ?? 0) + 1000));
     return get(url, retries - 1);
   }

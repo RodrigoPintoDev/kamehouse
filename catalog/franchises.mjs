@@ -61,10 +61,13 @@ export const searchesFor = (name) => franchises.find((f) => f.name === name)?.se
 
 export const franchiseOf = (text, list = franchises) => list.find((f) => f.match.test(text ?? '')) ?? null;
 
+const ACCENTED = { a: '[aàáâãä]', e: '[eèéêë]', i: '[iìíîï]', o: '[oòóôõöō]', u: '[uùúûüū]', c: '[cç]', n: '[nñ]' };
 /** A franchise nobody described here, made from its name alone. Used for collections added on the site. */
 export function franchiseFromName(name) {
   const words = name.match(/[\p{L}\p{N}]+/gu) ?? [];
-  const pattern = words.join('[^\\p{L}\\p{N}]*');
+  // Accents are often left out: "Pokemon".
+  const letters = (word) => [...word.normalize('NFD').replace(/[\u0300-\u036f]/g, '')].map((c) => ACCENTED[c.toLowerCase()] ?? c).join('');
+  const pattern = words.map(letters).join('[^\\p{L}\\p{N}]*');
   return {
     name,
     slug: slug(name),

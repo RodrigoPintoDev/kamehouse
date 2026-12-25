@@ -1,6 +1,6 @@
 // Follows the lowest price of wanted Pops and says when one gets cheaper.
 import { lowestOf, MOST } from '../js/pops/prices.js';
-import { delivered, offersFor } from './market.mjs';
+import { delivered, farNote, offersFor } from './market.mjs';
 import { shopOffers } from './shop-offers.mjs';
 
 const DROP = 0.9; // at least ten percent less than before
@@ -13,7 +13,7 @@ const euros = (n) => `€${n.toFixed(2)}`;
  */
 export function priceNews(pop, best, known, boxed) {
   if (!best || !known?.price || (best.loose && known.loose == null) || delivered(best) > MOST || delivered(best) > known.price * DROP) return [];
-  return [{ title: `${pop.name}${pop.number ? ` #${pop.number}` : ''} for ${euros(delivered(best))}`, text: `${best.site}, was ${euros(known.price)}. ${best.loose ? `No box${boxed ? `, with box from ${euros(boxed)}` : ''}. ` : ''}${best.shipping == null ? 'Shipping not included.' : 'Shipping included.'}`, link: best.url }];
+  return [{ title: `${pop.name}${pop.number ? ` #${pop.number}` : ''} for ${euros(delivered(best))}`, text: `${best.site}, was ${euros(known.price)}. ${best.loose ? `No box${boxed ? `, with box from ${euros(boxed)}` : ''}. ` : ''}${best.shipping == null ? 'Shipping not included.' : 'Shipping included.'}${farNote(best)}`, link: best.url }];
 }
 
 /** Adds a price to the history, only when it changed. */
@@ -28,7 +28,7 @@ export async function watchPrices(pops, prices, today, budgetMs, find = null) {
   for (const pop of [...pops].sort((a, b) => (next[a.id]?.at ?? '').localeCompare(next[b.id]?.at ?? ''))) {
     if (Date.now() > end) break;
     try {
-      const offers = await find(pop), [best] = offers, lowest = lowestOf(offers);
+      const offers = (await find(pop)).filter((o) => !o.unsure), [best] = offers, lowest = lowestOf(offers);
       news.push(...priceNews(pop, best, next[pop.id], lowest?.boxed));
       const { price: last, at: when, past = last ? [[when, last]] : [] } = next[pop.id] ?? {};
       const { loose, boxed } = lowest ?? next[pop.id] ?? {}, price = lowest?.price ?? last ?? null;

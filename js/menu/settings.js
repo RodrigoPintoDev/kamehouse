@@ -9,7 +9,7 @@ import { initInstall } from './install.js';
 import { isShared, stopSharing } from '../pops/share.js';
 import { drawSync } from './sync.js';
 
-const VERSION = 'v1.0';
+const VERSION = 'v1.1';
 
 export function showSettings() {
   const added = customCollections();

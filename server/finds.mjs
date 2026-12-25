@@ -1,7 +1,7 @@
 // Looks through the latest second-hand ads of whole collections for very cheap Pops, and for packs with a wanted one.
 import { franchiseFromName, franchises, searchesFor } from '../catalog/franchises.mjs';
 import { nameKey } from '../catalog/title.mjs';
-import { classifiedsFor, finishFits, holdsUp, isLoose, isSamePop, isSound, latestOnVinted, NOT_A_POP, onAliExpress, onOlx, titleWithNumber, vintedAbout, wordsOf } from './market.mjs';
+import { classifiedsFor, farNote, finishFits, holdsUp, isLoose, isSamePop, isSound, latestOnVinted, NOT_A_POP, onAliExpress, onOlx, titleWithNumber, vintedAbout, wordsOf } from './market.mjs';
 
 /** How much of the shop price is very cheap, and how much is good for a pack with a wanted Pop. */
 const LIMITS = { usual: { cheap: 0.5, pack: 1 }, strict: { cheap: 0.35, pack: 0.7 } };
@@ -95,13 +95,13 @@ const euros = (n) => `€${n.toFixed(2)}`;
 const label = (p) => `${p.name}${p.finish ? `, ${p.finish}` : ''}${p.number ? ` #${p.number}` : ''}`;
 
 /** A find as a notice. The price is part of the id, so a lower one is news again. */
-export function findNews({ site, url, title, about = '', loose = isLoose(`${title} ${about}`) }, { pops, total, wanted = [], count, franchise }, usual, today, boxed) {
+export function findNews({ site, url, title, far, about = '', loose = isLoose(`${title} ${about}`) }, { pops, total, wanted = [], count, franchise }, usual, today, boxed) {
   if (count) return { id: `deal:find:${url}:${count}:${total}`, at: today, image: null, link: url, title: `Pack of ${count} ${franchise} Pops for ${euros(total)}`, text: `${site}, ${euros(total / count)} each. ${loose ? 'No box. ' : ''}Shipping not included. The ad does not say which Pops` };
   const sorted = [...wanted, ...pops.filter((p) => !wanted.includes(p))], [first] = sorted, pack = pops.length > 1;
   const inShops = pops.every((p) => usual[p.id]) ? `, ${euros(pops.reduce((sum, p) => sum + usual[p.id], 0))} in shops` : '';
   return { id: `deal:find:${url}:${first.id}:${total}`, at: today, image: first.images?.[0] ?? null, link: url,
     title: `${pack ? 'Pack with ' : ''}${label(first)} for ${euros(total)}`,
-    text: `${site}${inShops}. ${loose ? `No box${boxed ? `, with box from ${euros(boxed.total)} on ${boxed.site}` : ''}. ` : ''}Shipping not included.${pack ? ` ${wanted.length ? `${wanted.length} of ${pops.length} wanted` : `${pops.length} Pops`}: ${sorted.map(label).join(', ')}` : ''}` };
+    text: `${site}${inShops}. ${loose ? `No box${boxed ? `, with box from ${euros(boxed.total)} on ${boxed.site}` : ''}. ` : ''}Shipping not included.${farNote({ far })}${pack ? ` ${wanted.length ? `${wanted.length} of ${pops.length} wanted` : `${pops.length} Pops`}: ${sorted.map(label).join(', ')}` : ''}` };
 }
 
 /** Boxes do not matter, so ads for figures without one are searched too. */
@@ -120,7 +120,7 @@ async function inTurn(reads, end) {
 }
 const adsOf = async (franchise, end, few) => {
   const words = franchise === MIXED ? [] : searchesFor(franchise);
-  const reads = words.length ? [vintedSearches(words, few), words.map((w) => () => onOlx(`funko ${w}`)), words.map((w) => () => classifiedsFor(w)), words.map((w) => () => onAliExpress(w))]
+  const reads = words.length ? [vintedSearches(words, few), words.map((w) => () => onOlx(`funko ${w}`)), words.map((w) => () => classifiedsFor(w)), words.map((w) => async () => (await onAliExpress(w)).filter((o) => !o.unsure))]
     : [mixedSearches, [() => onOlx('lote funko')], [() => classifiedsFor('lote')]];
   return (await Promise.all(reads.map((r) => inTurn(r, end)))).flat();
 };

@@ -1,36 +1,57 @@
 // Describes an anime list in plain words, for a person or an AI to read. Used by the page and by api/anime.js.
-const DONE = ['COMPLETED', 'REPEATING'];
-const names = (entries) => entries.map((e) => e.media.title.userPreferred);
-const withStatus = (data, ...statuses) => data.anime.filter((e) => statuses.includes(e.status));
+const SCORED_WELL = 8, SCORED_LOW = 5;
+const SEASON = /[\s:,-]*(?:\(?(?:the )?(?:final|last|\d+(?:st|nd|rd|th)|second|third|fourth) season\)?.*|season \d+.*|\bpart \d+.*|\bcour \d+.*|\s(?:II|III|IV|V)|\s[2-9])$/i;
 
-export function summarise(data) {
-  const seen = withStatus(data, ...DONE, 'CURRENT');
-  const genres = {};
-  for (const e of seen) for (const g of e.media.genres ?? []) genres[g] = (genres[g] ?? 0) + 1;
-  return {
-    seen: seen.length,
-    genres: Object.entries(genres).sort((a, b) => b[1] - a[1]).map(([name, count]) => `${name} (${count})`),
-    favourites: data.user.favourites?.anime.nodes.map((n) => n.title.userPreferred) ?? [],
-    rated: data.anime.filter((e) => e.score).sort((a, b) => b.score - a.score).map((e) => `${e.media.title.userPreferred} (${e.score}/10)`),
-    watching: names(withStatus(data, 'CURRENT')),
-    dropped: names(withStatus(data, 'DROPPED')),
-    paused: names(withStatus(data, 'PAUSED')),
-    planning: names(withStatus(data, 'PLANNING')),
-    completed: names(withStatus(data, ...DONE)),
-  };
+/** The English title, because that is the one an AI usually answers with. */
+export const titleOf = (media) => media.title.english ?? media.title.userPreferred;
+/** Both titles, when they differ. */
+const bothTitles = (media) => (media.title.english && media.title.english.toLowerCase() !== media.title.userPreferred.toLowerCase() ? `${media.title.english} (${media.title.userPreferred})` : media.title.userPreferred);
+
+/** One title per series: "Naruto" also stands for "Naruto: Shippuden" and every season. */
+export function seriesTitles(media) {
+  const kept = new Map(media.map((m) => titleOf(m).replace(SEASON, '').trim() || titleOf(m)).map((title) => [title.toLowerCase(), title]));
+  const isPartOfAnother = (key) => [...key.matchAll(/: | - /g)].some((cut) => kept.has(key.slice(0, cut.index)));
+  return [...kept].filter(([key]) => !isPartOfAnother(key)).map(([, title]) => title);
 }
 
-/** [heading, lines] pairs, most telling first in case the reader only gets the start. */
-export function sections(data) {
-  const s = summarise(data);
-  return [
-    ['Genres watched most', s.genres],
-    ['Favourites', s.favourites],
-    ['Scored, best first', s.rated],
-    ['Watching now', s.watching],
-    ['Dropped', s.dropped],
-    ['Paused', s.paused],
-    ['Already planning to watch', s.planning],
-    ['Completed', s.completed],
-  ].filter(([, lines]) => lines.length);
+/** Every entry in one group only, best known first, because those are what an AI suggests. */
+function groups(data) {
+  const favourites = new Set(data.user.favourites?.anime.nodes.map((n) => n.title.userPreferred) ?? []);
+  const groupOf = (e) => {
+    if (e.status === 'DROPPED') return 'dropped';
+    if (favourites.has(e.media.title.userPreferred) || e.score >= SCORED_WELL) return 'loved';
+    if (e.score && e.score <= SCORED_LOW) return 'low';
+    return { CURRENT: 'watching', REPEATING: 'loved', PAUSED: 'paused', PLANNING: 'planning' }[e.status] ?? 'completed';
+  };
+  const known = [...data.anime].sort((a, b) => (b.media.popularity ?? 0) - (a.media.popularity ?? 0));
+  return { loved: [], low: [], dropped: [], watching: [], paused: [], planning: [], completed: [], ...Object.groupBy(known, groupOf) };
+}
+
+const HEADINGS = {
+  loved: 'Loved, so look for more like these',
+  dropped: 'Dropped because I did not enjoy them, so stay away from anything similar',
+  low: 'Finished but scored low, so not my taste',
+  watching: 'Watching now',
+  paused: 'Paused, neither liked nor disliked',
+  planning: 'Already planning to watch, so not news to me',
+  completed: 'Completed',
+};
+const stoppedAt = (e) => (e.progress ? ` (stopped at episode ${e.progress}${e.media.episodes ? ` of ${e.media.episodes}` : ''})` : '');
+
+export function topGenres(data) {
+  const counts = {};
+  const { dropped, planning, ...seen } = groups(data);
+  for (const e of Object.values(seen).flat()) for (const g of e.media.genres ?? []) counts[g] = (counts[g] ?? 0) + 1;
+  return Object.entries(counts).sort((a, b) => b[1] - a[1]).map(([name, count]) => `${name} (${count})`);
+}
+export const seenCount = (data) => data.anime.filter((e) => ['COMPLETED', 'REPEATING', 'CURRENT'].includes(e.status)).length;
+
+/** [heading, titles] pairs, most telling first. `full` keeps every season and the Japanese titles too. */
+export function sections(data, full = false) {
+  const all = groups(data);
+  return Object.entries(HEADINGS).map(([group, heading]) => {
+    const entries = all[group];
+    if (full) return [heading, entries.map((e) => bothTitles(e.media) + (group === 'dropped' ? stoppedAt(e) : ''))];
+    return [heading, group === 'dropped' ? entries.map((e) => titleOf(e.media) + stoppedAt(e)) : seriesTitles(entries.map((e) => e.media))];
+  }).filter(([, titles]) => titles.length);
 }

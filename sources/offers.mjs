@@ -26,16 +26,17 @@ async function shopify({ host, sections }) {
 }
 
 /** WooCommerce shops: a search for each series. */
-async function woocommerce({ host }) {
+async function woocommerce({ host, searches = OURS }) {
   const found = [];
-  for (const words of OURS) {
+  for (const words of searches) {
     for (let page = 1; page <= MAX_PAGES; page++) {
       const products = await getJson(`https://${host}/wp-json/wc/store/v1/products?search=${encodeURIComponent(words)}&per_page=100&page=${page}`);
       for (const p of products) {
         const amount = Number(p.prices.price) / 10 ** p.prices.currency_minor_unit;
         const title = decode(p.name);
-        if (p.is_in_stock && p.prices.currency_code === 'EUR' && isPop(title) && priceOf({ title, variants: [{ price: amount, available: true }] }, 'EUR')) found.push({ title, price: amount, preorder: isPreorder(`${title} ${p.short_description}`), url: p.permalink });
+        if (p.is_in_stock && p.prices.currency_code === 'EUR' && isPop(title) && priceOf({ title, variants: [{ price: amount, available: true }] }, 'EUR')) found.push({ title, price: amount, preorder: isPreorder(`${title} ${p.short_description}`), url: p.permalink, image: p.images?.[0]?.src });
       }
+      if (products.length < 100 && words === searches.at(-1)) break;
       await pause(BETWEEN_MS);
       if (products.length < 100) break;
     }
@@ -96,6 +97,14 @@ export function matchOffers(listings, pops) {
     if (pop) (offers[pop.id] ??= []).push({ site, title, total: price, shipping, ...(freeFrom && { freeFrom }), ...(preorder && { preorder }), url });
   }
   return offers;
+}
+
+const LIVE = SHOPS.find((s) => s.read === woocommerce);
+export const listingsOf = (name) => woocommerce({ ...LIVE, searches: [name] });
+/** Shop offers for one Pop of a collection that the daily reading does not know. */
+export async function liveOffers(pop) {
+  const { site, shipping } = LIVE;
+  return matchOffers((await listingsOf(pop.franchise)).map((l) => ({ ...l, site, shipping })), [{ ...pop, id: 'it' }]).it ?? [];
 }
 
 /** Reads every shop. One that fails keeps what it had yesterday. */

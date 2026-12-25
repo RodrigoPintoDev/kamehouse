@@ -1,5 +1,5 @@
 // The anime and manga views.
-import { $, esc, segments, setMessage, toast } from '../lib/dom.js';
+import { $, esc, externalLink, fold, segments, setMessage, toast } from '../lib/dom.js';
 import { openRecommend } from '../lib/recommend.js';
 import { KEYS, load, save } from '../lib/storage.js';
 import { lastTab, rememberTab } from '../lib/tabs.js';
@@ -25,9 +25,20 @@ function clearList(message = '') {
   setMessage('list-empty', message);
 }
 
+/** Everything whose title has the words, whatever its status. */
+function drawFound(entries, suggestions, text) {
+  const words = fold(text).split(/\s+/), { statuses } = MEDIA[type];
+  const has = (...titles) => { const said = fold(titles.filter(Boolean).join(' ')); return words.every((w) => said.includes(w)); };
+  const found = entries.filter(({ media }) => has(media.title.userPreferred, media.title.english));
+  $('list-status').hidden = true;
+  $('covers').innerHTML = [...found.map((e) => cover(e, type, statuses[e.status])), ...suggestions.filter((s) => has(s.title)).map(suggestionCard)].join('');
+  setMessage('list-empty', $('covers').childElementCount ? '' : `<p>Not on your list.</p><p>${externalLink(`https://anilist.co/search/${type}?search=${encodeURIComponent(text)}`, 'Search AniList')}</p>`);
+}
+
 function draw(data) {
   latest = data;
-  const entries = data[type], { statuses } = MEDIA[type];
+  const entries = data[type], { statuses } = MEDIA[type], text = $('list-q').value.trim();
+  if (text) return drawFound(entries, type === 'anime' ? getSuggestions(entries) : [], text);
   const withStatus = (s) => entries.filter((e) => e.status === s);
   const present = Object.keys(statuses).filter((s) => withStatus(s).length);
   const suggestions = type === 'anime' ? getSuggestions(entries) : [];
@@ -62,13 +73,14 @@ export async function checkLists() {
 }
 
 export async function showList(next = type) {
+  if (next !== type) $('list-q').value = '';
   type = next;
   $('list-title').textContent = MEDIA[type].title;
   $('recommend-open').hidden = type !== 'anime';
   const user = currentUser();
   const cached = cachedLists(user);
   if (cached) draw(cached); else clearList(LOADING);
-  if (cached?.anime[0]?.media.genres && Date.now() - cached.at < FRESH_MS) return;
+  if (cached?.anime[0]?.media.popularity != null && Date.now() - cached.at < FRESH_MS) return;
   try {
     const data = await updateLists();
     if (currentUser() === user) draw(data);
@@ -81,6 +93,7 @@ export async function showList(next = type) {
 /** Opens the anime tab on what was just suggested. */
 export function showSuggestions() {
   chosen.anime = SUGGESTED;
+  $('list-q').value = '';
   if (type === 'anime' && latest) draw(latest);
 }
 
@@ -92,6 +105,7 @@ export function initList() {
     const user = usernameFrom($('user').value);
     if (user) { save(KEYS.user, user); latest = null; toast(`Now using ${user}.`); }
   });
+  $('list-q').addEventListener('input', () => { if (latest) draw(latest); });
   $('list-status').addEventListener('change', (e) => {
     chosen[type] = e.target.value;
     rememberTab(type, chosen[type]);
