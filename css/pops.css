@@ -19,7 +19,7 @@
 .tally span { margin-left: 10px; color: var(--soft); }
 
 /* Search and filters stay in reach */
-.bar-top { position: sticky; top: 0; z-index: 5; display: grid; grid-template-columns: minmax(200px, 1fr) auto; gap: 10px; padding: 12px 0; margin-bottom: 8px; background: var(--page); }
+.bar-top { position: sticky; top: 0; z-index: 5; display: grid; grid-template-columns: minmax(200px, 1fr) auto; gap: 10px; padding: 12px 0; margin-bottom: 8px; background: var(--page); box-shadow: -4px 0 var(--page), 4px 0 var(--page); }
 
 #share-wants { margin: 4px 0 14px; }
 

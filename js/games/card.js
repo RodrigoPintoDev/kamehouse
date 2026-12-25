@@ -18,19 +18,26 @@ const noCover = (title) => `<span class="no-cover" aria-hidden="true">${esc(titl
 // Box art of older games is large, so Vercel makes it small first.
 const BOX_ART = 'https://raw.githubusercontent.com/libretro-thumbnails/';
 export const coverAddress = (src) => (src?.startsWith(BOX_ART) ? `/_vercel/image?url=${encodeURIComponent(src)}&w=256&q=75` : src);
+// Steam gives wide pictures. Nearly every game there also has a tall one, and the wide one stands in for the rest.
+const tallCover = (g) => (g.id[0] === 's' ? `https://shared.steamstatic.com/store_item_assets/steam/apps/${g.id.slice(1)}/library_600x900.jpg` : null);
 // Wikipedia's covers are asked for openly (crossorigin), which lets the app keep them for next time.
 export const picture = (g) => (g.cover
-  ? `<img src="${esc(coverAddress(g.cover))}" data-cover="${esc(g.title)}" alt="" loading="lazy" decoding="async"${'sc'.includes(g.id[0]) ? ' class="landscape"' : ' crossorigin="anonymous"'}>`
+  ? `<img src="${esc(tallCover(g) ?? coverAddress(g.cover))}" data-cover="${esc(g.title)}" alt="" loading="lazy" decoding="async"${{ s: ` data-wide="${esc(g.cover)}"`, c: ' class="landscape"' }[g.id[0]] ?? ' crossorigin="anonymous"'}>`
   : noCover(g.title));
 
 /** Shows the name while a cover is missing. */
 export const replaceBrokenCovers = () => document.addEventListener('error', ({ target }) => {
-  if (target.dataset?.cover) standIn(target, noCover(target.dataset.cover));
+  const { wide } = target.dataset ?? {};
+  if (wide) {
+    delete target.dataset.wide;
+    target.className = 'landscape';
+    target.src = wide;
+  } else if (target.dataset?.cover) standIn(target, noCover(target.dataset.cover));
 }, true);
 
 const capital = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
-/** `label` says where it is on the list, for search results. */
+/** `label` says where it is on the list, when games from every part are shown together. */
 export const gameCard = (g, label = '') => `<li><button type="button" class="open" data-game="${esc(g.id)}">
   ${picture(g)}
   <span class="name">${esc(g.title)}</span>

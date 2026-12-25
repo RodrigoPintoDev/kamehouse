@@ -78,15 +78,13 @@
         <h1>Games</h1>
         <button type="button" class="solid" id="games-recommend">Get recommendations</button>
       </div>
-      <form id="finder" role="search">
-        <input class="field" type="search" id="game-q" aria-label="Search your games or find one to add" placeholder="Search or add a game" autocomplete="off" maxlength="80" enterkeyhint="search">
-      </form>
-      <div class="row" id="games-tools" hidden>
-        <div class="segments wide" id="games-status" role="radiogroup" aria-label="Show"></div>
+      <form class="row" id="finder" role="search">
+        <input class="field" type="search" id="game-q" aria-label="Search your games or find one to add" placeholder="Search or add" autocomplete="off" maxlength="80" enterkeyhint="search">
         <select class="field" id="games-sort" aria-label="Sort by">
           <option value="recent">Recent</option><option value="released">Release</option><option value="rating">Rating</option><option value="hours">Hours</option><option value="name">Name</option>
         </select>
-      </div>
+      </form>
+      <div class="segments wide" id="games-status" role="radiogroup" aria-label="Show" hidden></div>
       <ul class="covers" id="games-list"></ul>
       <h2 id="results-title" hidden>Add a game</h2>
       <ul class="results" id="results" hidden></ul>
@@ -107,7 +105,7 @@
 
     <section id="view-notices" class="page" hidden>
       <h1>Alerts</h1>
-      <label class="switch">Send to this phone<input type="checkbox" role="switch" id="push"></label>
+      <label class="switch">Send to this device<input type="checkbox" role="switch" id="push"></label>
       <div class="segments" id="notice-kinds" role="radiogroup" aria-label="Show"></div>
       <ul class="notices" id="notices"></ul>
       <div class="empty" id="notices-empty" hidden></div>

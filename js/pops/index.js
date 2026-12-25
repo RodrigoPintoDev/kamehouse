@@ -7,7 +7,7 @@ import { allPops, currentPops, getPop, isLoaded, lastAdded, loadCatalog, prepare
 import { refreshCollections } from './collections.js';
 import { initDetail, openDetail } from './detail.js';
 import { applyFilters, clearFilters, drawFilters, initFilters } from './filters.js';
-import { ALL, drawDots, drawFranchises, initFranchises } from './franchises.js';
+import { ALL, currentFranchise, drawDots, drawFranchises, initFranchises } from './franchises.js';
 import { onMarksChange, toggleMark } from './marks.js';
 import { drawShare, initShare } from './share.js';
 import { replaceBrokenPhotos } from './photo.js';
@@ -73,11 +73,26 @@ export async function initPops(onLoaded) {
   }
 }
 
+let before = null; // what was on screen before the want list
+const chosenStatus = () => document.querySelector('[name=status]:checked').value;
+const chooseStatus = (value) => { document.querySelector(`[name=status][value=${value}]`).checked = true; };
+
 /** Everything wanted, from every collection. */
 export function showWanted() {
+  before ??= { franchise: currentFranchise(), status: chosenStatus() };
   drawFranchises(ALL);
   clearFilters();
-  document.querySelector('[name=status][value=want]').checked = true;
+  chooseStatus('want');
+  showPops();
+}
+
+/** The Pops page, back as it was before the want list, unless something else was picked there. */
+export function showCollection() {
+  if (before && currentFranchise() === ALL && chosenStatus() === 'want') {
+    drawFranchises(before.franchise);
+    chooseStatus(before.status);
+  }
+  before = null;
   showPops();
 }
 

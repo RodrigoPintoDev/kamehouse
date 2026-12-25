@@ -2,7 +2,7 @@
 const SCORED_WELL = 8, SCORED_LOW = 5;
 const SEASON = /[\s:,-]*(?:\(?(?:the )?(?:final|last|\d+(?:st|nd|rd|th)|second|third|fourth) season\)?.*|season \d+.*|\bpart \d+.*|\bcour \d+.*|\s(?:II|III|IV|V)|\s[2-9])$/i;
 
-/** The English title, because that is the one an AI usually answers with. */
+/** The English title, or the original one when there is no English release. */
 export const titleOf = (media) => media.title.english ?? media.title.userPreferred;
 /** Both titles, when they differ. */
 const bothTitles = (media) => (media.title.english && media.title.english.toLowerCase() !== media.title.userPreferred.toLowerCase() ? `${media.title.english} (${media.title.userPreferred})` : media.title.userPreferred);

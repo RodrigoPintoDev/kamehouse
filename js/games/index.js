@@ -1,5 +1,5 @@
 // The Games view.
-import { $, fold, segments } from '../lib/dom.js';
+import { $, fold, segments, showChosen } from '../lib/dom.js';
 import { lastTab, rememberTab } from '../lib/tabs.js';
 import { openRecommend } from '../lib/recommend.js';
 import { gameCard, replaceBrokenCovers } from './card.js';
@@ -26,11 +26,13 @@ function draw() {
   if (!tabs.some(([s]) => s === status)) status = ALL;
   rememberTab('games', status);
   const words = fold($('game-q').value.trim()).split(/\s+/).filter(Boolean);
-  $('games-tools').hidden = !games.length || words.length > 0;
+  $('games-sort').hidden = games.length < 2;
+  $('games-status').hidden = !games.length || words.length > 0;
   $('games-status').innerHTML = segments('games', tabs, status);
-  // A search looks everywhere, so its cards say where each game is.
+  showChosen('games-status');
+  const everywhere = words.length > 0 || status === ALL;
   const shown = words.length ? games.filter((g) => words.every((w) => fold(g.title).includes(w))) : inTab(status);
-  $('games-list').innerHTML = [...shown].sort(SORTS[$('games-sort').value]).map((g) => gameCard(g, words.length ? STATUSES[g.status] : '')).join('');
+  $('games-list').innerHTML = [...shown].sort(SORTS[$('games-sort').value]).map((g) => gameCard(g, everywhere ? STATUSES[g.status] : '')).join('');
 }
 
 let looking = false;

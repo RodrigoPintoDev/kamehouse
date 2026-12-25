@@ -12,6 +12,13 @@
 /* A bar that scrolls sideways when it does not fit */
 .wide { width: fit-content; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
 .wide label { flex: none; }
+/* Its edge fades where there is more to scroll to */
+@property --before { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --after { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@keyframes more { from { --before: 0px; --after: 36px; } to { --before: 36px; --after: 0px; } }
+@supports (animation-timeline: scroll()) {
+  .wide { mask-image: linear-gradient(90deg, transparent, #000 var(--before) calc(100% - var(--after)), transparent); animation: more linear both; animation-timeline: scroll(self inline); }
+}
 
 /* Search fields, see js/lib/search-fields.js */
 .search { position: relative; }
@@ -70,3 +77,5 @@
 
 /* A minor action that should not compete with the main ones */
 .quiet { border: 0; background: none; padding: 8px 4px; min-height: 40px; color: var(--soft); font-size: .9rem; text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 400px) { .view-head { flex-wrap: nowrap; } .view-head .solid { padding-inline: 12px; white-space: nowrap; } }

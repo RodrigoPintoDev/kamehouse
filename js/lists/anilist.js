@@ -46,5 +46,12 @@ export async function findAnime(titles) {
   return titles.map((_, i) => data[`r${i}`]?.media[0] ?? null);
 }
 
+/** Maps ids to English titles, for those that have one. */
+export async function englishTitles(ids) {
+  const { res, data } = await ask('query ($ids: [Int]) { Page(perPage: 50) { media(id_in: $ids) { id title { english } } } }', { ids: ids.slice(0, 50) });
+  if (!res.ok || !data) throw new Error(`AniList answered ${res.status}`);
+  return Object.fromEntries(data.Page.media.filter((m) => m.title.english).map((m) => [m.id, m.title.english]));
+}
+
 /** Accepts a username or a pasted profile link. */
 export const usernameFrom = (text) => text.trim().replace(/^.*anilist\.co\/user\/([^/]+).*$/, '$1');

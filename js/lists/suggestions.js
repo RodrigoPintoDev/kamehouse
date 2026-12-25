@@ -3,7 +3,7 @@ import { esc, externalLink, joined, plural } from '../lib/dom.js';
 import { outcome } from '../lib/recommend.js';
 import { isRefused, refuse } from '../lib/refused.js';
 import { KEYS, load, save } from '../lib/storage.js';
-import { findAnime } from './anilist.js';
+import { englishTitles, findAnime } from './anilist.js';
 import { titleOf } from './taste.js';
 
 const listeners = [];
@@ -13,6 +13,14 @@ const saved = () => load(KEYS.suggestions, []);
 export const savedSuggestions = saved;
 /** After another device changed them. */
 export const reloadSuggestions = () => listeners.forEach((l) => l());
+
+/** Suggestions from before v1.2 were kept under their original title. */
+export async function renameSuggestions() {
+  const old = saved().filter((s) => !s.english);
+  if (!old.length) return;
+  const titles = await englishTitles(old.map((s) => s.id));
+  store(saved().map((s) => ({ ...s, title: titles[s.id] ?? s.title, english: true })));
+}
 
 /** Leaves out whatever has reached the AniList list since it was suggested. */
 export function getSuggestions(entries = []) {
@@ -40,7 +48,7 @@ export async function addSuggestions(pairs, entries = []) {
     if (isKnown(m, listed)) { known.push(titleOf(m)); return; }
     if (isRefused('anime', m.id)) { no.push(titleOf(m)); return; }
     listed.add(m.id);
-    fresh.push({ id: m.id, url: m.siteUrl, title: m.title.userPreferred, cover: m.coverImage.large, genres: m.genres, year: m.seasonYear, episodes: m.episodes, score: m.averageScore, reason: pairs[i][1] });
+    fresh.push({ id: m.id, url: m.siteUrl, title: titleOf(m), english: true, cover: m.coverImage.large, genres: m.genres, year: m.seasonYear, episodes: m.episodes, score: m.averageScore, reason: pairs[i][1] });
   });
   if (fresh.length) store([...fresh, ...saved()]);
   return { added: fresh.length, message: outcome(fresh.length, { known, no, missing }) };

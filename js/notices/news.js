@@ -1,5 +1,7 @@
 // Works out what is new since last time. Used on the page for the history, and on the server for phone notifications.
 // `state` remembers the last look: { ran, since, seen, dates, waiting }.
+import { titleOf } from '../lists/taste.js';
+
 const isDay = (date) => date?.length === 10;
 const longDate = (day) => new Date(`${day}T12:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 const plain = (p) => [p.name, p.finish, p.chaseFinish?.toLowerCase()].filter(Boolean).join(', ');
@@ -52,7 +54,7 @@ export function premieres(entries, today) {
     const { year, month, day } = m.startDate ?? {};
     const at = year && month && day ? [year, month, day].map((n) => String(n).padStart(2, '0')).join('-') : null;
     if (!at || at > today || at < oldest) return [];
-    return [{ id: `start:${m.id}`, at, title: `${m.title.userPreferred} is out`, text: m.format === 'MOVIE' ? 'Film' : 'First episode', image: m.coverImage.large, link: '#anime' }];
+    return [{ id: `start:${m.id}`, at, title: `${titleOf(m)} is out`, text: m.format === 'MOVIE' ? 'Film' : 'First episode', image: m.coverImage.large, link: '#anime' }];
   });
 }
 
@@ -63,7 +65,8 @@ const KEEP = 150;
 /** Puts fresh news first. Notices of single episodes, from before, are dropped. */
 export function withNews(list, news) {
   const fresh = news.filter((n) => !list.some((old) => old.id === n.id));
-  return [...fresh, ...list].filter((n) => !n.id.startsWith('ep:')).slice(0, KEEP);
+  const renamed = new Map(news.filter((n) => n.id.startsWith('start:')).map((n) => [n.id, n.title]));
+  return [...fresh, ...list.map((n) => (renamed.has(n.id) ? { ...n, title: renamed.get(n.id) } : n))].filter((n) => !n.id.startsWith('ep:')).slice(0, KEEP);
 }
 
 /** Phones get one notification for many Pops, not one each. */

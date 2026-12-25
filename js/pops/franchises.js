@@ -1,5 +1,5 @@
 // The collections, and which one is on screen. Names match the franchise field in data/pops.json.
-import { $, chips, segments } from '../lib/dom.js';
+import { $, chips, segments, showChosen } from '../lib/dom.js';
 import { KEYS, load, save } from '../lib/storage.js';
 import { customCollections } from './collections.js';
 
@@ -38,7 +38,7 @@ export function drawFranchises(wanted = current) {
   current = names().includes(wanted) ? wanted : builtIn[0];
   save(KEYS.franchise, current);
   $('franchises').innerHTML = segments('franchise', names().map((n) => [n, n]), current);
-  $('franchises').querySelector(':checked').parentElement.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  showChosen('franchises');
   drawSeries();
 }
 

@@ -13,6 +13,14 @@ export const externalLink = (href, html) => `<a href="${esc(href)}" target="_bla
 export const segments = (name, options, chosen) => options.map(([value, label]) =>
   `<label><input type="radio" name="${name}" value="${esc(value)}"${value === chosen ? ' checked' : ''}><span>${esc(label)}</span></label>`).join('');
 
+/** Scrolls a bar sideways until its chosen button is in the middle, without moving the page. */
+export function showChosen(id) {
+  const bar = $(id), button = bar.querySelector(':checked')?.parentElement;
+  if (!button) return;
+  const at = button.getBoundingClientRect(), all = bar.getBoundingClientRect();
+  bar.scrollLeft += at.left + at.width / 2 - all.left - all.width / 2;
+}
+
 /** The same, drawn as separate buttons that wrap. The first option starts chosen. */
 export const chips = (name, options) => segments(name, options, options[0][0]);
 

@@ -1,5 +1,5 @@
 // Lets the app open without a connection. Always asks the network first, so updates show straight away.
-const CACHE = 'shelf-22';
+const CACHE = 'shelf-23';
 const COVERS = 'shelf-covers'; // game covers never change, so each is only fetched once
 const SLOW_MS = 4000;
 const FONTS = ['https://fonts.googleapis.com', 'https://fonts.gstatic.com'];

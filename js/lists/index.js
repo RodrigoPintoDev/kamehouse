@@ -1,5 +1,5 @@
 // The anime and manga views.
-import { $, esc, externalLink, fold, segments, setMessage, toast } from '../lib/dom.js';
+import { $, esc, externalLink, fold, segments, setMessage, showChosen, toast } from '../lib/dom.js';
 import { openRecommend } from '../lib/recommend.js';
 import { KEYS, load, save } from '../lib/storage.js';
 import { lastTab, rememberTab } from '../lib/tabs.js';
@@ -7,7 +7,7 @@ import { fetchLists, OWNER, ProfileNotFound, usernameFrom } from './anilist.js';
 import { checkPremieres } from '../notices/index.js';
 import { cover, MEDIA } from './cover.js';
 import { offerAnime } from './recommend.js';
-import { getSuggestions, onSuggestionsChange, removeSuggestion, suggestionCard } from './suggestions.js';
+import { getSuggestions, onSuggestionsChange, removeSuggestion, renameSuggestions, suggestionCard } from './suggestions.js';
 
 const SUGGESTED = 'SUGGESTED'; // a tab next to the AniList ones
 const FRESH_MS = 5 * 60 * 1000;
@@ -47,6 +47,7 @@ function draw(data) {
   if (!tabs.some(([s]) => s === chosen[type])) chosen[type] = tabs[0]?.[0]; // suggestions first, when there are any
   $('list-status').hidden = !tabs.length;
   $('list-status').innerHTML = segments('list', tabs, chosen[type]);
+  showChosen('list-status');
   $('covers').innerHTML = (chosen[type] === SUGGESTED ? suggestions.map(suggestionCard) : withStatus(chosen[type]).map((e) => cover(e, type))).join('');
   setMessage('list-empty', tabs.length ? '' : `<p>No ${type} on this AniList profile.</p>`);
 }
@@ -98,6 +99,7 @@ export function showSuggestions() {
 }
 
 export function initList() {
+  renameSuggestions().catch(() => {});
   offerAnime({ user: currentUser, lists: () => latest, onAdded: showSuggestions });
   onSuggestionsChange(() => { if (latest && type === 'anime') draw(latest); });
   $('connect').addEventListener('submit', (e) => {

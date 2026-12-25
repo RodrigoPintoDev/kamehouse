@@ -2,6 +2,7 @@
 import { initGames, refreshGames, showGames } from './games/index.js';
 import { allGames, reloadGames } from './games/games.js';
 import { $ } from './lib/dom.js';
+import { keepPlace, returnTo } from './lib/places.js';
 import { initRecommend, receiveSuggestions } from './lib/recommend.js';
 import { initSearchFields } from './lib/search-fields.js';
 import { KEYS } from './lib/storage.js';
@@ -14,13 +15,13 @@ import { initSync, receiveSync } from './menu/sync.js';
 import { saleNews } from './notices/news.js';
 import { checkDeals, checkNews, drawUnread, initNotices, showNotices } from './notices/index.js';
 import { allPops, loadDeals } from './pops/catalog.js';
-import { collectionsChanged, initPops, showPops, showWanted } from './pops/index.js';
+import { collectionsChanged, initPops, showCollection, showWanted } from './pops/index.js';
 import { markOf, reloadMarks } from './pops/marks.js';
 import { keepPrices } from './pops/prices.js';
 import { initTimer, showTimer } from './timer/index.js';
 
 const VIEWS = {
-  pops: { view: 'view-pops', tab: 'pops', show: showPops },
+  pops: { view: 'view-pops', tab: 'pops', show: showCollection },
   wants: { view: 'view-pops', tab: 'pops', show: showWanted },
   anime: { view: 'view-list', tab: 'anime', show: () => showList('anime') },
   games: { view: 'view-games', tab: 'games', show: showGames },
@@ -43,13 +44,14 @@ function route(event) {
   if (wanted === 'main' && current) return; // the skip link
   const name = Object.hasOwn(VIEWS, wanted) ? wanted : 'pops';
   if (name === current) return;
+  if (current) keepPlace(current);
   current = name;
   rememberTab('page', name === 'wants' ? 'pops' : name); // Pops remembers Want by itself
   const { view, tab, show } = VIEWS[name];
   document.querySelectorAll('[data-tab]').forEach((a) => (a.dataset.tab === tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
   for (const other of Object.values(VIEWS)) $(other.view).hidden = other.view !== view;
   show();
-  if (event) { scrollTo(0, 0); $('main').focus({ preventScroll: true }); }
+  if (event) { returnTo(name); $('main').focus({ preventScroll: true }); }
 }
 
 /** What to draw again when another device changed something. */
@@ -67,6 +69,10 @@ initTimer();
 initSync((keys) => keys.forEach((key) => RELOAD[key]?.()), ({ prices, sales, finds }) => { keepPrices(prices); checkDeals([...finds, ...saleNews(allGames(), sales)]); });
 const ready = initPops(news);
 addEventListener('hashchange', route);
+// Tapping the page you are on goes back to its top.
+document.querySelector('.tabs').addEventListener('click', ({ target }) => {
+  if (target.closest('a')?.hash === `#${current}`) scrollTo({ top: 0, behavior: 'smooth' });
+});
 route();
 await ready;
 if (['pops', 'wants', 'stats'].includes(current)) VIEWS[current].show();

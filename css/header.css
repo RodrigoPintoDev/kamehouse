@@ -12,6 +12,7 @@
   .top { padding-block: 16px 8px; }
   /* The other pages have their own title. */
   body:has(#view-pops[hidden]) .brand { display: none; }
+  body:has(#view-pops[hidden]) .top:has(.install[hidden]) { padding-block: 0; }
   .tabs { position: fixed; inset: auto 0 0; z-index: 8; gap: 0; padding-bottom: env(safe-area-inset-bottom); background: var(--page); border-top: 2px solid var(--line); }
   .tabs a { flex: 1; position: relative; flex-direction: column; gap: 2px; padding: 8px 0 7px; border-radius: 0; font-size: .8rem; }
   .tabs a[aria-current] { box-shadow: inset 0 4px 0 var(--gi); background: none; color: var(--ink); }
