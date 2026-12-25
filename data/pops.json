@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-24",
+ "checked": "2026-12-25",
  "items": [
   {
    "id": "pop-9-standard",
@@ -2597,7 +2597,7 @@
    "size": null,
    "crop": null,
    "glow": null,
-   "price": 23
+   "price": 21
   },
   {
    "id": "pop-329-standard",
