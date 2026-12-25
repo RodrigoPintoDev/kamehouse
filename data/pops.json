@@ -23438,6 +23438,28 @@
    "size": null,
    "crop": null,
    "glow": null
+  },
+  {
+   "id": "pop-one-piece-straw-hat-pirates-5-pack",
+   "franchise": "One Piece",
+   "number": null,
+   "itemNo": "94795",
+   "name": "Straw Hat Pirates 5-Pack",
+   "series": "One Piece",
+   "line": "Pop",
+   "size": null,
+   "finish": null,
+   "chaseFinish": null,
+   "exclusive": null,
+   "year": null,
+   "images": [
+    "https://funko.com/dw/image/v2/BGTS_PRD/on/demandware.static/-/Sites-funko-master-catalog/default/dwf2a814b1/images/funko/upload/1/94795PKG_OP_BFBundle_POP_5PK_PRINT_251208_T7_frontview_glam-WEB.png?sw=346&sh=346"
+   ],
+   "url": "https://funko.com/pop-straw-hat-pirates-5-pack/94795.html",
+   "added": "2026-12-25",
+   "preorder": false,
+   "crop": null,
+   "glow": null
   }
  ]
 }
