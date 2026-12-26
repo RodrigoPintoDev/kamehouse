@@ -61,39 +61,6 @@
    "url": "https://fancity.es/products/funko-pop-1705-cell-max-funko-pop-1705-dragon-ball"
   }
  ],
- "pop-1862-standard": [
-  {
-   "site": "Grail Empire",
-   "title": "Funko POP! Dragon Ball Super: Broly #1862 Super Saiyan God Vegeta",
-   "total": 15.5,
-   "shipping": 4.5,
-   "freeFrom": 75,
-   "url": "https://grailempireshop.com/products/funko-pop-dragon-ball-super-broly-1862-super-saiyan-god-vegeta"
-  },
-  {
-   "site": "Versus",
-   "title": "Funko POP! Animation: DBS:B - SSG Vegeta - 1862",
-   "total": 16.9,
-   "shipping": 5.9,
-   "freeFrom": 100,
-   "url": "https://versusgamecenter.pt/products/funko-pop-animation-dbs-b-ssg-vegeta-1862"
-  },
-  {
-   "site": "Yumbipop",
-   "title": "Funko Pop! Super Saiyan God Vegeta 1862 - Dragon Ball Super Broly",
-   "total": 13.1,
-   "shipping": 6.9,
-   "freeFrom": 90,
-   "url": "https://yumbipop.com/products/funko-pop-super-saiyan-god-vegeta-1862-dragon-ball-super-broly-737420258"
-  },
-  {
-   "site": "Dreamspop",
-   "title": "Funko Pop Super Saiyan God Vegeta 1862 Dragon Ball",
-   "total": 13.9,
-   "shipping": 12.29,
-   "url": "https://dreamspop.com/product/funko-pop-super-saiyan-god-vegeta-dragonball-1862/"
-  }
- ],
  "pop-1704-standard": [
   {
    "site": "Grail Empire",
@@ -618,6 +585,17 @@
    "url": "https://yumbipop.com/products/funko-pop-burter-1494-gitd-special-edition-dragon-ball-z"
   }
  ],
+ "pop-1866-standard": [
+  {
+   "site": "Grail Empire",
+   "title": "[PRÉ-RESERVA] Funko POP! Dragon Ball Super: Broly #1866 SSGSS Gogeta Exclusivo",
+   "total": 39.5,
+   "shipping": 4.5,
+   "freeFrom": 75,
+   "preorder": true,
+   "url": "https://grailempireshop.com/products/funko-pop-dragon-ball-super-broly-1866-ssgss-gogeta-exclusivo"
+  }
+ ],
  "pop-1922-glow": [
   {
    "site": "Grail Empire",
@@ -653,17 +631,6 @@
    "shipping": 6.9,
    "freeFrom": 90,
    "url": "https://yumbipop.com/products/funko-pop-recoome-1492-gitd-special-edition-dragon-ball-z"
-  }
- ],
- "pop-1866-standard": [
-  {
-   "site": "Grail Empire",
-   "title": "[PRÉ-RESERVA] Funko POP! Dragon Ball Super: Broly #1866 SSGSS Gogeta Exclusivo",
-   "total": 39.5,
-   "shipping": 4.5,
-   "freeFrom": 75,
-   "preorder": true,
-   "url": "https://grailempireshop.com/products/funko-pop-dragon-ball-super-broly-1866-ssgss-gogeta-exclusivo"
   }
  ],
  "pop-106-standard": [
@@ -2834,6 +2801,31 @@
    "shipping": 4.5,
    "freeFrom": 75,
    "url": "https://grailempireshop.com/products/funko-pop-naruto-shippuden-2098-ay-4th-raikage-chase-exclusivo"
+  }
+ ],
+ "pop-1862-standard": [
+  {
+   "site": "Versus",
+   "title": "Funko POP! Animation: DBS:B - SSG Vegeta - 1862",
+   "total": 16.9,
+   "shipping": 5.9,
+   "freeFrom": 100,
+   "url": "https://versusgamecenter.pt/products/funko-pop-animation-dbs-b-ssg-vegeta-1862"
+  },
+  {
+   "site": "Yumbipop",
+   "title": "Funko Pop! Super Saiyan God Vegeta 1862 - Dragon Ball Super Broly",
+   "total": 13.1,
+   "shipping": 6.9,
+   "freeFrom": 90,
+   "url": "https://yumbipop.com/products/funko-pop-super-saiyan-god-vegeta-1862-dragon-ball-super-broly-737420258"
+  },
+  {
+   "site": "Dreamspop",
+   "title": "Funko Pop Super Saiyan God Vegeta 1862 Dragon Ball",
+   "total": 13.9,
+   "shipping": 12.29,
+   "url": "https://dreamspop.com/product/funko-pop-super-saiyan-god-vegeta-dragonball-1862/"
   }
  ],
  "pop-2646-standard": [
