@@ -59,7 +59,7 @@
   {
    "site": "Versus",
    "title": "Funko POP! Animation: DBS:B - Gogeta - 1863",
-   "total": 16.9,
+   "total": 14.36,
    "shipping": 5.9,
    "freeFrom": 100,
    "url": "https://versusgamecenter.pt/products/funko-pop-animation-dbs-b-gogeta-w-ch-1863"
@@ -85,7 +85,7 @@
   {
    "site": "Versus",
    "title": "Funko POP! Animation: DBSSH - Cell Max - 1705",
-   "total": 16.9,
+   "total": 14.36,
    "shipping": 5.9,
    "freeFrom": 100,
    "url": "https://versusgamecenter.pt/products/funko-pop-animation-dbssh-cell-max-1705"
@@ -751,6 +751,17 @@
    "url": "https://dreamspop.com/product/funko-pop-supreme-kai-mini-2310-dragon-ball-daima/"
   }
  ],
+ "pop-1866-standard": [
+  {
+   "site": "Grail Empire",
+   "title": "[PRÉ-RESERVA] Funko POP! Dragon Ball Super: Broly #1866 SSGSS Gogeta Exclusivo",
+   "total": 39.5,
+   "shipping": 4.5,
+   "freeFrom": 75,
+   "preorder": true,
+   "url": "https://grailempireshop.com/products/funko-pop-dragon-ball-super-broly-1866-ssgss-gogeta-exclusivo"
+  }
+ ],
  "pop-2477-standard": [
   {
    "site": "Grail Empire",
@@ -824,17 +835,6 @@
    "shipping": 6.9,
    "freeFrom": 90,
    "url": "https://yumbipop.com/products/funko-pop-burter-1494-gitd-special-edition-dragon-ball-z"
-  }
- ],
- "pop-1866-standard": [
-  {
-   "site": "Grail Empire",
-   "title": "[PRÉ-RESERVA] Funko POP! Dragon Ball Super: Broly #1866 SSGSS Gogeta Exclusivo",
-   "total": 39.5,
-   "shipping": 4.5,
-   "freeFrom": 75,
-   "preorder": true,
-   "url": "https://grailempireshop.com/products/funko-pop-dragon-ball-super-broly-1866-ssgss-gogeta-exclusivo"
   }
  ],
  "pop-1922-glow": [
@@ -986,13 +986,6 @@
    "freeFrom": 75,
    "preorder": true,
    "url": "https://grailempireshop.com/products/funko-pop-one-piece-1623-kaido-dragon-form-exclusivo"
-  },
-  {
-   "site": "FanCity",
-   "title": "Funko POP! Animation 1623 Kaido Dragon Form - One Piece Special Edition",
-   "total": 42.95,
-   "shipping": 8.99,
-   "url": "https://fancity.es/products/funko-pop-1623-kaido-dragon-form-special-edition"
   }
  ],
  "pop-1607-standard": [
@@ -1883,6 +1876,24 @@
    "url": "https://dreamspop.com/product/funko-nico-robin-2233-one-piece/"
   }
  ],
+ "pop-2214-standard": [
+  {
+   "site": "Grail Empire",
+   "title": "Funko POP! One Piece #2214 Monkey D. Luffy with Flag Exclusivo",
+   "total": 17.5,
+   "shipping": 4.5,
+   "freeFrom": 75,
+   "url": "https://grailempireshop.com/products/funko-pop-one-piece-2214-monkey-d-luffy-with-flag-exclusivo"
+  },
+  {
+   "site": "Yumbipop",
+   "title": "Funko Pop! Monkey D. Luffy 2214 (SE) - One Piece",
+   "total": 17.23,
+   "shipping": 6.9,
+   "freeFrom": 90,
+   "url": "https://yumbipop.com/products/funko-pop-monkey-d-luffy-2214-se-one-piece"
+  }
+ ],
  "pop-2167-standard": [
   {
    "site": "Grail Empire",
@@ -1984,24 +1995,6 @@
    "shipping": 6.9,
    "freeFrom": 90,
    "url": "https://yumbipop.com/products/funko-pop-monkey-d-luffy-2052-se-one-piece"
-  }
- ],
- "pop-2214-standard": [
-  {
-   "site": "Grail Empire",
-   "title": "Funko POP! One Piece #2214 Monkey D. Luffy with Flag Exclusivo",
-   "total": 17.5,
-   "shipping": 4.5,
-   "freeFrom": 75,
-   "url": "https://grailempireshop.com/products/funko-pop-one-piece-2214-monkey-d-luffy-with-flag-exclusivo"
-  },
-  {
-   "site": "Yumbipop",
-   "title": "Funko Pop! Monkey D. Luffy 2214 (SE) - One Piece",
-   "total": 17.23,
-   "shipping": 6.9,
-   "freeFrom": 90,
-   "url": "https://yumbipop.com/products/funko-pop-monkey-d-luffy-2214-se-one-piece"
   }
  ],
  "pop-1596-glow": [
@@ -3535,7 +3528,7 @@
   {
    "site": "Versus",
    "title": "Funko POP! Animation: DBS:B - SSG Vegeta - 1862",
-   "total": 16.9,
+   "total": 14.36,
    "shipping": 5.9,
    "freeFrom": 100,
    "url": "https://versusgamecenter.pt/products/funko-pop-animation-dbs-b-ssg-vegeta-1862"
@@ -4300,6 +4293,13 @@
    "shipping": 6.9,
    "freeFrom": 90,
    "url": "https://yumbipop.com/products/funko-pop-monkey-d-dragon-2206-se-opcion-chase-aleatoria-one-piece"
+  },
+  {
+   "site": "FanCity",
+   "title": "Funko POP! Animation 2206 Monkey D. Dragon - One Piece Exclusive",
+   "total": 19.95,
+   "shipping": 8.99,
+   "url": "https://fancity.es/products/funko-pop-vinyl-exc-monkey-d-dragon-one-piece"
   },
   {
    "site": "Dreamspop",
