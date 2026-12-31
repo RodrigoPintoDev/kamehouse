@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-30",
+ "checked": "2026-12-31",
  "items": [
   {
    "id": "pop-9-standard",
@@ -1722,6 +1722,7 @@
    "exclusive": "GameStop",
    "year": 2016,
    "images": [
+    "https://static.wikia.nocookie.net/funko/images/5/5b/156_-_Super_Saiyan_God_Super_Saiyan_Vegeta_-_Metallic_-_GameStop.png/revision/latest?cb=20261230134138",
     "https://cdn.shopify.com/s/files/1/0293/1857/8251/products/SuperSaiyanGodSuperSaiyanVegeta.jpg?v=1615361174"
    ],
    "url": null,
@@ -2425,7 +2426,7 @@
     50.8
    ],
    "glow": null,
-   "price": 140
+   "price": 142
   },
   {
    "id": "pop-317-standard",
@@ -11337,6 +11338,7 @@
    "year": 2025,
    "images": [
     "https://cdn.shopify.com/s/files/1/0549/3194/7542/products/goku-with-wings-chase-still-894945.jpg?v=1691647195",
+    "https://static.wikia.nocookie.net/funko/images/b/b6/1430-Goku_with_Wings-GITD-Chase.png/revision/latest?cb=20251207060118",
     "https://cdn.shopify.com/s/files/1/0549/3194/7542/products/goku-with-wings-chase-box-222538.jpg?v=1691647195"
    ],
    "url": "https://www.popcollectibles.ca/products/goku-with-wings-chase-bundle",
@@ -11359,6 +11361,7 @@
    "exclusive": "Funko Shop",
    "year": 2025,
    "images": [
+    "https://static.wikia.nocookie.net/funko/images/1/16/1430_-_Goku_With_Wings_-_PX_Previews_%28Flocked_-_Funko_Shop%29.png/revision/latest?cb=20261230144033",
     "https://cdn.shopify.com/s/files/1/0678/0721/5889/files/1430.png?v=1765660290"
    ],
    "url": null,
@@ -11366,12 +11369,7 @@
    "preorder": false,
    "chaseFinish": null,
    "size": null,
-   "crop": [
-    12.6,
-    0,
-    12.6,
-    51.4
-   ],
+   "crop": null,
    "glow": null
   },
   {
@@ -14245,7 +14243,8 @@
     5.9,
     55.8
    ],
-   "glow": null
+   "glow": null,
+   "price": 8
   },
   {
    "id": "pop-1704-standard",
@@ -14640,34 +14639,6 @@
    "franchise": "One Piece",
    "number": 1771,
    "itemNo": null,
-   "name": "Nami (Crying)",
-   "series": "One Piece",
-   "line": "Pop",
-   "finish": null,
-   "chaseFinish": null,
-   "exclusive": null,
-   "year": 2024,
-   "images": [
-    "https://cdn.shopify.com/s/files/1/1113/5514/files/nami.jpg?v=1728694230",
-    "https://static.wikia.nocookie.net/funko/images/6/6b/1772-Nami-Crying.png/revision/latest?cb=20241206075430"
-   ],
-   "url": "https://www.popcollectibles.ca/products/monkey-d-luffy-pre-timeskip",
-   "added": null,
-   "preorder": false,
-   "size": null,
-   "crop": [
-    22.6,
-    0,
-    22,
-    47.6
-   ],
-   "glow": null
-  },
-  {
-   "id": "pop-1772-standard",
-   "franchise": "One Piece",
-   "number": 1772,
-   "itemNo": null,
    "name": "Monkey D. Luffy with Meat",
    "series": "One Piece",
    "line": "Pop",
@@ -14677,9 +14648,41 @@
    "year": 2024,
    "images": [
     "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/monkey-d-luffy-pre-timeskip-still-729109.jpg?v=1735448831",
+    "https://cdn.shopify.com/s/files/1/1113/5514/files/nami.jpg?v=1728694230",
     "https://cdn.shopify.com/s/files/1/1113/5514/files/luffy_34bf1159-6762-4c2e-a544-0e12d035b886.jpg?v=1732241118",
     "https://static.wikia.nocookie.net/funko/images/6/65/1771-Monkey_D._Luffy_with_Meat.png/revision/latest?cb=20241206075500",
+    "https://static.wikia.nocookie.net/funko/images/6/6b/1772-Nami-Crying.png/revision/latest?cb=20241206075430",
     "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/luffy-pre-timeskip-box-789066.jpg?v=1735448831"
+   ],
+   "url": "https://www.popcollectibles.ca/products/monkey-d-luffy-pre-timeskip",
+   "added": null,
+   "preorder": false,
+   "size": null,
+   "crop": null,
+   "glow": null,
+   "price": 11
+  },
+  {
+   "id": "pop-1772-standard",
+   "franchise": "One Piece",
+   "number": 1772,
+   "itemNo": null,
+   "name": "Nami (Crying)",
+   "series": "One Piece",
+   "line": "Pop",
+   "finish": null,
+   "chaseFinish": null,
+   "exclusive": null,
+   "year": 2024,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/monkey-d-luffy-pre-timeskip-still-729109.jpg?v=1735448831",
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/nami-pre-timeskip-still-664154.jpg?v=1735448832",
+    "https://cdn.shopify.com/s/files/1/1113/5514/files/luffy_34bf1159-6762-4c2e-a544-0e12d035b886.jpg?v=1732241118",
+    "https://cdn.shopify.com/s/files/1/1113/5514/files/nami.jpg?v=1728694230",
+    "https://static.wikia.nocookie.net/funko/images/6/65/1771-Monkey_D._Luffy_with_Meat.png/revision/latest?cb=20241206075500",
+    "https://static.wikia.nocookie.net/funko/images/6/6b/1772-Nami-Crying.png/revision/latest?cb=20241206075430",
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/luffy-pre-timeskip-box-789066.jpg?v=1735448831",
+    "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/nami-pre-timeskip-box-497472.jpg?v=1735448833"
    ],
    "url": "https://www.popcollectibles.ca/products/nami-pre-timeskip",
    "added": null,
@@ -14687,7 +14690,7 @@
    "size": null,
    "crop": null,
    "glow": null,
-   "price": 11
+   "price": 8
   },
   {
    "id": "pop-1773-standard",
@@ -17371,7 +17374,8 @@
    "exclusive": "eVend",
    "year": 2025,
    "images": [
-    "https://cdn.shopify.com/s/files/1/0293/1857/8251/files/Super_Saiyan_Goku_Art_Toys_2__medium_d2a61252-4b7e-4e39-99e0-f0efc89a9ba4.png?v=1761233839"
+    "https://cdn.shopify.com/s/files/1/0293/1857/8251/files/Super_Saiyan_Goku_Art_Toys_2__medium_d2a61252-4b7e-4e39-99e0-f0efc89a9ba4.png?v=1761233839",
+    "https://static.wikia.nocookie.net/funko/images/2/21/1999_-_Super_Saiyan_Goku_-_eVend_-_1%2C200_Pieces_%28Legendary%29.png/revision/latest?cb=20261230144220"
    ],
    "url": null,
    "added": null,
@@ -18558,7 +18562,7 @@
     52.6
    ],
    "glow": null,
-   "price": 196
+   "price": 198
   },
   {
    "id": "pop-2147-standard",
@@ -21171,7 +21175,8 @@
    "exclusive": null,
    "year": 2026,
    "images": [
-    "https://cdn.shopify.com/s/files/1/0250/0077/1659/files/monster.webp?v=1796222273"
+    "https://cdn.shopify.com/s/files/1/0250/0077/1659/files/monster.webp?v=1796222273",
+    "https://static.wikia.nocookie.net/funko/images/f/fa/2513_-_Monster_Point_Chopper.png/revision/latest?cb=20261231123721"
    ],
    "url": null,
    "added": null,
@@ -21542,6 +21547,7 @@
    "year": 2026,
    "images": [
     "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/chase-still.jpg?v=1790795470",
+    "https://static.wikia.nocookie.net/funko/images/0/06/2588_-_Super_Trunks_-_Toy_Temple_%28GITD_-_Chase%29.png/revision/latest?cb=20261230144420",
     "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/chase-box.jpg?v=1790795040"
    ],
    "url": "https://www.popcollectibles.ca/products/super-trunks-toy-temple-exclusive-chase-bundle-pr-sticker",
@@ -21566,6 +21572,7 @@
    "images": [
     "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/common-still.jpg?v=1790795032",
     "https://cdn.shopify.com/s/files/1/0035/0253/8870/files/TT---WebProduct-2048x2048-6161.jpg?v=1790724767",
+    "https://static.wikia.nocookie.net/funko/images/e/e5/2588_-_Super_Trunks_-_Toy_Temple_%28Original%29.png/revision/latest?cb=20261230144344",
     "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/common-box.jpg?v=1790795034",
     "https://cdn.shopify.com/s/files/1/0035/0253/8870/files/TT---WebProduct-2048x2048-6163.jpg?v=1790724767",
     "https://cdn.shopify.com/s/files/1/0035/0253/8870/files/TT---WebProduct-2048x2048-6576.jpg?v=1797980338"
@@ -21682,7 +21689,7 @@
    "size": null,
    "crop": null,
    "glow": null,
-   "price": 24
+   "price": 20
   },
   {
    "id": "pop-2639-standard",
@@ -21698,6 +21705,7 @@
    "images": [
     "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/kid-gohan-masenko-still.jpg?v=1794026209",
     "https://cdn.shopify.com/s/files/1/0035/0253/8870/files/TT---WebProduct-2048x2048-6359.jpg?v=1793167170",
+    "https://static.wikia.nocookie.net/funko/images/c/c2/2639_-_Kid_Gohan_%28Masenko%29_-_Funko_Specialty_Series.png/revision/latest?cb=20261230144512",
     "https://cdn.shopify.com/s/files/1/0549/3194/7542/files/kid-gohan-masenko-box.jpg?v=1794026210",
     "https://cdn.shopify.com/s/files/1/0035/0253/8870/files/TT---WebProduct-2048x2048-6360.jpg?v=1793167170"
    ],
