@@ -1841,6 +1841,17 @@
    "url": "https://dreamspop.com/product/funko-pop-big-mom-one-piece-chase-1915/"
   }
  ],
+ "tv-1879-standard": [
+  {
+   "site": "Grail Empire",
+   "title": "[PRÉ-RESERVA] Funko POP! One Piece #1879 Zoro",
+   "total": 15.5,
+   "shipping": 4.5,
+   "freeFrom": 75,
+   "preorder": true,
+   "url": "https://grailempireshop.com/products/funko-pop-one-piece-1879-zoro"
+  }
+ ],
  "pop-2238-standard": [
   {
    "site": "Grail Empire",
@@ -1921,17 +1932,6 @@
    "freeFrom": 75,
    "preorder": true,
    "url": "https://grailempireshop.com/products/funko-pop-one-piece-1878-monkey-d-luffy"
-  }
- ],
- "tv-1879-standard": [
-  {
-   "site": "Grail Empire",
-   "title": "[PRÉ-RESERVA] Funko POP! One Piece #1879 Zoro",
-   "total": 15.5,
-   "shipping": 4.5,
-   "freeFrom": 75,
-   "preorder": true,
-   "url": "https://grailempireshop.com/products/funko-pop-one-piece-1879-zoro"
   }
  ],
  "pop-2217-standard": [
@@ -2659,13 +2659,6 @@
    "shipping": 6.9,
    "freeFrom": 90,
    "url": "https://yumbipop.com/products/funko-pop-naruto-uzumaki-1963-naruto"
-  },
-  {
-   "site": "FanCity",
-   "title": "Funko POP! Animation 1963 Naruto Shippuden Naruto Uzumaki - Naruto Shippuden",
-   "total": 15.95,
-   "shipping": 8.99,
-   "url": "https://fancity.es/products/funko-pop-animacion-naruto-naruto-uzumaki"
   }
  ],
  "pop-1966-standard": [
@@ -3584,6 +3577,25 @@
    "shipping": 12.29,
    "preorder": true,
    "url": "https://dreamspop.com/product/funko-pop-kid-gohan-masenko-2639-se-dragon-ball/"
+  }
+ ],
+ "pop-2588-standard": [
+  {
+   "site": "Yumbipop",
+   "title": "Funko Pop! Super Trunks 2588 (SE) (opción chase aleatoria) - Dragon Ball Z RESERVA",
+   "total": 18.88,
+   "shipping": 6.9,
+   "freeFrom": 90,
+   "preorder": true,
+   "url": "https://yumbipop.com/products/funko-pop-super-trunks-2588-se-opcion-chase-aleatoria-dragon-ball-z"
+  },
+  {
+   "site": "Dreamspop",
+   "title": "Funko Pop Super Trunks 2588 SE Dragon Ball",
+   "total": 20.9,
+   "shipping": 12.29,
+   "preorder": true,
+   "url": "https://dreamspop.com/product/funko-pop-super-trunks-2588-se-dragon-ball/"
   }
  ],
  "pop-1107-standard": [
@@ -4581,14 +4593,6 @@
    "shipping": 6.9,
    "freeFrom": 90,
    "url": "https://yumbipop.com/products/funko-pop-zabuza-momochi-2560-se-naruto"
-  },
-  {
-   "site": "Dreamspop",
-   "title": "Funko Pop Zabuza Momochi 2560 SE Naruto",
-   "total": 20.9,
-   "shipping": 12.29,
-   "preorder": true,
-   "url": "https://dreamspop.com/product/funko-pop-zabuza-momochi-2560-se-naruto/"
   }
  ],
  "pop-2565-standard": [
@@ -5244,16 +5248,6 @@
    "shipping": 12.29,
    "preorder": true,
    "url": "https://dreamspop.com/product/funko-pop-ssgs-vegeta-final-flash-2615-se-gitd-dragon-ball/"
-  }
- ],
- "pop-2588-standard": [
-  {
-   "site": "Dreamspop",
-   "title": "Funko Pop Super Trunks 2588 SE Dragon Ball",
-   "total": 20.9,
-   "shipping": 12.29,
-   "preorder": true,
-   "url": "https://dreamspop.com/product/funko-pop-super-trunks-2588-se-dragon-ball/"
   }
  ],
  "pop-2074-standard": [
